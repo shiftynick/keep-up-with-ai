@@ -3,7 +3,14 @@
 import { readFileSync, writeFileSync, existsSync } from 'node:fs';
 import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
-import { approvedItems } from './db.mjs';
+import { approvedItems as allApproved } from './db.mjs';
+import { readSources } from './sources-file.mjs';
+
+// Picks from sources you've since removed are left out of the published file.
+const approvedItems = () => {
+  const ids = new Set(readSources().map((s) => s.id));
+  return allApproved().filter((i) => ids.has(i.source_id));
+};
 
 const run = promisify(execFile);
 const ROOT = new URL('../', import.meta.url).pathname;

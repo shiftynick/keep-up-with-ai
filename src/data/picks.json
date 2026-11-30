@@ -84,15 +84,6 @@
     "pickedAt": "2026-11-30T12:01:14.658Z"
   },
   {
-    "id": "c14e84e29b082da2",
-    "sourceId": "simon-willison",
-    "title": "Lenny's Podcast: Coding is solved—now what do we do? - Simon Willison",
-    "url": "https://simonwillison.net/2026/Nov/29/lennys-podcast/",
-    "date": "2026-11-29T23:58:09.000Z",
-    "excerpt": "I made my second appearance on Lenny Rachitsky's podcast this morning (recorded on the 16th of November), a follow-up to our conversation back in…",
-    "pickedAt": "2026-11-30T12:01:39.623Z"
-  },
-  {
     "id": "4eae3273350871b2",
     "sourceId": "x-simonw",
     "title": "\"These tools are giving me jetpacks. You’d have thought they’d be making my work easier. I’m finding the exact opposite. I've never felt so challenged intellectually, and I am working so much harder now. Just everything is difficult. And I realized it's because all of the easy stuff is done. To use a term that LLMs love, all of the decisions I make are now load-bearing decisions. All that is left is the hard stuff. It’s exhausting.\" @simonw Media Simon Willison (@simonw) has been a software engineer for 27 years. In the last 6 months, 98% of his code was written by AI. Yet he’s never worked harder—or felt more intellectually exhausted. In his second visit to the podcast, we discuss: 🔸 \"Deep Blue\": the existential angst …",
@@ -322,15 +313,6 @@
     "date": "2026-11-28T17:48:46.376Z",
     "excerpt": "",
     "pickedAt": "2026-11-30T12:07:44.463Z"
-  },
-  {
-    "id": "8b6b82f76dc9d661",
-    "sourceId": "simon-willison",
-    "title": "Code-driven AI illustrations are more useful than images from dedicated image models",
-    "url": "https://simonwillison.net/2026/Nov/28/code-driven-ai-illustrations/",
-    "date": "2026-11-28T17:45:40.000Z",
-    "excerpt": "An interesting trend in frontier LLMs released in the second half of 2026 is that they tend to be much better at visual reasoning and creative \"design\" than their predecessors. If you ask these text-output models to…",
-    "pickedAt": "2026-11-30T12:07:47.867Z"
   },
   {
     "id": "a210980fa9ce4001",

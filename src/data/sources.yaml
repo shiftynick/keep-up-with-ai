@@ -31,14 +31,6 @@
   feed: https://news.smol.ai/rss.xml
   note: A daily digest of what AI Twitter, Discord and Reddit argued about, so you don't have to read all of it.
 
-- id: simon-willison
-  name: Simon Willison's Weblog
-  kind: blog
-  author: Simon Willison
-  url: https://simonwillison.net
-  feed: https://simonwillison.net/atom/everything/
-  note: Hands-on notes from trying every new model and tool the day it ships. The best signal-to-hype ratio on the internet.
-
 - id: interconnects
   name: Interconnects
   kind: newsletter
@@ -54,30 +46,6 @@
   url: https://magazine.sebastianraschka.com
   feed: https://magazine.sebastianraschka.com/feed
   note: Clear explanations of new LLM research and architectures, written for engineers rather than reviewers.
-
-- id: import-ai
-  name: Import AI
-  kind: newsletter
-  author: Jack Clark
-  url: https://importai.substack.com
-  feed: https://importai.substack.com/feed
-  note: A weekly tour of research papers plus what they mean for policy and the wider world.
-
-- id: hamel
-  name: Hamel's Blog
-  kind: blog
-  author: Hamel Husain
-  url: https://hamel.dev
-  feed: https://hamel.dev/index.xml
-  note: The practical guide to evals and debugging LLM products. Read this before you ship.
-
-- id: eugene-yan
-  name: Eugene Yan
-  kind: blog
-  author: Eugene Yan
-  url: https://eugeneyan.com
-  feed: https://eugeneyan.com/rss/
-  note: Patterns for building LLM systems in production, from someone who does it at scale.
 
 - id: theo-yt
   name: Theo - t3.gg

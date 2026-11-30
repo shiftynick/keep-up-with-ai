@@ -69,8 +69,10 @@ const routes = {
     const kindSources = group ? readSources().filter((s) => groupOf(s.kind) === group).map((s) => s.id) : undefined;
     const { published } = picksState();
     const threads = store.threadCounts();
+    const current = new Set(readSources().map((s) => s.id));
     return store
       .listItems({ status, source, kindSources })
+      .filter((i) => current.has(i.source_id))
       .map((i) => ({ ...i, published: published.has(i.id), threadMore: (i.extra?.statusId && threads[i.extra.statusId]) || 0 }));
   },
 
