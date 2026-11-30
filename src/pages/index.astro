@@ -64,7 +64,13 @@ const jsonLd = {
     <aside id="kit" class="kit" aria-labelledby="kit-h">
       <h2 id="kit-h">The sources</h2>
       <p class="kit-intro">The short list worth following. Subscribe to them directly, or follow the picks here.</p>
-      {groups.map((g) => (
+      <div class="filters kit-filters" role="group" aria-label="Filter sources by type">
+        <button type="button" data-kit-filter="all" aria-pressed="true">All</button>
+        {groups.filter((g) => g.sources.length).map((g) => (
+          <button type="button" data-kit-filter={g.id} aria-pressed="false">{({ read: 'Read', watch: 'Watch', listen: 'Listen', follow: 'X' } as Record<string, string>)[g.id]}</button>
+        ))}
+      </div>
+      {groups.filter((g) => g.sources.length).map((g) => (
         <section class="kit-group" id={g.id}>
           <h3>{g.title}</h3>
           <ul class="cards">{g.sources.map((s) => <SourceCard source={s} />)}</ul>
@@ -79,6 +85,16 @@ const jsonLd = {
 </Base>
 
 <script>
+  const kitButtons = document.querySelectorAll<HTMLButtonElement>('[data-kit-filter]');
+  const kitGroups = document.querySelectorAll<HTMLElement>('.kit-group');
+  for (const btn of kitButtons) {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.kitFilter;
+      kitButtons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      kitGroups.forEach((g) => (g.hidden = f !== 'all' && g.id !== f));
+    });
+  }
+
   const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
   const items = document.querySelectorAll<HTMLElement>('.items .item');
   for (const btn of buttons) {
