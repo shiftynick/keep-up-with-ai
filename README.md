@@ -39,4 +39,4 @@ Branding is in `src/site.config.ts`. Generated: `/`, `/s/<id>/` per source with 
 
 Connect the repo once: in Netlify, Add new site → Import an existing project → GitHub → `keep-up-with-ai`. The build settings come from `netlify.toml` (`npm run build`, publish `dist`). Netlify passes the site's primary URL to the build, so canonical links and the sitemap follow your custom domain once you add it under Domain management.
 
-`.github/workflows/deploy.yml` still deploys to GitHub Pages as a stopgap; delete it and turn off Pages once Netlify is live.
+Live at https://keep-up-with-ai.netlify.app/.
