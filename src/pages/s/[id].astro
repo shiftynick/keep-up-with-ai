@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import StreamItem from '../../components/StreamItem.astro';
 import SourceCard from '../../components/SourceCard.astro';
 import { sources, kindLabel, type Source } from '../../lib/sources';
-import { getFeeds } from '../../lib/feeds';
+import { getFeeds, picks } from '../../lib/feeds';
 
 export function getStaticPaths() {
   return sources.filter((s) => s.feed).map((source) => ({ params: { id: source.id }, props: { source } }));
@@ -17,12 +17,39 @@ const related = sources.filter((s) => s.kind === source.kind && s.id !== source.
 const by = source.author && source.author !== source.name ? ` by ${source.author}` : '';
 const base = import.meta.env.BASE_URL;
 const noun = source.kind === 'youtube' ? 'videos' : source.kind === 'podcast' ? 'episodes' : 'posts';
+const picked = picks.filter((p) => p.sourceId === source.id);
+const pickedUrls = new Set(picked.map((p) => p.url));
+const recent = items.filter((i) => !pickedUrls.has(i.url));
+
+const clip = (s: string, n = 158) => (s.length <= n ? s : s.slice(0, s.lastIndexOf(' ', n - 1)).replace(/[,.;:]$/, '') + '…');
+const title = `${source.name}: latest ${noun}`;
+const description = clip(`${source.name}${by}: ${source.note}`);
+const home = new URL(base, Astro.site).href;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      name: title,
+      url: canonical,
+      description,
+      ...([picked[0]?.pickedAt, items[0]?.date].filter(Boolean).sort().at(-1) ? { dateModified: [picked[0]?.pickedAt, items[0]?.date].filter(Boolean).sort().at(-1) } : {}),
+      isPartOf: { '@id': `${home}#website` },
+      about: { '@type': 'Thing', name: source.name, url: source.url },
+    },
+    {
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        { '@type': 'ListItem', position: 1, name: 'Home', item: home },
+        { '@type': 'ListItem', position: 2, name: source.name, item: canonical },
+      ],
+    },
+  ],
+};
 ---
 
-<Base
-  title={`${source.name}: latest ${noun}`}
-  description={`${source.name}${by}. ${source.note} Latest ${noun}, part of Keep Up With AI, a short list for software engineers.`}
->
+<Base title={title} description={description} jsonLd={jsonLd}>
   <nav class="crumbs" aria-label="Breadcrumb"><a href={base}>Home</a> / <a href={`${base}#kit`}>Sources</a></nav>
   <section class="hero hero-small">
     <p class="eyebrow">{kindLabel[source.kind]}{by}</p>
@@ -34,11 +61,19 @@ const noun = source.kind === 'youtube' ? 'videos' : source.kind === 'podcast' ? 
     </div>
   </section>
 
+  {picked.length > 0 && (
+    <section class="stream" aria-labelledby="picked-h">
+      <h2 id="picked-h">Picked from {source.name}</h2>
+      <p class="section-sub">{picked.length} {picked.length === 1 ? 'post' : 'posts'} hand-picked for Keep Up With AI.</p>
+      <ol class="items">{picked.map((item) => <StreamItem item={item} showSource={false} />)}</ol>
+    </section>
+  )}
+
   <section class="stream" aria-labelledby="recent-h">
-    <h2 id="recent-h">Recent</h2>
-    {items.length === 0
-      ? <p class="empty">Couldn't fetch this feed on the last build.</p>
-      : <ol class="items">{items.map((item) => <StreamItem item={item} showSource={false} />)}</ol>}
+    <h2 id="recent-h">{picked.length ? `More recent ${noun}` : `Recent ${noun}`}</h2>
+    {recent.length === 0
+      ? <p class="empty">{items.length ? 'Nothing newer than the picks above.' : "Couldn't fetch this feed on the last build."}</p>
+      : <ol class="items">{recent.map((item) => <StreamItem item={item} showSource={false} />)}</ol>}
   </section>
 
   {related.length > 0 && (

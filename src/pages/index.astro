@@ -10,14 +10,22 @@ const { items, curated, updatedAt } = await getStream();
 const base = import.meta.env.BASE_URL;
 const counts = Object.fromEntries(groups.map((g) => [g.id, g.sources.length]));
 
+const home = new URL(base, Astro.site).href;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebSite', name: site.name, alternateName: site.shortName, url: Astro.site?.href, description: site.description },
+    { '@type': 'WebSite', '@id': `${home}#website`, name: site.name, url: home, description: site.description, inLanguage: 'en', publisher: { '@id': `${home}#curator` } },
+    { '@type': 'Person', '@id': `${home}#curator`, name: site.curator.name, url: site.curator.url, sameAs: [site.curator.url, 'https://github.com/shiftynick'] },
     {
       '@type': 'ItemList',
       name: `${site.name}: AI newsletters, YouTube channels, podcasts and X accounts for engineers`,
-      itemListElement: sources.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: s.url, description: s.note })),
+      itemListElement: sources.map((s, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        name: s.name,
+        url: s.feed ? new URL(`${base}s/${s.id}/`, Astro.site).href : s.url,
+        description: s.note,
+      })),
     },
   ],
 };
@@ -39,6 +47,15 @@ const jsonLd = {
       <a class="btn" href={`${base}keep-up-with-ai.opml`} download>Import all sources (OPML)</a>
       <button class="btn" type="button" id="share">Share this page</button>
     </div>
+  </section>
+
+  <section class="answer" aria-labelledby="answer-h">
+    <h2 id="answer-h">How do I keep up with AI as a software engineer?</h2>
+    <p>
+      Follow a few good sources and ignore the rest. Read one daily digest for breadth, follow a handful of practitioners
+      who test new models and tools hands-on, watch release breakdowns when something big ships, and keep a podcast for
+      the commute. The sources below cover each of those, and the picks are the posts worth your time from them.
+    </p>
   </section>
 
   <div class="layout">

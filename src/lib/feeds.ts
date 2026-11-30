@@ -15,6 +15,7 @@ export interface Item {
   excerpt: string;
   thumbnail?: string;
   note?: string; // curator's comment (picks only)
+  pickedAt?: string; // when it was approved (picks only)
 }
 
 export interface FeedResult {
@@ -55,6 +56,15 @@ async function fetchAll(): Promise<FeedResult> {
     .slice(0, site.streamLimit);
 
   const result = { items, bySource, failed, fetchedAt: new Date().toISOString() };
+
+  // Last-changed dates for the sitemap (read by astro.config.mjs).
+  const lastmod: Record<string, string> = { '/': newestPick ?? items[0]?.date ?? result.fetchedAt };
+  for (const [id, list] of Object.entries(bySource)) {
+    const dates = [list[0]?.date, ...picks.filter((p) => p.sourceId === id).map((p) => p.pickedAt ?? p.date)].filter(Boolean) as string[];
+    if (dates.length) lastmod[`/s/${id}/`] = dates.sort().at(-1)!;
+  }
+  mkdirSync(CACHE_DIR, { recursive: true });
+  writeFileSync(`${CACHE_DIR}/lastmod.json`, JSON.stringify(lastmod));
   console.log(`[feeds] ${withFeeds.length - failed.length}/${withFeeds.length} feeds ok, ${items.length} items`);
 
   if (import.meta.env.DEV) {
@@ -74,9 +84,12 @@ export const picks: Item[] = (picksJson as Item[])
   .filter((p) => known.has(p.sourceId))
   .sort((a, b) => b.date.localeCompare(a.date));
 
+const newestPick = picks.map((p) => p.pickedAt ?? p.date).sort().at(-1);
+
 /** The public stream: your picks, or the automatic stream until you've published any. */
 export async function getStream(): Promise<{ items: Item[]; curated: boolean; updatedAt: string }> {
-  if (picks.length) return { items: picks.slice(0, site.streamLimit), curated: true, updatedAt: new Date().toISOString() };
+  await getFeeds(); // also records sitemap dates
+  if (picks.length) return { items: picks.slice(0, site.streamLimit), curated: true, updatedAt: newestPick! };
   const { items, fetchedAt } = await getFeeds();
   return { items, curated: false, updatedAt: fetchedAt };
 }
