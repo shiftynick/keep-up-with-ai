@@ -199,6 +199,24 @@ h3 { font-size: 1rem; }
 .prose p { margin: 10px 0 0; }
 .prose a { color: var(--accent); }
 .kit-intro a { color: var(--accent); }
+.fresh { position: fixed; left: 50%; bottom: 20px; transform: translateX(-50%); z-index: 20; display: flex; align-items: center; gap: 12px; padding: 10px 12px 10px 16px; border-radius: 999px; background: var(--ink); color: var(--bg); font-size: 14px; box-shadow: 0 6px 24px rgb(0 0 0 / 0.25); }
+.fresh[hidden] { display: none; }
+.fresh button { border: 0; border-radius: 999px; padding: 6px 12px; background: var(--accent); color: var(--accent-ink); font: 600 13px var(--sans); cursor: pointer; }
+.day-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin: 26px 0 0; padding-bottom: 6px; border-bottom: 1px solid var(--line); }
+.day-head h3 { font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+.day-head a { font-size: 13px; color: var(--accent); text-decoration: none; }
+.day-group[hidden] { display: none; }
+.older { display: inline-block; margin-top: 20px; font-weight: 600; color: var(--accent); text-decoration: none; }
+.older::after { content: ' →'; }
+.day-nav { display: flex; justify-content: space-between; gap: 16px; margin: 32px 0 48px; padding-top: 16px; border-top: 1px solid var(--line); font-size: 14px; }
+.day-nav a { color: var(--accent); text-decoration: none; }
+.archive-month { margin-top: 28px; }
+.archive-month h2 { font: 600 12px var(--mono); text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); margin-bottom: 8px; }
+.archive-days { list-style: none; margin: 0; padding: 0; }
+.archive-days li { display: flex; justify-content: space-between; gap: 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+.archive-days a { font-weight: 600; text-decoration: none; }
+.archive-days a:hover { color: var(--accent); }
+.archive-days span { color: var(--muted); font-size: 14px; white-space: nowrap; }
 .related { margin: 48px 0; }
 .related h2 { margin-bottom: 14px; }
 .crumbs { padding-top: 24px; font-size: 13px; color: var(--muted); }

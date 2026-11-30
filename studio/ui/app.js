@@ -79,14 +79,18 @@ async function refreshState() {
 // ---------- items ----------
 const srcOf = (id) => state.sources.find((s) => s.id === id) ?? { name: id, kind: 'blog' };
 
-async function loadItems() {
-  const q = new URLSearchParams({ status: state.tab });
+const PAGE = 100;
+async function loadItems({ more = false } = {}) {
+  const q = new URLSearchParams({ status: state.tab, limit: PAGE, offset: more ? state.items.length : 0 });
   if (state.group) q.set('group', state.group);
   if (state.source) q.set('source', state.source);
-  state.items = await api(`/api/items?${q}`);
+  const got = await api(`/api/items?${q}`);
+  state.items = more ? [...state.items, ...got] : got;
+  state.hasMore = state.tab !== 'new' && got.length === PAGE;
   state.cur = Math.min(state.cur, Math.max(0, state.items.length - 1));
   renderItems();
 }
+$('#load-more').addEventListener('click', () => loadItems({ more: true }));
 
 function renderItems() {
   const list = $('#items');
@@ -95,6 +99,7 @@ function renderItems() {
   empty.hidden = state.items.length > 0;
   empty.textContent = { new: 'Inbox zero. New posts arrive every 15 minutes.', approved: 'Nothing approved yet. Approve posts from the Inbox.', skipped: 'Nothing skipped.' }[state.tab];
   $('#skip-all').hidden = state.tab !== 'new' || !state.items.length;
+  $('#load-more').hidden = !state.hasMore;
   $('#keys').hidden = state.tab !== 'new';
   markCurrent(false);
 }

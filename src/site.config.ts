@@ -11,6 +11,8 @@ export const site = {
   reportUrl: 'https://github.com/shiftynick/keep-up-with-ai/issues/new?template=report-source.yml',
   // Cloudflare Web Analytics site token (public; it appears in the page source). Empty = off.
   cloudflareAnalyticsToken: '8d8612d716564a6a889c4649f9efc9e1',
+  // Picks are grouped into daily pages by this time zone.
+  timeZone: 'America/New_York',
   // How many recent items to keep per source, and in the combined stream.
   perSource: 6,
   streamLimit: 60,

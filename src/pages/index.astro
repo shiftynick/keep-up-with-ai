@@ -4,9 +4,12 @@ import StreamItem from '../components/StreamItem.astro';
 import SourceCard from '../components/SourceCard.astro';
 import { site } from '../site.config';
 import { groups, sources } from '../lib/sources';
-import { getStream } from '../lib/feeds';
+import { getStream, picks, newestPick } from '../lib/feeds';
+import { groupByDay, dayLabel } from '../lib/days';
 
 const { items, curated, updatedAt } = await getStream();
+const days = curated ? groupByDay(items) : [];
+const olderCount = curated ? picks.length - items.length : 0;
 const base = import.meta.env.BASE_URL;
 const counts = Object.fromEntries(groups.map((g) => [g.id, g.sources.length]));
 
@@ -31,7 +34,7 @@ const jsonLd = {
 };
 ---
 
-<Base jsonLd={jsonLd}>
+<Base jsonLd={jsonLd} refreshStamp={newestPick ?? ''}>
   <section class="hero">
     <p class="eyebrow">For software engineers</p>
     <h1>{site.name}</h1>
@@ -73,9 +76,19 @@ const jsonLd = {
           {curated && <button type="button" data-filter="follow" aria-pressed="false">X</button>}
         </div>
       </div>
-      {items.length === 0
-        ? <p class="empty">Nothing here yet. The sources are listed alongside.</p>
-        : <ol class="items">{items.map((item) => <StreamItem item={item} />)}</ol>}
+      {items.length === 0 && <p class="empty">Nothing here yet. The sources are listed alongside.</p>}
+      {curated
+        ? days.map((d) => (
+            <section class="day-group">
+              <div class="day-head">
+                <h3>{dayLabel(d.key)}</h3>
+                <a href={`${base}picks/${d.key}/`}>{d.items.length} {d.items.length === 1 ? 'pick' : 'picks'}</a>
+              </div>
+              <ol class="items">{d.items.map((item) => <StreamItem item={item} />)}</ol>
+            </section>
+          ))
+        : items.length > 0 && <ol class="items">{items.map((item) => <StreamItem item={item} />)}</ol>}
+      {curated && <a class="older" href={`${base}picks/`}>{olderCount > 0 ? `Older picks (${olderCount} more)` : 'All picks by day'}</a>}
     </section>
 
     <aside id="kit" class="kit" aria-labelledby="kit-h">
@@ -126,6 +139,8 @@ const jsonLd = {
       const f = btn.dataset.filter;
       buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
       items.forEach((el) => (el.hidden = f !== 'all' && el.dataset.group !== f));
+      // Hide a day's heading when none of its picks match the filter.
+      document.querySelectorAll<HTMLElement>('.day-group').forEach((g) => (g.hidden = !g.querySelector('.item:not([hidden])')));
     });
   }
 

@@ -70,8 +70,11 @@ const routes = {
     const { published } = picksState();
     const threads = store.threadCounts();
     const current = new Set(readSources().map((s) => s.id));
+    // The inbox loads everything; other tabs load a page at a time ("Load more").
+    const limit = status === 'new' ? 1000 : Math.min(Number(url.searchParams.get('limit')) || 100, 500);
+    const offset = Math.max(0, Number(url.searchParams.get('offset')) || 0);
     return store
-      .listItems({ status, source, kindSources })
+      .listItems({ status, source, kindSources, limit, offset })
       .filter((i) => current.has(i.source_id))
       .map((i) => ({ ...i, published: published.has(i.id), threadMore: (i.extra?.statusId && threads[i.extra.statusId]) || 0 }));
   },

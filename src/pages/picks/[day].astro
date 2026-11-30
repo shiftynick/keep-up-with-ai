@@ -1,0 +1,64 @@
+---
+// One page per day of picks, e.g. /picks/2026-11-30/.
+import Base from '../../layouts/Base.astro';
+import StreamItem from '../../components/StreamItem.astro';
+import { site } from '../../site.config';
+import { picks, newestPick, type Item } from '../../lib/feeds';
+import { groupByDay, dayLabel, dayShort, type Day } from '../../lib/days';
+import { sources } from '../../lib/sources';
+
+export function getStaticPaths() {
+  const days = groupByDay([...picks]);
+  return days.map((day, i) => ({
+    params: { day: day.key },
+    props: { day, newer: days[i - 1]?.key ?? null, older: days[i + 1]?.key ?? null, isLatest: i === 0 },
+  }));
+}
+
+const { day, newer, older, isLatest } = Astro.props as { day: Day; newer: string | null; older: string | null; isLatest: boolean };
+const base = import.meta.env.BASE_URL;
+const n = day.items.length;
+const nameOf = (i: Item) => sources.find((s) => s.id === i.sourceId)?.name ?? i.sourceId;
+const fromNames = [...new Set(day.items.map(nameOf))];
+const clip = (s: string, max = 158) => (s.length <= max ? s : s.slice(0, s.lastIndexOf(' ', max - 1)).replace(/[,.;:]$/, '') + '…');
+const title = `AI picks for ${dayShort(day.key)}`;
+const description = clip(`${n} hand-picked AI ${n === 1 ? 'post' : 'posts'} for software engineers from ${dayShort(day.key)}, from ${fromNames.slice(0, 4).join(', ')}${fromNames.length > 4 ? ' and more' : ''}.`);
+const home = new URL(base, Astro.site).href;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const modified = day.items.map((i) => i.pickedAt ?? i.date).sort().at(-1);
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'CollectionPage',
+      name: title,
+      url: canonical,
+      description,
+      ...(modified ? { dateModified: modified } : {}),
+      isPartOf: { '@id': `${home}#website` },
+      mainEntity: { '@type': 'ItemList', numberOfItems: n, itemListElement: day.items.map((i, k) => ({ '@type': 'ListItem', position: k + 1, url: i.url, name: i.title.slice(0, 110) })) },
+    },
+    { '@type': 'BreadcrumbList', itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Home', item: home },
+      { '@type': 'ListItem', position: 2, name: 'All picks', item: new URL(`${base}picks/`, Astro.site).href },
+      { '@type': 'ListItem', position: 3, name: dayShort(day.key), item: canonical },
+    ] },
+  ],
+};
+---
+
+<Base title={title} description={description} jsonLd={jsonLd} refreshStamp={isLatest ? (newestPick ?? '') : undefined}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href={base}>Home</a> / <a href={`${base}picks/`}>All picks</a></nav>
+  <section class="hero hero-small">
+    <p class="eyebrow">{n} {n === 1 ? 'pick' : 'picks'}</p>
+    <h1>{dayLabel(day.key)}</h1>
+    <p class="lede">The AI posts, videos and episodes I picked on {dayShort(day.key)}, newest first.</p>
+  </section>
+  <section class="stream">
+    <ol class="items">{day.items.map((item) => <StreamItem item={item} />)}</ol>
+  </section>
+  <nav class="day-nav" aria-label="Other days">
+    {older ? <a href={`${base}picks/${older}/`}>← {dayShort(older)}</a> : <span></span>}
+    {newer ? <a href={`${base}picks/${newer}/`}>{dayShort(newer)} →</a> : <a href={base}>Latest picks →</a>}
+  </nav>
+</Base>

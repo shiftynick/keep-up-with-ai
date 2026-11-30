@@ -17,7 +17,8 @@ const related = sources.filter((s) => s.kind === source.kind && s.id !== source.
 const by = source.author && source.author !== source.name ? ` by ${source.author}` : '';
 const base = import.meta.env.BASE_URL;
 const noun = source.kind === 'youtube' ? 'videos' : source.kind === 'podcast' ? 'episodes' : 'posts';
-const picked = picks.filter((p) => p.sourceId === source.id);
+const allPicked = picks.filter((p) => p.sourceId === source.id);
+const picked = allPicked.slice(0, 20);
 const pickedUrls = new Set(picked.map((p) => p.url));
 const recent = items.filter((i) => !pickedUrls.has(i.url));
 
@@ -64,7 +65,11 @@ const jsonLd = {
   {picked.length > 0 && (
     <section class="stream" aria-labelledby="picked-h">
       <h2 id="picked-h">Picked from {source.name}</h2>
-      <p class="section-sub">{picked.length} {picked.length === 1 ? 'post' : 'posts'} hand-picked for Keep Up With AI.</p>
+      <p class="section-sub">
+        {allPicked.length > picked.length
+          ? <>The latest {picked.length} of {allPicked.length} hand-picked posts. <a href={`${base}picks/`}>Browse all picks by day</a>.</>
+          : <>{picked.length} {picked.length === 1 ? 'post' : 'posts'} hand-picked for Keep Up With AI.</>}
+      </p>
       <ol class="items">{picked.map((item) => <StreamItem item={item} showSource={false} />)}</ol>
     </section>
   )}

@@ -71,13 +71,13 @@ export function setSourceStatus(id, { ok, error, count }) {
 
 const row = (r) => r && { ...r, extra: r.extra ? JSON.parse(r.extra) : null };
 
-export function listItems({ status = 'new', kindSources, source, limit = 300 } = {}) {
+export function listItems({ status = 'new', kindSources, source, limit = 300, offset = 0 } = {}) {
   const where = ['status = ?'];
   const args = [status];
   if (source) { where.push('source_id = ?'); args.push(source); }
   if (kindSources) { where.push(`source_id IN (${kindSources.map(() => '?').join(',') || "''"})`); args.push(...kindSources); }
   const order = status === 'new' ? 'date DESC' : 'COALESCE(decided_at, date) DESC';
-  return db.prepare(`SELECT * FROM items WHERE ${where.join(' AND ')} ORDER BY ${order} LIMIT ?`).all(...args, limit).map(row);
+  return db.prepare(`SELECT * FROM items WHERE ${where.join(' AND ')} ORDER BY ${order} LIMIT ? OFFSET ?`).all(...args, limit, offset).map(row);
 }
 
 export function counts() {

@@ -63,6 +63,12 @@ async function fetchAll(): Promise<FeedResult> {
     const dates = [list[0]?.date, ...picks.filter((p) => p.sourceId === id).map((p) => p.pickedAt ?? p.date)].filter(Boolean) as string[];
     if (dates.length) lastmod[`/s/${id}/`] = dates.sort().at(-1)!;
   }
+  for (const p of picks) {
+    const page = `/picks/${dayOf(p)}/`;
+    const t = p.pickedAt ?? p.date;
+    if (!lastmod[page] || t > lastmod[page]) lastmod[page] = t;
+    if (!lastmod['/picks/'] || t > lastmod['/picks/']) lastmod['/picks/'] = t;
+  }
   mkdirSync(CACHE_DIR, { recursive: true });
   writeFileSync(`${CACHE_DIR}/lastmod.json`, JSON.stringify(lastmod));
   console.log(`[feeds] ${withFeeds.length - failed.length}/${withFeeds.length} feeds ok, ${items.length} items`);
@@ -80,11 +86,13 @@ export const getFeeds = () => (pending ??= fetchAll());
 // Posts you approved in the studio and published. Only picks from sources still in the
 // list are shown.
 const known = new Set(sources.map((s) => s.id));
+const pickDay = new Intl.DateTimeFormat('en-CA', { timeZone: site.timeZone, year: 'numeric', month: '2-digit', day: '2-digit' });
+const dayOf = (p: Item) => pickDay.format(new Date(p.pickedAt ?? p.date));
 export const picks: Item[] = (picksJson as Item[])
   .filter((p) => known.has(p.sourceId))
-  .sort((a, b) => b.date.localeCompare(a.date));
+  .sort((a, b) => dayOf(b).localeCompare(dayOf(a)) || b.date.localeCompare(a.date));
 
-const newestPick = picks.map((p) => p.pickedAt ?? p.date).sort().at(-1);
+export const newestPick = picks.map((p) => p.pickedAt ?? p.date).sort().at(-1);
 
 /** The public stream: your picks, or the automatic stream until you've published any. */
 export async function getStream(): Promise<{ items: Item[]; curated: boolean; updatedAt: string }> {

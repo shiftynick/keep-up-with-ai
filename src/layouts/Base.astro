@@ -6,8 +6,10 @@ interface Props {
   title?: string;
   description?: string;
   jsonLd?: object;
+  /** When set, the page checks every 15 minutes for newly published picks and refreshes. */
+  refreshStamp?: string;
 }
-const { title, description = site.description, jsonLd } = Astro.props;
+const { title, description = site.description, jsonLd, refreshStamp } = Astro.props;
 const fullTitle = title ? `${title} | ${site.shortName}` : `${site.name}: the short list for software engineers`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const base = import.meta.env.BASE_URL;
@@ -91,6 +93,36 @@ const ogImage = new URL(`${base}og.png`, Astro.site);
       </p>
       <slot name="footer" />
     </footer>
+
+    {refreshStamp !== undefined && (
+      <div id="fresh" class="fresh" role="status" hidden>
+        <span>New picks are in.</span>
+        <button type="button">Refresh</button>
+      </div>
+      <script is:inline define:vars={{ stamp: refreshStamp, url: `${base}version.json` }}>
+        // Every 15 minutes, check whether new picks were published. Reload if the reader is at
+        // the top of the page or away from the tab; otherwise offer a button, so nobody loses
+        // their place mid-read.
+        const box = document.getElementById('fresh');
+        box.querySelector('button').addEventListener('click', () => location.reload());
+        const EVERY = 15 * 60 * 1000;
+        let last = Date.now();
+        async function check() {
+          last = Date.now();
+          try {
+            const res = await fetch(url, { cache: 'no-store' });
+            const { updated } = await res.json();
+            if (!updated || updated === stamp) return;
+            if (document.hidden || window.scrollY < 300) location.reload();
+            else box.hidden = false;
+          } catch {}
+        }
+        setInterval(check, EVERY);
+        document.addEventListener('visibilitychange', () => {
+          if (!document.hidden && Date.now() - last >= EVERY) check();
+        });
+      </script>
+    )}
 
     <script>
       const toggle = document.getElementById('theme-toggle')!;
