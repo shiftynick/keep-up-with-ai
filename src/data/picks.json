@@ -1,5 +1,35 @@
 [
   {
+    "id": "80aca367a6e13fb3",
+    "sourceId": "x-kimmonismus",
+    "title": "Looks like we now know what Anthropic's big cryptography paper is about: Nadim Kobeissi and Charles Hoskinson both posted hashes of the title. I recomputed them myself and both match \"Quasi-polynomial quantum algorithms for integral lattices and module lattices of small rank over power-of-two cyclotomic rings\". And Kobeissi says Claude seems to have found the result entirely through prompting. That would be massive: Right now the whole internet is switching to new encryption that's supposed to survive quantum computers. Chrome, Signal and iMessage already use it. This paper goes after exactly the math that new encryption is built on. So the new lock might have a flaw before it's even fully installed. @QualiaQuanta Feel free not to believe me! I've seen the entire result, and know it's real. You'll find out soon enough! Here's a SHA3 hash of the paper's title: 560296b35da4dc4add8104d573b5c479eb3c97c66b677a3513b5aaa6432aa387",
+    "url": "https://x.com/kimmonismus/status/2127407449070002565",
+    "date": "2026-11-30T14:20:35.000Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/media/HYYRsvOWQAAueqS.png?name=orig",
+    "pickedAt": "2026-11-30T14:29:48.673Z"
+  },
+  {
+    "id": "fc5f805c35b9ff79",
+    "sourceId": "interconnects",
+    "title": "My recent talks on the state of post-training & open models",
+    "url": "https://www.interconnects.ai/p/my-recent-talks-on-the-state-of-post",
+    "date": "2026-11-30T14:15:28.000Z",
+    "excerpt": "Some things I’ve spent a lot of time on in the last few months.",
+    "thumbnail": "https://substackcdn.com/image/youtube/w_728,c_limit/Ud4sQz-5TOk",
+    "pickedAt": "2026-11-30T14:30:48.582Z"
+  },
+  {
+    "id": "b9ff2a72e4df215a",
+    "sourceId": "ai-engineer-yt",
+    "title": "Proactive Agent Engineering — Sydney Runkle, LangChain",
+    "url": "https://www.youtube.com/watch?v=cjiIvQqN5eI",
+    "date": "2026-11-30T14:00:11.000Z",
+    "excerpt": "As agents take on longer goals, the bottleneck shifts to human attention. Sydney Runkle explains how proactive agents respond to events and schedules, and how memory helps them learn from past context, feedback and…",
+    "thumbnail": "https://i.ytimg.com/vi/cjiIvQqN5eI/mqdefault.jpg",
+    "pickedAt": "2026-11-30T14:30:22.019Z"
+  },
+  {
     "id": "dfc7ba1bde5e3116",
     "sourceId": "x-kimmonismus",
     "title": "Dario Amodei just explained why Anthropic has been holding back its newest models: Anthropic paused the general release of new frontier models until its misuse classifiers are good enough. It also pushed pretraining of its next model back by at least six weeks, from November to January! - Over 100 more staff are moving from the core capability teams (RL, pretraining, inference) to safety and security work. - For 14 days after training, a new frontier model won't be used to make future models more capable. That's a first speed limit on recursive self-improvement. He wants this in law for every frontier lab: a 60 to 90 day RSI waiting period and government testing that can block releases. So the slow down starts it seems.",
@@ -295,6 +325,16 @@
     "excerpt": "",
     "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2126470199301799936/img/SmOCKzsIelg5cG3E.jpg",
     "pickedAt": "2026-11-30T12:06:27.167Z"
+  },
+  {
+    "id": "671ab0baf3e057e0",
+    "sourceId": "x-swyx",
+    "title": "Thariq Shihipar pays for two $200 AI plans, Codex and Claude. He hasn't hit a limit on either. He's not short on tokens, he says. Not really short on smarter models. Maybe ambition. Same for most of us, honestly. A bigger plan won't help if the project is still a to-do app. Thariq on the Latent Space podcast.",
+    "url": "https://x.com/somi_ai/status/2126837757381415364",
+    "date": "2026-11-29T00:36:50.000Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2126837707410399233/img/2wGC77K4FeDYUouH.jpg",
+    "pickedAt": "2026-11-30T14:30:06.394Z"
   },
   {
     "id": "7b3fc29279d31f73",
