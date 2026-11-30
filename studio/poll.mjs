@@ -1,10 +1,10 @@
 // One check of every source: RSS/Atom feeds in parallel, then X profiles in a headless browser.
-import { execFile } from 'node:child_process';
 import { fetchFeed } from '../src/lib/core/feed-parse.mjs';
 import { fetchXSources } from './x-source.mjs';
 import { readSources } from './sources-file.mjs';
 import { addItems, keepNewestOnFirstCheck, setSourceStatus, startRun, finishRun, pruneRemovedSources, hasItem, threadRootOf, uncheckedXItems, saveClassification } from './db.mjs';
 import { classifyThreads } from './x-threads.mjs';
+import { notifyNew } from './notify.mjs';
 
 let running = null;
 export const isPolling = () => !!running;
@@ -66,9 +66,6 @@ async function doPoll({ notify, only }) {
 
   finishRun(run, fresh.length, errors);
   console.log(`[poll] ${new Date().toISOString()} ${fresh.length} new, ${Object.keys(errors).length} errors`);
-  if (notify && fresh.length) {
-    const names = [...new Set(fresh.map((i) => sources.find((s) => s.id === i.sourceId)?.name))].slice(0, 4).join(', ');
-    execFile('notify-send', ['-a', 'Keep Up With AI', `${fresh.length} new post${fresh.length === 1 ? '' : 's'} to review`, `From ${names}. Open http://127.0.0.1:4330`], () => {});
-  }
+  if (notify && fresh.length) await notifyNew(fresh, sources);
   return { newCount: fresh.length, errors };
 }

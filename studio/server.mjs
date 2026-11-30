@@ -9,6 +9,8 @@ import { readSources, writeSources } from './sources-file.mjs';
 import { detectSource } from './detect.mjs';
 import { picksState, writePicks, gitState, commitAndPush } from './publish.mjs';
 import { groupOf, slugify } from '../src/lib/core/sources-core.mjs';
+import { notifyNew } from './notify.mjs';
+import { settings } from './settings.mjs';
 
 const PORT = Number(process.env.KUWAI_PORT ?? 4330);
 const HOST = '127.0.0.1';
@@ -159,6 +161,16 @@ const routes = {
     return { ok: true, removedPosts: store.pruneRemovedSources(next.map((s) => s.id)) };
   },
 
+  'GET /api/notify': async () => {
+    const s = settings();
+    return { ntfyTopic: s.ntfyTopic ?? null, ntfyServer: s.ntfyServer ?? 'https://ntfy.sh', studioUrl: s.studioUrl ?? null };
+  },
+
+  'POST /api/notify/test': async () => {
+    await notifyNew([{ sourceId: 'test' }], [{ id: 'test', name: 'a test from the studio' }]);
+    return { sent: true };
+  },
+
   'POST /api/publish': async () => {
     const count = writePicks();
     const git = await gitState();
@@ -187,7 +199,7 @@ function match(method, pathname) {
   return null;
 }
 
-const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml' };
+const TYPES = { '.webmanifest': 'application/manifest+json', '.png': 'image/png', '.html': 'text/html; charset=utf-8', '.js': 'text/javascript; charset=utf-8', '.css': 'text/css; charset=utf-8', '.svg': 'image/svg+xml' };
 
 const server = createServer(async (req, res) => {
   const url = new URL(req.url, `http://${req.headers.host}`);
@@ -195,8 +207,11 @@ const server = createServer(async (req, res) => {
     if (url.pathname.startsWith('/api/')) {
       // Local-only API: refuse requests from other web pages (CSRF) and non-JSON writes.
       if (req.method !== 'GET') {
+        // Same-origin only. Behind `tailscale serve` the page's origin is https://<machine>.ts.net:<port>,
+        // which matches the Host header Tailscale forwards; another website's origin never does.
         const origin = req.headers.origin;
-        if (origin && !ORIGINS.has(origin)) return json(res, 403, { error: 'forbidden origin' });
+        const sameOrigin = origin && [`https://${req.headers.host}`, `http://${req.headers.host}`].includes(origin);
+        if (origin && !ORIGINS.has(origin) && !sameOrigin) return json(res, 403, { error: 'forbidden origin' });
         if (!String(req.headers['content-type'] || '').includes('application/json')) return json(res, 415, { error: 'send JSON' });
       }
       const hit = match(req.method, url.pathname);

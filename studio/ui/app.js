@@ -217,6 +217,26 @@ function toast(msg, onUndo) {
 }
 
 // ---------- sources ----------
+async function renderNotify() {
+  const n = await api('/api/notify');
+  const info = $('#notify-info');
+  if (!n.ntfyTopic) {
+    info.textContent = 'Desktop notifications only. Add an ntfy topic in studio/data/settings.json for phone notifications.';
+    return;
+  }
+  info.replaceChildren(
+    'Subscribe to the topic ',
+    h('code', {}, n.ntfyTopic),
+    ' in the ntfy app (server ',
+    h('code', {}, n.ntfyServer),
+    ') to get a notification when new posts arrive. Keep the topic name private.',
+  );
+}
+$('#notify-test').addEventListener('click', async () => {
+  await api('/api/notify/test', { method: 'POST', body: {} });
+  toast('Test notification sent');
+});
+
 function renderSources() {
   const wrap = $('#source-list');
   wrap.replaceChildren(
@@ -338,7 +358,7 @@ function setTab(tab) {
   $$('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
   $('#items-view').hidden = tab === 'sources';
   $('#sources-view').hidden = tab !== 'sources';
-  if (tab === 'sources') renderSources();
+  if (tab === 'sources') { renderSources(); renderNotify(); }
   else loadItems();
 }
 $$('.tabs button').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));

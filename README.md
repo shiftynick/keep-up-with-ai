@@ -78,7 +78,9 @@ Fork it to make your own list for another topic.
     npm run studio    # the curation studio, at http://127.0.0.1:4330
     npm run check     # validate sources.yaml and test each feed
 
-Edit `src/site.config.ts` for the name, tagline and curator, and `src/data/sources.yaml` for the list. The studio keeps its local database in `studio/data/` (git-ignored). To run it in the background on Linux, see `studio/keep-up-with-ai-studio.service`. The X fallback needs Chromium (`/usr/bin/chromium`, or set `CHROMIUM_PATH`).
+Edit `src/site.config.ts` for the name, tagline and curator, and `src/data/sources.yaml` for the list.
+
+For push notifications when new posts arrive, create `studio/data/settings.json` with `{"ntfyTopic": "<a long random name>", "studioUrl": "<where you open the studio>"}` and subscribe to that topic in the [ntfy](https://ntfy.sh) app. To curate from your phone, expose the studio on a private network only, for example `tailscale serve --bg --https=4330 http://127.0.0.1:4330`. The studio has no login of its own, so never expose it publicly. The studio keeps its local database in `studio/data/` (git-ignored). To run it in the background on Linux, see `studio/keep-up-with-ai-studio.service`. The X fallback needs Chromium (`/usr/bin/chromium`, or set `CHROMIUM_PATH`).
 
 ## License
 
