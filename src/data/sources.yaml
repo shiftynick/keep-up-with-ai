@@ -47,6 +47,14 @@
   feed: https://magazine.sebastianraschka.com/feed
   note: Clear explanations of new LLM research and architectures, written for engineers rather than reviewers.
 
+- id: zvi
+  name: Don't Worry About the Vase
+  kind: newsletter
+  author: Zvi Mowshowitz
+  url: https://thezvi.substack.com
+  feed: https://thezvi.substack.com/feed
+  note: Exhaustive weekly AI roundups covering every release, paper and argument, with sharp takes.
+
 - id: theo-yt
   name: Theo - t3.gg
   kind: youtube

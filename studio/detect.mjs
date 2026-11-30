@@ -23,8 +23,13 @@ async function fromFeed(feedUrl, pageUrl) {
   if (!looksLikeFeed(text)) throw new Error('That URL is not an RSS or Atom feed');
   const title = decodeHtml(text.match(/<title>(?:<!\[CDATA\[)?([\s\S]*?)(?:\]\]>)?<\/title>/i)?.[1] ?? '');
   const link = text.match(/<link>([^<]+)<\/link>/i)?.[1] ?? text.match(/<link[^>]+rel=["']alternate["'][^>]+href=["']([^"']+)/i)?.[1];
-  const isPodcast = /xmlns:itunes|<enclosure[^>]+audio\//i.test(text);
-  const isNewsletter = /substack|beehiiv|buttondown|ghost\.io|convertkit/i.test(feedUrl + (link ?? ''));
+  // Newsletter platforms (Substack especially) add podcast markup to every feed, so only call it
+  // a podcast when most posts actually carry audio.
+  const items = text.split(/<item[\s>]/i).length - 1;
+  const audio = (text.match(/<enclosure[^>]+type=["']audio\//gi) ?? []).length;
+  const isPodcast = items > 0 && audio / items > 0.5;
+  // Newsletter platforms, recognised by address or by the feed's own contents (custom domains).
+  const isNewsletter = /substack|beehiiv|buttondown|ghost\.io|convertkit/i.test(feedUrl + (link ?? '') + text.slice(0, 4000));
   const sample = parseFeed(text, { id: 'probe', url: pageUrl ?? link ?? feedUrl }).slice(0, 3);
   return {
     name: title || new URL(feedUrl).hostname,
