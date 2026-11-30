@@ -68,7 +68,10 @@ const routes = {
     const source = url.searchParams.get('source') || undefined;
     const kindSources = group ? readSources().filter((s) => groupOf(s.kind) === group).map((s) => s.id) : undefined;
     const { published } = picksState();
-    return store.listItems({ status, source, kindSources }).map((i) => ({ ...i, published: published.has(i.id) }));
+    const threads = store.threadCounts();
+    return store
+      .listItems({ status, source, kindSources })
+      .map((i) => ({ ...i, published: published.has(i.id), threadMore: (i.extra?.statusId && threads[i.extra.statusId]) || 0 }));
   },
 
   'PATCH /api/items/:id': async (req, url, [id]) => {

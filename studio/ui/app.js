@@ -130,6 +130,7 @@ function itemEl(it, i) {
         h('span', { class: 'src' }, src.name),
         h('span', { class: `badge badge-${src.kind}` }, LABEL[src.kind]),
         it.extra?.repost ? h('span', { class: 'tag' }, 'Repost') : null,
+        it.threadMore ? h('a', { class: 'tag', href: it.url, target: '_blank', rel: 'noopener', title: 'Open the thread on X' }, `Thread · ${it.threadMore} more`) : null,
         h('time', { datetime: it.date, title: new Date(it.date).toLocaleString() }, ago(it.date)),
         tab === 'approved' ? h('span', { class: `tag ${it.published ? 'live' : ''}` }, it.published ? 'On site' : 'Not published') : null,
       ),

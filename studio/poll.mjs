@@ -3,7 +3,8 @@ import { execFile } from 'node:child_process';
 import { fetchFeed } from '../src/lib/core/feed-parse.mjs';
 import { fetchXSources } from './x-source.mjs';
 import { readSources } from './sources-file.mjs';
-import { addItems, setSourceStatus, startRun, finishRun, pruneRemovedSources } from './db.mjs';
+import { addItems, setSourceStatus, startRun, finishRun, pruneRemovedSources, hasItem, threadRootOf, uncheckedXItems, saveClassification } from './db.mjs';
+import { classifyThreads } from './x-threads.mjs';
 
 let running = null;
 export const isPolling = () => !!running;
@@ -38,7 +39,21 @@ async function doPoll({ notify, only }) {
   if (xSources.length && process.env.KUWAI_SKIP_X !== '1') {
     try {
       const { items, errors: xErr } = await fetchXSources(xSources);
-      fresh.push(...addItems(items));
+      // Oldest first, so a thread's first post is stored before its replies.
+      const unseen = items.filter((i) => !hasItem(i.url)).sort((a, b) => a.date.localeCompare(b.date));
+      const seenNow = new Map();
+      await classifyThreads(unseen, (id) => seenNow.get(id) ?? threadRootOf(id));
+      for (const i of unseen) {
+        const sid = i.extra?.statusId;
+        if (sid) seenNow.set(sid, i.status === 'thread' ? i.extra.threadRoot : sid);
+        fresh.push(...addItems([i]));
+      }
+      // Inbox posts from before thread detection existed, or whose lookup failed last time.
+      const unchecked = uncheckedXItems(xSources.map((s) => s.id));
+      if (unchecked.length) {
+        await classifyThreads(unchecked.sort((a, b) => a.date.localeCompare(b.date)), (id) => threadRootOf(id));
+        unchecked.forEach(saveClassification);
+      }
       for (const s of xSources) {
         if (xErr[s.id]) { errors[s.id] = xErr[s.id]; setSourceStatus(s.id, { ok: false, error: xErr[s.id] }); }
         else setSourceStatus(s.id, { ok: true, count: items.filter((i) => i.sourceId === s.id).length });

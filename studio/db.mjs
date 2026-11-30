@@ -18,7 +18,7 @@ db.exec(`
     excerpt TEXT,
     thumbnail TEXT,
     extra TEXT,
-    status TEXT NOT NULL DEFAULT 'new',   -- new | approved | skipped | old
+    status TEXT NOT NULL DEFAULT 'new',   -- new | approved | skipped | old | thread (X thread continuation, hidden)
     note TEXT,
     first_seen TEXT NOT NULL,
     decided_at TEXT
@@ -51,7 +51,7 @@ export function addItems(items, { oldAfterDays = 3 } = {}) {
   const cutoff = Date.now() - oldAfterDays * 864e5;
   const fresh = [];
   for (const i of items) {
-    const status = new Date(i.date).getTime() < cutoff ? 'old' : 'new';
+    const status = i.status ?? (new Date(i.date).getTime() < cutoff ? 'old' : 'new');
     const r = insert.run(itemId(i.url), i.sourceId, i.title, i.url, i.date, i.excerpt ?? '', i.thumbnail ?? null, i.extra ? JSON.stringify(i.extra) : null, status, now);
     if (r.changes && status === 'new') fresh.push(i);
   }
@@ -111,6 +111,35 @@ export function pruneRemovedSources(keepIds) {
   const items = db.prepare("DELETE FROM items WHERE status IN ('new', 'old') AND source_id NOT IN (SELECT value FROM json_each(?))").run(keep).changes;
   db.prepare('DELETE FROM source_status WHERE source_id NOT IN (SELECT value FROM json_each(?))').run(keep);
   return items;
+}
+
+export const hasItem = (url) => !!db.prepare('SELECT 1 FROM items WHERE id = ?').get(itemId(url));
+
+/** Thread root (status id) for a known X post, by its status id. */
+export function threadRootOf(statusId) {
+  const r = db.prepare("SELECT status, json_extract(extra, '$.threadRoot') root FROM items WHERE json_extract(extra, '$.statusId') = ?").get(statusId);
+  if (!r) return null;
+  return r.status === 'thread' ? r.root : statusId;
+}
+
+/** X posts in the inbox that were never checked for being a thread continuation. */
+export function uncheckedXItems(sourceIds) {
+  if (!sourceIds.length) return [];
+  return db
+    .prepare(`SELECT * FROM items WHERE status = 'new' AND source_id IN (SELECT value FROM json_each(?)) AND COALESCE(json_extract(extra, '$.replyChecked'), 0) = 0`)
+    .all(JSON.stringify(sourceIds))
+    .map(row);
+}
+
+export function saveClassification(item) {
+  db.prepare('UPDATE items SET status = ?, extra = ? WHERE id = ?').run(item.status, JSON.stringify(item.extra), item.id);
+}
+
+/** Number of hidden thread parts under each thread root (by status id). */
+export function threadCounts() {
+  return Object.fromEntries(
+    db.prepare("SELECT json_extract(extra, '$.threadRoot') root, COUNT(*) n FROM items WHERE status = 'thread' GROUP BY 1").all().map((r) => [r.root, r.n]),
+  );
 }
 
 export function sourceStatuses() {
