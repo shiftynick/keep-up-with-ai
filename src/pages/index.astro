@@ -1,6 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import StreamItem from '../components/StreamItem.astro';
+import DayGroup from '../components/DayGroup.astro';
 import SourceCard from '../components/SourceCard.astro';
 import { site } from '../site.config';
 import { groups, sources } from '../lib/sources';
@@ -78,15 +79,7 @@ const jsonLd = {
       </div>
       {items.length === 0 && <p class="empty">Nothing here yet. The sources are listed alongside.</p>}
       {curated
-        ? days.map((d) => (
-            <section class="day-group">
-              <div class="day-head">
-                <h3>{dayLabel(d.key)}</h3>
-                <a href={`${base}picks/${d.key}/`}>{d.items.length} {d.items.length === 1 ? 'pick' : 'picks'}</a>
-              </div>
-              <ol class="items">{d.items.map((item) => <StreamItem item={item} />)}</ol>
-            </section>
-          ))
+        ? days.map((d) => <DayGroup day={d.key} items={d.items} heading={dayLabel(d.key)} href={`${base}picks/${d.key}/`} />)
         : items.length > 0 && <ol class="items">{items.map((item) => <StreamItem item={item} />)}</ol>}
       {curated && <a class="older" href={`${base}picks/`}>{olderCount > 0 ? `Older picks (${olderCount} more)` : 'All picks by day'}</a>}
     </section>
@@ -132,16 +125,18 @@ const jsonLd = {
     });
   }
 
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
-  const items = document.querySelectorAll<HTMLElement>('.items .item');
-  for (const btn of buttons) {
-    btn.addEventListener('click', () => {
-      const f = btn.dataset.filter;
-      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      items.forEach((el) => (el.hidden = f !== 'all' && el.dataset.group !== f));
-      // Hide a day's heading when none of its picks match the filter.
-      document.querySelectorAll<HTMLElement>('.day-group').forEach((g) => (g.hidden = !g.querySelector('.item:not([hidden])')));
-    });
+  // Type filters for the picks are handled in DayGroup (they combine with the story tags).
+  // This handles the uncurated fallback list, which has no day groups.
+  if (!document.querySelector('.day-group')) {
+    const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+    const items = document.querySelectorAll<HTMLElement>('.items .item');
+    for (const btn of buttons) {
+      btn.addEventListener('click', () => {
+        const f = btn.dataset.filter;
+        buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+        items.forEach((el) => (el.hidden = f !== 'all' && el.dataset.group !== f));
+      });
+    }
   }
 
   const share = document.getElementById('share') as HTMLButtonElement;

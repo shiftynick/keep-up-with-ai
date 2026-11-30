@@ -1,7 +1,7 @@
 ---
 // One page per day of picks, e.g. /picks/2026-11-30/.
 import Base from '../../layouts/Base.astro';
-import StreamItem from '../../components/StreamItem.astro';
+import DayGroup from '../../components/DayGroup.astro';
 import { site } from '../../site.config';
 import { picks, newestPick, type Item } from '../../lib/feeds';
 import { groupByDay, dayLabel, dayShort, type Day } from '../../lib/days';
@@ -55,7 +55,7 @@ const jsonLd = {
     <p class="lede">My picks from the AI posts, videos and episodes published on {dayShort(day.key)}, newest first.</p>
   </section>
   <section class="stream">
-    <ol class="items">{day.items.map((item) => <StreamItem item={item} />)}</ol>
+    <DayGroup day={day.key} items={day.items} />
   </section>
   <nav class="day-nav" aria-label="Other days">
     {older ? <a href={`${base}picks/${older}/`}>← {dayShort(older)}</a> : <span></span>}

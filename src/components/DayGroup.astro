@@ -1,0 +1,64 @@
+---
+// A day of picks: heading, the day's top-story tags (tap one to show only its posts), and the posts.
+import StreamItem from './StreamItem.astro';
+import type { Item } from '../lib/feeds';
+import { storiesFor } from '../lib/stories';
+
+interface Props { day: string; items: Item[]; heading?: string; href?: string }
+const { day, items, heading, href } = Astro.props;
+const stories = storiesFor(day, new Set(items.map((i) => i.id)));
+const storyOf = new Map<string, string>();
+for (const s of stories) for (const id of s.ids) storyOf.set(id, s.slug);
+---
+
+<section class="day-group" data-day={day}>
+  {heading && (
+    <div class="day-head">
+      <h3>{heading}</h3>
+      {href && <a href={href}>{items.length} {items.length === 1 ? 'pick' : 'picks'}</a>}
+    </div>
+  )}
+  {stories.length > 0 && (
+    <div class="stories" role="group" aria-label="Top stories">
+      {stories.map((s) => (
+        <button type="button" class="story" data-story={s.slug} aria-pressed="false">
+          {s.tag}<span class="story-count">{s.ids.length}</span>
+        </button>
+      ))}
+    </div>
+  )}
+  <ol class="items">{items.map((item) => <StreamItem item={item} story={storyOf.get(item.id)} />)}</ol>
+</section>
+
+<script>
+  // Filtering: the type filter ([data-filter] buttons, on the home page) and each day's story
+  // tag combine. A day is hidden when nothing in it matches.
+  let type = 'all';
+  function apply() {
+    for (const g of document.querySelectorAll<HTMLElement>('.day-group')) {
+      const story = g.dataset.story ?? '';
+      for (const el of g.querySelectorAll<HTMLElement>('.item')) {
+        el.hidden = (type !== 'all' && el.dataset.group !== type) || (!!story && el.dataset.story !== story);
+      }
+      g.hidden = !g.querySelector('.item:not([hidden])');
+    }
+  }
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const storyBtn = t.closest<HTMLButtonElement>('.story');
+    if (storyBtn) {
+      const g = storyBtn.closest<HTMLElement>('.day-group')!;
+      const on = g.dataset.story !== storyBtn.dataset.story;
+      g.dataset.story = on ? storyBtn.dataset.story : '';
+      g.querySelectorAll('.story').forEach((b) => b.setAttribute('aria-pressed', String(on && b === storyBtn)));
+      apply();
+      return;
+    }
+    const typeBtn = t.closest<HTMLButtonElement>('[data-filter]');
+    if (typeBtn) {
+      type = typeBtn.dataset.filter ?? 'all';
+      document.querySelectorAll('[data-filter]').forEach((b) => b.setAttribute('aria-pressed', String(b === typeBtn)));
+      apply();
+    }
+  });
+</script>

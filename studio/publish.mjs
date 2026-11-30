@@ -68,7 +68,9 @@ export async function commitAndPush() {
   const g = await gitState();
   if (!g.repo) throw new Error('This folder is not a git repository yet');
   updateReadme(); // keep the README's source list in step with sources.yaml
-  await run('git', ['add', 'src/data/picks.json', 'src/data/sources.yaml', 'README.md'], { cwd: ROOT });
+  const files = ['src/data/picks.json', 'src/data/sources.yaml', 'README.md'];
+  if (existsSync(new URL('../src/data/stories.json', import.meta.url))) files.push('src/data/stories.json');
+  await run('git', ['add', ...files], { cwd: ROOT });
   const staged = (await run('git', ['diff', '--cached', '--name-only'], { cwd: ROOT })).stdout.trim();
   if (staged) await run('git', ['commit', '-m', `Update picks (${new Date().toISOString().slice(0, 16).replace('T', ' ')})`], { cwd: ROOT });
   if (!g.remote) return { committed: !!staged, pushed: false, reason: 'no remote configured' };

@@ -11,6 +11,7 @@ import { picksState, writePicks, gitState, commitAndPush } from './publish.mjs';
 import { groupOf, slugify } from '../src/lib/core/sources-core.mjs';
 import { notifyNew } from './notify.mjs';
 import { settings } from './settings.mjs';
+import { updateStories } from './stories.mjs';
 
 const PORT = Number(process.env.KUWAI_PORT ?? 4330);
 const HOST = '127.0.0.1';
@@ -173,9 +174,12 @@ const routes = {
 
   'POST /api/publish': async () => {
     const count = writePicks();
+    // Tag the top stories of any day whose picks changed (Claude Haiku via the claude CLI).
+    // A failure here never blocks publishing; the site just keeps the previous tags.
+    const stories = await updateStories({ log: (m) => console.log(m) }).catch((e) => ({ error: e.message }));
     const git = await gitState();
-    if (!git.repo) return { count, pushed: false, reason: 'not a git repository' };
-    return { count, ...(await commitAndPush()) };
+    if (!git.repo) return { count, stories, pushed: false, reason: 'not a git repository' };
+    return { count, stories, ...(await commitAndPush()) };
   },
 
 };
@@ -218,6 +222,11 @@ const server = createServer(async (req, res) => {
       if (!hit) return json(res, 404, { error: 'not found' });
       return json(res, 200, await hit[0](req, url, hit[1]));
     }
+    if (url.pathname === '/') {
+      // One line per page open, so remote access (e.g. over Tailscale) can be checked in the logs.
+      const who = req.headers['tailscale-user-login'] ? `${req.headers['x-forwarded-for'] ?? '?'} via tailscale` : req.socket.remoteAddress;
+      console.log(`[open] ${who} ${req.headers['user-agent']?.match(/iPhone|iPad|Android|Mac|Windows|Linux/)?.[0] ?? ''}`);
+    }
     const file = url.pathname === '/' ? 'index.html' : url.pathname.slice(1);
     if (!/^[\w.-]+$/.test(file)) return json(res, 404, { error: 'not found' });
     const data = await readFile(new URL(file, UI));
@@ -229,6 +238,22 @@ const server = createServer(async (req, res) => {
     json(res, err.status ?? 500, { error: err.message });
   }
 });
+
+// Exit promptly on stop/restart, even mid-check (a check that's cut short just runs again next time).
+for (const sig of ['SIGTERM', 'SIGINT']) process.on(sig, () => process.exit(0));
+
+// Optional extra address, e.g. this machine's Tailscale IP ("100.x.y.z:4331"), for devices that
+// can't resolve the .ts.net name. Set "extraListen" in studio/data/settings.json. Only ever
+// use a private-network address here: the studio has no login.
+const extra = settings().extraListen;
+if (extra) {
+  const [h, p] = extra.split(':');
+  if (!/^(100\.|10\.|192\.168\.|127\.)/.test(h)) console.warn(`[studio] refusing extraListen on non-private address ${h}`);
+  else
+    createServer((req, res) => server.emit('request', req, res))
+      .on('error', (e) => console.warn(`[studio] extraListen failed: ${e.message}`))
+      .listen(Number(p), h, () => console.log(`Also listening on http://${extra}`));
+}
 
 server.listen(PORT, HOST, () => {
   console.log(`Keep Up With AI studio: http://${HOST}:${PORT} (checking every ${INTERVAL_MS / 60_000} min)`);
