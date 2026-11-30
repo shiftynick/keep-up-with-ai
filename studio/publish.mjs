@@ -63,7 +63,7 @@ export async function gitState() {
   return { repo: true, remote: !!remote, branch, dataDirty, ahead };
 }
 
-/** Commits picks.json and sources.yaml, then pushes (Netlify rebuilds on push). Only called when you press Publish. */
+/** Commits picks.json, sources.yaml, stories.json and the README list, then pushes. Only called when you press Publish. */
 export async function commitAndPush() {
   const g = await gitState();
   if (!g.repo) throw new Error('This folder is not a git repository yet');

@@ -1,7 +1,9 @@
-# Netlify builds the site from this repo on every push (the studio's Publish button pushes).
+# The site now lives on Cloudflare Pages (https://keep-up-with-ai.pages.dev); see scripts/deploy.mjs.
+# Netlify only serves a permanent redirect from the old address, so links shared earlier keep working.
+#
+# Netlify builds only when this file or the redirect folder changes, so ordinary pushes don't
+# use Netlify credits.
 [build]
-  command = "npm run build"
-  publish = "dist"
-
-[build.environment]
-  NODE_VERSION = "24"
+  command = "echo 'Redirect-only site'"
+  publish = "netlify-redirect"
+  ignore = "git diff --quiet $CACHED_COMMIT_REF $COMMIT_REF -- netlify.toml netlify-redirect/"

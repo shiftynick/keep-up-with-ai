@@ -2,8 +2,8 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 import { readFileSync } from 'node:fs';
 
-// Netlify sets URL to the site's primary address (your custom domain once connected).
-// SITE_URL overrides it; BASE_PATH is only needed when hosting under a subpath.
+// The site's public address. scripts/deploy.mjs sets SITE_URL; change the fallback when you add
+// a custom domain. BASE_PATH is only needed when hosting under a subpath.
 const base = (process.env.BASE_PATH ?? '/').replace(/\/?$/, '/');
 
 // Written during the build by src/lib/feeds.ts: the date each page's content last changed.
@@ -17,7 +17,7 @@ const lastmod = (url) => {
 };
 
 export default defineConfig({
-  site: process.env.SITE_URL ?? process.env.URL ?? 'https://keep-up-with-ai.netlify.app',
+  site: process.env.SITE_URL ?? 'https://keep-up-with-ai.pages.dev',
   base,
   trailingSlash: 'ignore',
   // Keep the line breaks between text and links in templates (compression drops those spaces).

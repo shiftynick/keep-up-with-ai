@@ -13,6 +13,7 @@ import { notifyNew } from './notify.mjs';
 import { settings } from './settings.mjs';
 import { updateStories } from './stories.mjs';
 import { readAnalytics, refreshAnalytics } from './analytics.mjs';
+import { deploy } from '../scripts/deploy.mjs';
 
 const PORT = Number(process.env.KUWAI_PORT ?? 4330);
 const HOST = '127.0.0.1';
@@ -183,8 +184,15 @@ const routes = {
     // A failure here never blocks publishing; the site just keeps the previous tags.
     const stories = await updateStories({ log: (m) => console.log(m) }).catch((e) => ({ error: e.message }));
     const git = await gitState();
-    if (!git.repo) return { count, stories, pushed: false, reason: 'not a git repository' };
-    const result = { count, stories, ...(await commitAndPush()) };
+    // Commit and push keep the repo in sync; the deploy to Cloudflare Pages is what updates the site.
+    const pushed = git.repo ? await commitAndPush().catch((e) => ({ pushed: false, reason: e.message })) : { pushed: false, reason: 'not a git repository' };
+    let deployed;
+    try {
+      deployed = await deploy({ log: (m) => console.log(m) });
+    } catch (e) {
+      deployed = { error: e.message.split('\n').slice(-3).join(' ').slice(0, 300) };
+    }
+    const result = { count, stories, ...pushed, deployed };
     // Grab the latest analytics while we're at it (never blocks publishing).
     refreshAnalytics().catch((e) => console.warn(`[analytics] ${e.message}`));
     return result;

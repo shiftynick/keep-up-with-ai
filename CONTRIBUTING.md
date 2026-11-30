@@ -40,7 +40,7 @@ Before opening the PR, run:
     npm install
     npm run check
 
-This validates the file and fetches the feed of every new or changed source. The same check runs on your pull request, and Netlify posts a preview of the site with your change. Please don't edit `src/data/picks.json` or the source list in `README.md`; both are generated.
+This validates the file and fetches the feed of every new or changed source. The same check runs on your pull request. Please don't edit `src/data/picks.json` or the source list in `README.md`; both are generated.
 
 ## Code changes
 

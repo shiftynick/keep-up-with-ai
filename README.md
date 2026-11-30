@@ -2,12 +2,12 @@
 
 **The short list for software engineers who want to keep up with AI.** A curated set of newsletters, YouTube channels, podcasts and X accounts worth your attention, plus a hand-picked feed of the posts that matter from them.
 
-**→ [keep-up-with-ai.netlify.app](https://keep-up-with-ai.netlify.app/)**
+**→ [keep-up-with-ai.pages.dev](https://keep-up-with-ai.pages.dev/)**
 
 These are my personal picks. Plenty of people would choose differently, and that's fine. These are the sources that have given me the best alpha and the most up-to-the-minute information: what I need to stay on the cutting edge while AI moves this fast. ([@shiftynick](https://x.com/shiftynick))
 
-- **Subscribe** to the hand-picked posts by RSS: [`/feed.xml`](https://keep-up-with-ai.netlify.app/feed.xml)
-- **Import every source** into your RSS reader in one step: [`/keep-up-with-ai.opml`](https://keep-up-with-ai.netlify.app/keep-up-with-ai.opml)
+- **Subscribe** to the hand-picked posts by RSS: [`/feed.xml`](https://keep-up-with-ai.pages.dev/feed.xml)
+- **Import every source** into your RSS reader in one step: [`/keep-up-with-ai.opml`](https://keep-up-with-ai.pages.dev/keep-up-with-ai.opml)
 - **Suggest a source** or report a broken one: [open an issue](https://github.com/shiftynick/keep-up-with-ai/issues/new/choose)
 
 ## The sources
@@ -63,9 +63,9 @@ You can also open a pull request that edits [`src/data/sources.yaml`](src/data/s
 
 ## How it works
 
-The site is a static [Astro](https://astro.build) build hosted on Netlify. The source list lives in `src/data/sources.yaml`, and the hand-picked posts in `src/data/picks.json`.
+The site is a static [Astro](https://astro.build) build hosted on Cloudflare Pages. The source list lives in `src/data/sources.yaml`, and the hand-picked posts in `src/data/picks.json`.
 
-Picks are chosen in a small local app, the studio (`studio/`). It checks every source every 15 minutes, collects new posts in an inbox, and lets the curator approve or skip each one and add a note. Publishing commits the picks and pushes, and Netlify rebuilds the site.
+Picks are chosen in a small local app, the studio (`studio/`). It checks every source every 15 minutes, collects new posts in an inbox, and lets the curator approve or skip each one and add a note. Publishing commits the picks, pushes, builds the site and uploads it to Cloudflare Pages.
 
 Newsletters, blogs, YouTube and podcasts are read from their RSS feeds. X accounts come from FxTwitter's free per-profile feeds, with a logged-out headless browser as a fallback.
 
@@ -77,6 +77,7 @@ Fork it to make your own list for another topic.
     npm run dev       # the site, at http://localhost:4321
     npm run studio    # the curation studio, at http://127.0.0.1:4330
     npm run check     # validate sources.yaml and test each feed
+    npm run deploy    # build and upload to Cloudflare Pages (uses the Cloudflare CLI's login)
 
 Edit `src/site.config.ts` for the name, tagline and curator, and `src/data/sources.yaml` for the list.
 

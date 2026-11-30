@@ -1,0 +1,12 @@
+---
+import Base from '../layouts/Base.astro';
+const base = import.meta.env.BASE_URL;
+---
+
+<Base title="Page not found" description="That page doesn't exist on Keep Up With AI.">
+  <section class="hero hero-small">
+    <p class="eyebrow">404</p>
+    <h1>Page not found</h1>
+    <p class="lede">That page doesn't exist, or it moved. Try the <a href={base}>latest picks</a> or <a href={`${base}picks/`}>all picks by day</a>.</p>
+  </section>
+</Base>

@@ -8,7 +8,7 @@ selection of posts and the curator's notes in `src/data/picks.json`, and the sou
 in `README.md`.
 
 You may share and adapt it for any purpose, as long as you give credit, for example:
-"Based on [Keep Up With AI](https://keep-up-with-ai.netlify.app/) by shiftynick, CC BY 4.0".
+"Based on [Keep Up With AI](https://keep-up-with-ai.pages.dev/) by shiftynick, CC BY 4.0".
 
 Post titles, excerpts, thumbnails and other material quoted from the listed sources belong
 to their respective authors and are not covered by this license.

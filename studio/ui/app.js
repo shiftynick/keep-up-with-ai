@@ -499,11 +499,14 @@ $('#poll-now').addEventListener('click', async () => {
 $('#publish').addEventListener('click', async (e) => {
   const btn = e.target;
   btn.disabled = true;
-  btn.textContent = 'Tagging stories and publishing…';
+  btn.textContent = 'Publishing (about a minute)…';
   try {
     const r = await api('/api/publish', { method: 'POST', body: {} });
     const tagNote = r.stories?.error ? ` Story tagging failed: ${r.stories.error}` : r.stories?.failed ? ` Story tagging failed for ${r.stories.failed} day(s); kept the old tags.` : '';
-    toast((r.pushed ? `Published ${r.count} picks. Netlify is rebuilding the site (about a minute).` : `Saved ${r.count} picks, but not pushed: ${r.reason ?? 'nothing new to commit'}`) + tagNote);
+    const site = r.deployed?.error
+      ? `Saved ${r.count} picks, but the deploy failed: ${r.deployed.error}`
+      : `Published ${r.count} picks. The site is updated.`;
+    toast(site + (r.pushed === false && r.reason && r.reason !== 'nothing new to commit' ? ` (Git: ${r.reason})` : '') + tagNote);
   } catch (err) {
     toast(`Publish failed: ${err.message}`);
   } finally {
