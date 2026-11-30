@@ -55,7 +55,7 @@ const routes = {
     const sources = sourcesWithStatus();
     store.pruneRemovedSources(sources.map((s) => s.id)); // catches sources removed by editing sources.yaml directly
     return {
-      counts: store.counts(),
+      counts: store.counts(sources.map((s) => s.id)),
       lastRun: store.lastRun() ?? null,
       polling: isPolling(),
       nextPollAt,

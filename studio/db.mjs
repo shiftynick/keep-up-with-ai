@@ -80,8 +80,13 @@ export function listItems({ status = 'new', kindSources, source, limit = 300, of
   return db.prepare(`SELECT * FROM items WHERE ${where.join(' AND ')} ORDER BY ${order} LIMIT ? OFFSET ?`).all(...args, limit, offset).map(row);
 }
 
-export function counts() {
-  return Object.fromEntries(db.prepare('SELECT status, COUNT(*) n FROM items GROUP BY status').all().map((r) => [r.status, r.n]));
+/** Posts per status, counting only sources still in the list (when given). */
+export function counts(sourceIds) {
+  const sql = sourceIds
+    ? 'SELECT status, COUNT(*) n FROM items WHERE source_id IN (SELECT value FROM json_each(?)) GROUP BY status'
+    : 'SELECT status, COUNT(*) n FROM items GROUP BY status';
+  const rows = sourceIds ? db.prepare(sql).all(JSON.stringify(sourceIds)) : db.prepare(sql).all();
+  return Object.fromEntries(rows.map((r) => [r.status, r.n]));
 }
 
 export function updateItem(id, { status, note }) {
