@@ -113,6 +113,16 @@ export function pruneRemovedSources(keepIds) {
   return items;
 }
 
+export const sourceHasItems = (sourceId) => !!db.prepare('SELECT 1 FROM items WHERE source_id = ? LIMIT 1').get(sourceId);
+
+/** On a source's first check, its newest post goes to the inbox even if it's older than the backlog cutoff. */
+export function keepNewestOnFirstCheck(sourceId, items) {
+  if (!items.length || sourceHasItems(sourceId)) return items;
+  const newest = items.reduce((a, b) => (b.date > a.date ? b : a));
+  newest.status ??= 'new';
+  return items;
+}
+
 export const hasItem = (url) => !!db.prepare('SELECT 1 FROM items WHERE id = ?').get(itemId(url));
 
 /** Thread root (status id) for a known X post, by its status id. */

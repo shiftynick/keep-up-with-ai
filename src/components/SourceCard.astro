@@ -9,7 +9,7 @@ const base = import.meta.env.BASE_URL;
 
 <li class="card">
   <div class="card-head">
-    <a class="card-name" href={source.url} rel="noopener">
+    <a class="card-name" href={source.url} target="_blank" rel="noopener">
       {source.name}{source.handle && <span class="card-handle">@{source.handle}</span>}
     </a>
     <span class={`badge badge-${source.kind}`}>{kindLabel[source.kind]}</span>

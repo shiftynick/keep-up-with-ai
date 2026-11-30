@@ -3,7 +3,7 @@ import { execFile } from 'node:child_process';
 import { fetchFeed } from '../src/lib/core/feed-parse.mjs';
 import { fetchXSources } from './x-source.mjs';
 import { readSources } from './sources-file.mjs';
-import { addItems, setSourceStatus, startRun, finishRun, pruneRemovedSources, hasItem, threadRootOf, uncheckedXItems, saveClassification } from './db.mjs';
+import { addItems, keepNewestOnFirstCheck, setSourceStatus, startRun, finishRun, pruneRemovedSources, hasItem, threadRootOf, uncheckedXItems, saveClassification } from './db.mjs';
 import { classifyThreads } from './x-threads.mjs';
 
 let running = null;
@@ -26,7 +26,7 @@ async function doPoll({ notify, only }) {
     sources.filter((s) => s.feed).map(async (s) => {
       try {
         const items = await fetchFeed(s, 20);
-        fresh.push(...addItems(items));
+        fresh.push(...addItems(keepNewestOnFirstCheck(s.id, items)));
         setSourceStatus(s.id, { ok: true, count: items.length });
       } catch (err) {
         errors[s.id] = err.message;
@@ -43,6 +43,7 @@ async function doPoll({ notify, only }) {
       const unseen = items.filter((i) => !hasItem(i.url)).sort((a, b) => a.date.localeCompare(b.date));
       const seenNow = new Map();
       await classifyThreads(unseen, (id) => seenNow.get(id) ?? threadRootOf(id));
+      for (const s of xSources) keepNewestOnFirstCheck(s.id, unseen.filter((i) => i.sourceId === s.id && i.status !== 'thread'));
       for (const i of unseen) {
         const sid = i.extra?.statusId;
         if (sid) seenNow.set(sid, i.status === 'thread' ? i.extra.threadRoot : sid);
