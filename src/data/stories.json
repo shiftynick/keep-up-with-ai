@@ -60,7 +60,7 @@
       }
     },
     "2026-11-28": {
-      "hash": "9732e09f1965d146",
+      "hash": "d330b3e72c829239",
       "stories": [
         {
           "tag": "Gemini 4 Neon released",
@@ -74,11 +74,19 @@
           "ids": [
             "62fdac7922096b1e",
             "25331683ad23516b",
-            "99786c9f7ae0835c"
+            "99786c9f7ae0835c",
+            "d59985f190a79f4b"
           ]
         },
         {
-          "tag": "Code versus image models for design",
+          "tag": "Post-training data and research",
+          "ids": [
+            "5216aab106753b1e",
+            "a210980fa9ce4001"
+          ]
+        },
+        {
+          "tag": "Code versus image design tools",
           "ids": [
             "bf7cbcda09a0a4c1",
             "87d0cc8b43709765"
@@ -86,23 +94,24 @@
         }
       ],
       "labels": {
-        "05c4e5531e6d57b0": "Podcast interview with Lovable CTO",
-        "7851f08b8719029f": "Commentary on open model benchmarking",
+        "05c4e5531e6d57b0": "Podcast interview on startup growth",
+        "7851f08b8719029f": "Commentary on open model benchmarks",
         "62fdac7922096b1e": "Commentary on AI risk narratives",
-        "211d16fb3edd79b3": "Conference talk on LLM judge hallucination",
-        "25331683ad23516b": "Commentary on Anthropic safety culture",
-        "99786c9f7ae0835c": "Commentary on podcast about acceleration",
-        "24ae2a3e6b82738e": "Personal reaction to Neon model",
-        "5216aab106753b1e": "Video on post-training research",
-        "a210980fa9ce4001": "Podcast on RL environment data",
-        "bf7cbcda09a0a4c1": "Blog post on code-driven illustrations",
-        "859add438dfe01e6": "Conference talk on autocomplete actions",
-        "1dc4a2a7da90cba2": "Podcast on AI and economists",
-        "df0437d20633555e": "Social post on distillation",
-        "3e12e9fc250e035c": "Social post on crypto agentic commerce",
-        "7b3fc29279d31f73": "Social post on upcoming Google model",
-        "7a385d6719e2de14": "Essay on AI creativity",
-        "87d0cc8b43709765": "Opinion on image models for UI"
+        "211d16fb3edd79b3": "Conference talk on agent evaluation",
+        "25331683ad23516b": "Opinion on Anthropic company culture",
+        "99786c9f7ae0835c": "Commentary on AI acceleration podcast",
+        "24ae2a3e6b82738e": "Personal reaction to new model",
+        "d59985f190a79f4b": "Newsletter item on safety pledges",
+        "5216aab106753b1e": "Recorded talk on research directions",
+        "a210980fa9ce4001": "Discussion on data vendor contracts",
+        "bf7cbcda09a0a4c1": "Blog post on design tooling",
+        "859add438dfe01e6": "Conference talk on enterprise agents",
+        "1dc4a2a7da90cba2": "Podcast argument on AI economics",
+        "df0437d20633555e": "Social post linking distillation tutorial",
+        "3e12e9fc250e035c": "Social post on crypto payments",
+        "7b3fc29279d31f73": "Social post on upcoming model",
+        "7a385d6719e2de14": "Essay on machine originality",
+        "87d0cc8b43709765": "Social reply on design tools"
       }
     },
     "2026-11-29": {
@@ -149,10 +158,22 @@
       }
     },
     "2026-11-30": {
-      "hash": "7358e2ccd0858af3",
+      "hash": "8ec021dc8b46e640",
       "stories": [
         {
-          "tag": "Gemini 4 Neon closing gap",
+          "tag": "Anthropic pauses frontier model release",
+          "ids": [
+            "dfc7ba1bde5e3116"
+          ]
+        },
+        {
+          "tag": "Claude-discovered Anthropic research result",
+          "ids": [
+            "bdb2b2be16de497e"
+          ]
+        },
+        {
+          "tag": "Gemini 4 Neon versus Opus 5.5",
           "ids": [
             "a0ef3e5d090e8776",
             "6eb92f6b1bf3a411"
@@ -160,13 +181,16 @@
         }
       ],
       "labels": {
-        "c39f1efb6b73a508": "Opinion on AI market valuations",
-        "53546b7395f49da1": "Social post on account lockdown",
-        "e2d4f17637d72c77": "Interview on AI-proven Riemann hypothesis",
-        "039c5bc1eeb36fc4": "Anniversary post about ChatGPT launch",
-        "f63d5253337f6b8d": "Forecast on next year's automation",
+        "c39f1efb6b73a508": "Opinion on AI market bearishness",
+        "53546b7395f49da1": "Google statement on account lockdown",
+        "e2d4f17637d72c77": "Interview on AI and mathematics",
+        "039c5bc1eeb36fc4": "Social post on ChatGPT anniversary",
+        "f63d5253337f6b8d": "Prediction on robotics and Samsung",
         "6eb92f6b1bf3a411": "Reflection on four years progress",
-        "a0ef3e5d090e8776": "Commentary on model-building competition"
+        "a0ef3e5d090e8776": "Analysis of DeepMind model catch-up",
+        "bdb2b2be16de497e": "Report on unpublished Anthropic result",
+        "13fff7672570d241": "Commentary on perplexity as intelligence",
+        "dfc7ba1bde5e3116": "Social post on Anthropic release delay"
       }
     }
   }

@@ -1,5 +1,35 @@
 [
   {
+    "id": "dfc7ba1bde5e3116",
+    "sourceId": "x-kimmonismus",
+    "title": "Dario Amodei just explained why Anthropic has been holding back its newest models: Anthropic paused the general release of new frontier models until its misuse classifiers are good enough. It also pushed pretraining of its next model back by at least six weeks, from November to January! - Over 100 more staff are moving from the core capability teams (RL, pretraining, inference) to safety and security work. - For 14 days after training, a new frontier model won't be used to make future models more capable. That's a first speed limit on recursive self-improvement. He wants this in law for every frontier lab: a 60 to 90 day RSI waiting period and government testing that can block releases. So the slow down starts it seems.",
+    "url": "https://x.com/kimmonismus/status/2127397342219219058",
+    "date": "2026-11-30T13:40:26.000Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/media/HYYIiFFX0AAqV1P.jpg?name=orig",
+    "pickedAt": "2026-11-30T13:41:31.697Z"
+  },
+  {
+    "id": "13fff7672570d241",
+    "sourceId": "zvi",
+    "title": "OpenAI Shares Perplexity As Measure of Intelligence",
+    "url": "https://thezvi.substack.com/p/openai-shares-perplexity-as-measure",
+    "date": "2026-11-30T13:32:04.000Z",
+    "excerpt": "OpenAI and Chief Scientist Jakub Pachocki propose a central measure of the intelligence of frontier models: Base model log-perplexity, essentially pretraining loss.",
+    "thumbnail": "https://substack-post-media.s3.amazonaws.com/public/images/f6be97a9-dff9-4993-b0ea-3de1649c272a_1672x941.png",
+    "pickedAt": "2026-11-30T13:41:35.829Z"
+  },
+  {
+    "id": "bdb2b2be16de497e",
+    "sourceId": "x-kimmonismus",
+    "title": "Confirmed and its getting very interesting: cryptographer Nadim Kobeissi says he has a copy of the result Anthropic plans to publish this week. \"Yes, it's very significant.\" According to Kobeissi, it seems to have been found entirely by prompting Claude. The paper should be out within 24 hours. I've obtained a copy of the cryptanalytic result that Anthropic plans to publish this week. Yes, there is a result. Yes, it's very significant. Perhaps uncharacteristically, and as much as I would honestly like to, I won't share more until Anthropic publishes the result, which s…",
+    "url": "https://x.com/kimmonismus/status/2127393665194574312",
+    "date": "2026-11-30T13:25:49.000Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/media/HYYFQCSWwAAm9kr.jpg?name=orig",
+    "pickedAt": "2026-11-30T13:38:28.256Z"
+  },
+  {
     "id": "a0ef3e5d090e8776",
     "sourceId": "x-natolambert",
     "title": "DeepMind \"coming out of no where\" with Gemini Neon and recent models to catch up to Anthropic's Claude Opus 5.5 should make people realize that building models is not magic. It should reduce the groupthink that Anthropic has an unassailable lead. We're so early in the story of LLMs. Building a model takes capital and talent, which many companies have. The hardest part seems to be sustaining culture and organizational excellence over years (which Anthropic has been the best at). The same logic says you should never count OpenAI out -- I bet they catch up soon.",
@@ -342,6 +372,16 @@
     "excerpt": "",
     "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2126710537647964160/img/7Yk5SxV3OuCRE59n.jpg",
     "pickedAt": "2026-11-30T12:10:49.758Z"
+  },
+  {
+    "id": "d59985f190a79f4b",
+    "sourceId": "zvi",
+    "title": "OpenAI Somewhat Embeds Good Evaluators",
+    "url": "https://thezvi.substack.com/p/openai-somewhat-embeds-good-evaluators",
+    "date": "2026-11-28T15:42:23.000Z",
+    "excerpt": "In response to Anthropic’s pledge to have independent embedded evaluators with employee-level access, Sam Altman pledged that OpenAI would do the same.",
+    "thumbnail": "https://substackcdn.com/image/fetch/$s_!pVvu!,f_auto,q_auto:good,fl_progressive:steep/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2Fe5d52de8-0037-4155-8d9f-99d7c2027d8c_1186x998.jpeg",
+    "pickedAt": "2026-11-30T13:41:41.455Z"
   },
   {
     "id": "24ae2a3e6b82738e",
