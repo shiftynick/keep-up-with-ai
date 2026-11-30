@@ -1,0 +1,99 @@
+{
+  "model": "haiku",
+  "days": {
+    "2026-11-25": {
+      "hash": "0cae421677896a4c",
+      "stories": [
+        {
+          "tag": "Jensen Huang returns to Nvidia",
+          "ids": [
+            "21f6449c26caa7e7"
+          ]
+        }
+      ]
+    },
+    "2026-11-26": {
+      "hash": "b319600c45492f6c",
+      "stories": []
+    },
+    "2026-11-27": {
+      "hash": "c533cf78a4c7dca9",
+      "stories": [
+        {
+          "tag": "Google Neon model",
+          "ids": [
+            "e25599e33c6b1b98"
+          ]
+        }
+      ]
+    },
+    "2026-11-28": {
+      "hash": "74648eb44960214f",
+      "stories": [
+        {
+          "tag": "Google Neon model",
+          "ids": [
+            "24ae2a3e6b82738e",
+            "7b3fc29279d31f73"
+          ]
+        },
+        {
+          "tag": "Lovable $600M ARR",
+          "ids": [
+            "05c4e5531e6d57b0"
+          ]
+        }
+      ]
+    },
+    "2026-11-29": {
+      "hash": "b417b38959a20338",
+      "stories": [
+        {
+          "tag": "Google DeepMind RSI comments",
+          "ids": [
+            "64d8615a004d8ae0",
+            "041016ddad83ab58",
+            "0b99b4bcf3a05880"
+          ]
+        },
+        {
+          "tag": "Anthropic RSA-2048 rumors",
+          "ids": [
+            "2788cc5a36cf8f9c",
+            "4c49caab7d5907a1",
+            "a9f751b270fef3ef"
+          ]
+        },
+        {
+          "tag": "Cryptography Incident Review Group",
+          "ids": [
+            "f693d9b507429ef6"
+          ]
+        },
+        {
+          "tag": "Left to Solve launch",
+          "ids": [
+            "8582acffd8a67c79"
+          ]
+        }
+      ]
+    },
+    "2026-11-30": {
+      "hash": "9cb3ab96134b6f33",
+      "stories": [
+        {
+          "tag": "Google Neon model",
+          "ids": [
+            "a0ef3e5d090e8776"
+          ]
+        },
+        {
+          "tag": "Google Antigravity account lockdown",
+          "ids": [
+            "53546b7395f49da1"
+          ]
+        }
+      ]
+    }
+  }
+}
