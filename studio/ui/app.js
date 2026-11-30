@@ -351,14 +351,106 @@ $('#detect-form').addEventListener('submit', async (e) => {
 });
 
 // ---------- tabs, filters, buttons ----------
+// ---------- analytics ----------
+const fmt = (n) => n.toLocaleString('en-US');
+function pageName(path) {
+  if (path === '/') return 'Home';
+  if (path === '/about/') return 'About';
+  if (path === '/picks/') return 'All picks by day';
+  const day = path.match(/^\/picks\/(\d{4}-\d{2}-\d{2})\/$/)?.[1];
+  if (day) return `Picks: ${new Date(day + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' })}`;
+  const src = path.match(/^\/s\/([^/]+)\/$/)?.[1];
+  if (src) return `Source: ${state.sources.find((s) => s.id === src)?.name ?? src}`;
+  return path;
+}
+
+function rankList(title, rows, label = (r) => r.name) {
+  const max = Math.max(1, ...rows.map((r) => r.views));
+  return h('section', { class: 'an-card' },
+    h('h3', {}, title),
+    rows.length
+      ? h('ol', { class: 'an-rank' }, ...rows.map((r) => h('li', {},
+          h('span', { class: 'an-name' }, label(r)),
+          h('span', { class: 'an-val' }, fmt(r.views)),
+          h('span', { class: 'an-track', 'aria-hidden': 'true' }, h('span', { class: 'an-fill', style: `width:${(r.views / max) * 100}%` })),
+        )))
+      : h('p', { class: 'muted' }, 'No data yet.'),
+  );
+}
+
+function dayChart(days) {
+  const max = Math.max(1, ...days.map((d) => d.visits));
+  const label = (d) => new Date(d.date + 'T12:00:00Z').toLocaleDateString('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric' });
+  const tip = h('div', { class: 'an-tip', hidden: true });
+  const show = (d, el) => {
+    tip.replaceChildren(h('strong', {}, label(d)), h('span', {}, `${fmt(d.visits)} visits · ${fmt(d.views)} page views`));
+    tip.hidden = false;
+    const box = el.parentElement.getBoundingClientRect();
+    const r = el.getBoundingClientRect();
+    tip.style.left = `${Math.min(Math.max(r.left - box.left + r.width / 2, 70), box.width - 70)}px`;
+  };
+  const bars = h('div', { class: 'an-bars', onmouseleave: () => (tip.hidden = true) },
+    ...days.map((d) => {
+      const col = h('button', { class: 'an-col', type: 'button', 'aria-label': `${label(d)}: ${d.visits} visits, ${d.views} page views` },
+        h('span', { class: 'an-bar', style: `height:${d.visits ? Math.max(3, (d.visits / max) * 100) : 0}%` }));
+      col.addEventListener('mouseenter', () => show(d, col));
+      col.addEventListener('focus', () => show(d, col));
+      col.addEventListener('click', () => show(d, col));
+      return col;
+    }),
+  );
+  return h('section', { class: 'an-card an-wide' },
+    h('h3', {}, 'Visits per day, last 30 days (UTC)'),
+    h('div', { class: 'an-chart' }, h('span', { class: 'an-max' }, fmt(max)), bars, tip),
+    h('div', { class: 'an-axis' }, h('span', {}, label(days[0])), h('span', {}, label(days.at(-1)))),
+  );
+}
+
+async function renderAnalytics({ refresh = false } = {}) {
+  const view = $('#analytics-view');
+  let a = await api('/api/analytics');
+  const stale = !a.fetchedAt || Date.now() - new Date(a.fetchedAt).getTime() > 3600e3;
+  if (refresh || stale) {
+    view.replaceChildren(h('p', { class: 'muted' }, 'Fetching the latest numbers from Cloudflare…'));
+    try {
+      a = await api('/api/analytics/refresh', { method: 'POST', body: {} });
+    } catch (err) {
+      if (!a.fetchedAt) return view.replaceChildren(h('p', { class: 'error' }, `Couldn't load analytics: ${err.message}`));
+      toast(`Couldn't refresh analytics: ${err.message}`);
+    }
+  }
+  const t = a.totals;
+  const tile = (label, v, sub) => h('div', { class: 'an-tile' }, h('span', { class: 'an-label' }, label), h('strong', {}, fmt(v)), h('span', { class: 'muted' }, sub));
+  view.replaceChildren(
+    h('div', { class: 'an-head' },
+      h('span', { class: 'muted' }, `Cloudflare Web Analytics · updated ${ago(a.fetchedAt)}`),
+      h('button', { class: 'btn btn-small', type: 'button', onclick: () => renderAnalytics({ refresh: true }) }, 'Refresh'),
+    ),
+    h('div', { class: 'an-tiles' },
+      tile('Visits today', t.day.visits, `${fmt(t.day.views)} page views`),
+      tile('Visits, 7 days', t.week.visits, `${fmt(t.week.views)} page views`),
+      tile('Visits, 30 days', t.month.visits, `${fmt(t.month.views)} page views`),
+    ),
+    h('div', { class: 'an-grid' },
+      dayChart(a.days),
+      rankList('Top pages, 7 days', a.pages, (r) => pageName(r.name)),
+      rankList('Referrers, 7 days', a.referrers, (r) => (r.name === '(none)' ? 'Direct or unknown' : r.name)),
+      rankList('Countries, 7 days', a.countries),
+      rankList('Devices, 7 days', a.devices),
+    ),
+  );
+}
+
 function setTab(tab) {
   state.tab = tab;
   history.replaceState(null, '', tab === 'new' ? location.pathname : `#${tab}`);
   state.cur = 0;
   $$('.tabs button').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === tab)));
-  $('#items-view').hidden = tab === 'sources';
+  $('#items-view').hidden = tab === 'sources' || tab === 'analytics';
   $('#sources-view').hidden = tab !== 'sources';
+  $('#analytics-view').hidden = tab !== 'analytics';
   if (tab === 'sources') { renderSources(); renderNotify(); }
+  else if (tab === 'analytics') renderAnalytics();
   else loadItems();
 }
 $$('.tabs button').forEach((b) => b.addEventListener('click', () => setTab(b.dataset.tab)));
@@ -439,7 +531,7 @@ document.addEventListener('keydown', (e) => {
 // ---------- boot ----------
 await refreshState();
 if (polling) watchPoll();
-setTab(['approved', 'skipped', 'sources'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'new');
+setTab(['approved', 'skipped', 'sources', 'analytics'].includes(location.hash.slice(1)) ? location.hash.slice(1) : 'new');
 setInterval(async () => {
   const before = Number($('[data-count="new"]').textContent || 0);
   const s = await refreshState();

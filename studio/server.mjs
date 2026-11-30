@@ -12,6 +12,7 @@ import { groupOf, slugify } from '../src/lib/core/sources-core.mjs';
 import { notifyNew } from './notify.mjs';
 import { settings } from './settings.mjs';
 import { updateStories } from './stories.mjs';
+import { readAnalytics, refreshAnalytics } from './analytics.mjs';
 
 const PORT = Number(process.env.KUWAI_PORT ?? 4330);
 const HOST = '127.0.0.1';
@@ -172,6 +173,10 @@ const routes = {
     return { sent: true };
   },
 
+  'GET /api/analytics': async () => readAnalytics() ?? { fetchedAt: null },
+
+  'POST /api/analytics/refresh': async () => refreshAnalytics(),
+
   'POST /api/publish': async () => {
     const count = writePicks();
     // Tag the top stories of any day whose picks changed (Claude Haiku via the claude CLI).
@@ -179,7 +184,10 @@ const routes = {
     const stories = await updateStories({ log: (m) => console.log(m) }).catch((e) => ({ error: e.message }));
     const git = await gitState();
     if (!git.repo) return { count, stories, pushed: false, reason: 'not a git repository' };
-    return { count, stories, ...(await commitAndPush()) };
+    const result = { count, stories, ...(await commitAndPush()) };
+    // Grab the latest analytics while we're at it (never blocks publishing).
+    refreshAnalytics().catch((e) => console.warn(`[analytics] ${e.message}`));
+    return result;
   },
 
 };
