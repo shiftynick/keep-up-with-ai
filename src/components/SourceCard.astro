@@ -1,0 +1,20 @@
+---
+import type { Source } from '../lib/sources';
+import { kindLabel } from '../lib/sources';
+
+interface Props { source: Source }
+const { source } = Astro.props;
+const base = import.meta.env.BASE_URL;
+---
+
+<li class="card">
+  <div class="card-head">
+    <a class="card-name" href={source.url} rel="noopener">
+      {source.name}{source.handle && <span class="card-handle">@{source.handle}</span>}
+    </a>
+    <span class={`badge badge-${source.kind}`}>{kindLabel[source.kind]}</span>
+  </div>
+  {source.author && source.author !== source.name && <p class="card-author">{source.author}</p>}
+  <p class="card-note">{source.note}</p>
+  {source.feed && <a class="card-more" href={`${base}s/${source.id}/`}>Recent posts</a>}
+</li>

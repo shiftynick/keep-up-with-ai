@@ -1,0 +1,198 @@
+# The curated list. Edit here or in the local studio (npm run studio).
+#
+# kind:  newsletter | blog | youtube | podcast | x
+# feed:  RSS/Atom URL. Sources with a feed are checked for new posts.
+#        YouTube: https://www.youtube.com/feeds/videos.xml?channel_id=<UC... id>
+#        X has no feed; the studio reads X profiles with a headless browser.
+# note:  one line on why it's worth following. This is what readers (and search
+#        engines) see, so write it in your own voice.
+
+- id: tldr-ai
+  name: TLDR AI
+  kind: newsletter
+  author: TLDR
+  url: https://tldr.tech/ai
+  feed: https://tldr.tech/api/rss/ai
+  note: A daily five-minute roundup of the AI launches, research and tools that matter to engineers.
+
+- id: latent-space
+  name: Latent Space
+  kind: newsletter
+  author: swyx & Alessio Fanelli
+  url: https://www.latent.space
+  feed: https://www.latent.space/feed
+  note: The newsletter and podcast that named the "AI engineer". Deep interviews with the people building the tools you use.
+
+- id: ainews
+  name: AINews
+  kind: newsletter
+  author: smol.ai
+  url: https://news.smol.ai
+  feed: https://news.smol.ai/rss.xml
+  note: A daily digest of what AI Twitter, Discord and Reddit argued about, so you don't have to read all of it.
+
+- id: simon-willison
+  name: Simon Willison's Weblog
+  kind: blog
+  author: Simon Willison
+  url: https://simonwillison.net
+  feed: https://simonwillison.net/atom/everything/
+  note: Hands-on notes from trying every new model and tool the day it ships. The best signal-to-hype ratio on the internet.
+
+- id: interconnects
+  name: Interconnects
+  kind: newsletter
+  author: Nathan Lambert
+  url: https://www.interconnects.ai
+  feed: https://www.interconnects.ai/feed
+  note: How models are actually trained and post-trained, with a close eye on open models.
+
+- id: ahead-of-ai
+  name: Ahead of AI
+  kind: newsletter
+  author: Sebastian Raschka
+  url: https://magazine.sebastianraschka.com
+  feed: https://magazine.sebastianraschka.com/feed
+  note: Clear explanations of new LLM research and architectures, written for engineers rather than reviewers.
+
+- id: import-ai
+  name: Import AI
+  kind: newsletter
+  author: Jack Clark
+  url: https://importai.substack.com
+  feed: https://importai.substack.com/feed
+  note: A weekly tour of research papers plus what they mean for policy and the wider world.
+
+- id: hamel
+  name: Hamel's Blog
+  kind: blog
+  author: Hamel Husain
+  url: https://hamel.dev
+  feed: https://hamel.dev/index.xml
+  note: The practical guide to evals and debugging LLM products. Read this before you ship.
+
+- id: eugene-yan
+  name: Eugene Yan
+  kind: blog
+  author: Eugene Yan
+  url: https://eugeneyan.com
+  feed: https://eugeneyan.com/rss/
+  note: Patterns for building LLM systems in production, from someone who does it at scale.
+
+- id: theo-yt
+  name: Theo - t3.gg
+  kind: youtube
+  author: Theo Browne
+  url: https://www.youtube.com/channel/UCbRP3c757lWg9M-U7TyEkXA
+  feed: https://www.youtube.com/feeds/videos.xml?channel_id=UCbRP3c757lWg9M-U7TyEkXA
+  note: Fast, opinionated takes on new models and AI dev tools from a working web developer.
+
+- id: ai-engineer-yt
+  name: AI Engineer
+  kind: youtube
+  url: https://www.youtube.com/@aiDotEngineer
+  feed: https://www.youtube.com/feeds/videos.xml?channel_id=UCLKPca3kwwd-B59HNr-_lvA
+  note: Talks from the AI Engineer conferences. Practitioners showing what works in production.
+
+- id: ai-explained-yt
+  name: AI Explained
+  kind: youtube
+  url: https://www.youtube.com/@aiexplained-official
+  feed: https://www.youtube.com/feeds/videos.xml?channel_id=UCNJ1Ymd5yFuUPtn21xtRbbw
+  note: Careful breakdowns of each major model release, benchmarks read critically.
+
+- id: dwarkesh-yt
+  name: Dwarkesh Patel
+  kind: youtube
+  url: https://www.youtube.com/@DwarkeshPatel
+  feed: https://www.youtube.com/feeds/videos.xml?channel_id=UCXl4i9dYBrFOabk0xGmbkRA
+  note: Long, well-researched interviews with lab leaders and researchers about where this is all going.
+
+- id: ai-daily-brief
+  name: The AI Daily Brief
+  kind: podcast
+  author: Nathaniel Whittemore
+  url: https://podcasts.apple.com/us/podcast/the-ai-daily-brief-artificial-intelligence-news/id1680633614
+  feed: https://anchor.fm/s/f7cac464/podcast/rss
+  note: A daily 20-minute rundown of the biggest AI news and what it means. The easiest way to stay current on a commute.
+
+- id: latent-space-pod
+  name: Latent Space Podcast
+  kind: podcast
+  author: swyx & Alessio Fanelli
+  url: https://podcasts.apple.com/us/podcast/latent-space-the-ai-engineer-podcast/id1674008350
+  feed: https://podcast.latent.space/feed.xml
+  note: Long technical interviews with the people building AI tools and infrastructure. The podcast for AI engineers.
+
+- id: practical-ai
+  name: Practical AI
+  kind: podcast
+  author: Daniel Whitenack & Chris Benson
+  url: https://practicalai.fm
+  feed: https://feeds.transistor.fm/practical-ai-machine-learning-data-science-llm
+  note: Grounded conversations about putting AI to work in real products, light on hype.
+
+- id: cognitive-revolution
+  name: The Cognitive Revolution
+  kind: podcast
+  author: Nathan Labenz
+  url: https://www.cognitiverevolution.ai
+  feed: https://feeds.megaphone.fm/RINTP3108857801
+  note: Deep, well-prepared interviews with founders and researchers across the whole AI stack.
+
+- id: hard-fork
+  name: Hard Fork
+  kind: podcast
+  author: Kevin Roose & Casey Newton (NYT)
+  url: https://www.nytimes.com/column/hard-fork
+  feed: https://feeds.simplecast.com/6HKOhNgS
+  note: The week's tech news with a heavy AI focus, for the wider context engineers often miss.
+
+- id: x-kimmonismus
+  name: Chubby
+  kind: x
+  handle: kimmonismus
+  url: https://x.com/kimmonismus
+  note: Posts AI news and model releases as they happen, all day.
+
+- id: x-karpathy
+  name: Andrej Karpathy
+  kind: x
+  handle: karpathy
+  url: https://x.com/karpathy
+  note: Founding member of OpenAI, ex-Tesla AI. Sets the vocabulary ("vibe coding", "Software 2.0").
+
+- id: x-simonw
+  name: Simon Willison
+  kind: x
+  handle: simonw
+  url: https://x.com/simonw
+  note: Live reactions to new releases, with links to the long-form writeup.
+
+- id: x-swyx
+  name: swyx
+  kind: x
+  handle: swyx
+  url: https://x.com/swyx
+  note: Tracks the AI engineering ecosystem as it forms.
+
+- id: x-natolambert
+  name: Nathan Lambert
+  kind: x
+  handle: natolambert
+  url: https://x.com/natolambert
+  note: Post-training and open-model news from inside the work.
+
+- id: x-rasbt
+  name: Sebastian Raschka
+  kind: x
+  handle: rasbt
+  url: https://x.com/rasbt
+  note: Short, clear summaries of new architectures and papers.
+
+- id: x-logan
+  name: Logan Kilpatrick
+  kind: x
+  handle: OfficialLoganK
+  url: https://x.com/OfficialLoganK
+  note: Google AI Studio and Gemini API. First to post developer-facing launches.

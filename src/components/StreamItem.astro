@@ -1,0 +1,30 @@
+---
+import type { Item } from '../lib/feeds';
+import { sources, kindLabel, groupOf } from '../lib/sources';
+
+interface Props { item: Item; showSource?: boolean }
+const { item, showSource = true } = Astro.props;
+const source = sources.find((s) => s.id === item.sourceId)!;
+const group = groupOf(source.kind);
+const date = new Date(item.date);
+const base = import.meta.env.BASE_URL;
+const sourceHref = source.feed ? `${base}s/${source.id}/` : source.url;
+---
+
+<li class="item" data-group={group}>
+  <div class="item-body">
+    <p class="item-meta">
+      {showSource && <a class="item-source" href={sourceHref}>{source.name}{source.handle && <span class="card-handle">@{source.handle}</span>}</a>}
+      <span class={`badge badge-${source.kind}`}>{kindLabel[source.kind]}</span>
+      <time datetime={item.date} data-rel>{date.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</time>
+    </p>
+    <h3 class={`item-title${source.kind === 'x' ? ' item-title-post' : ''}`}><a href={item.url} rel="noopener">{item.title}</a></h3>
+    {item.excerpt && <p class="item-excerpt">{item.excerpt}</p>}
+    {item.note && <p class="item-note"><span class="item-note-label">Why it matters</span> {item.note}</p>}
+  </div>
+  {item.thumbnail && (
+    <a class="item-thumb" href={item.url} rel="noopener" tabindex="-1" aria-hidden="true">
+      <img src={item.thumbnail} alt="" width="320" height="180" loading="lazy" decoding="async" referrerpolicy="no-referrer" />
+    </a>
+  )}
+</li>

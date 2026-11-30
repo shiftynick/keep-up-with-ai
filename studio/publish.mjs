@@ -1,0 +1,64 @@
+// Writes approved posts to src/data/picks.json (what the public site shows), and can
+// commit and push that change so the deploy picks it up.
+import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { execFile } from 'node:child_process';
+import { promisify } from 'node:util';
+import { approvedItems } from './db.mjs';
+
+const run = promisify(execFile);
+const ROOT = new URL('../', import.meta.url).pathname;
+export const PICKS_PATH = new URL('../src/data/picks.json', import.meta.url).pathname;
+
+const toPick = (i) => ({
+  id: i.id,
+  sourceId: i.source_id,
+  title: i.title,
+  url: i.url,
+  date: i.date,
+  excerpt: i.excerpt || '',
+  ...(i.thumbnail ? { thumbnail: i.thumbnail } : {}),
+  ...(i.note ? { note: i.note } : {}),
+  pickedAt: i.decided_at,
+});
+
+const serialize = (list) => JSON.stringify(list, null, 2) + '\n';
+
+export function picksState() {
+  const next = serialize(approvedItems().map(toPick));
+  const cur = existsSync(PICKS_PATH) ? readFileSync(PICKS_PATH, 'utf8') : '[]\n';
+  const published = new Set(JSON.parse(cur).map((p) => p.id));
+  const curById = Object.fromEntries(JSON.parse(cur).map((p) => [p.id, JSON.stringify(p)]));
+  const approved = approvedItems().map(toPick);
+  const changes =
+    approved.filter((p) => curById[p.id] !== JSON.stringify(p)).length + [...published].filter((id) => !approved.some((p) => p.id === id)).length;
+  return { dirty: next !== cur, changes, published };
+}
+
+export function writePicks() {
+  const list = approvedItems().map(toPick);
+  writeFileSync(PICKS_PATH, serialize(list));
+  return list.length;
+}
+
+export async function gitState() {
+  try {
+    await run('git', ['rev-parse', '--is-inside-work-tree'], { cwd: ROOT });
+  } catch {
+    return { repo: false };
+  }
+  const remote = (await run('git', ['remote'], { cwd: ROOT }).catch(() => ({ stdout: '' }))).stdout.trim();
+  const branch = (await run('git', ['branch', '--show-current'], { cwd: ROOT }).catch(() => ({ stdout: '' }))).stdout.trim();
+  return { repo: true, remote: !!remote, branch };
+}
+
+/** Commits picks.json and sources.yaml, then pushes. Only called when you press the button. */
+export async function commitAndPush() {
+  const g = await gitState();
+  if (!g.repo) throw new Error('This folder is not a git repository yet');
+  await run('git', ['add', 'src/data/picks.json', 'src/data/sources.yaml'], { cwd: ROOT });
+  const staged = (await run('git', ['diff', '--cached', '--name-only'], { cwd: ROOT })).stdout.trim();
+  if (staged) await run('git', ['commit', '-m', `Update picks (${new Date().toISOString().slice(0, 16).replace('T', ' ')})`], { cwd: ROOT });
+  if (!g.remote) return { committed: !!staged, pushed: false, reason: 'no remote configured' };
+  await run('git', ['push'], { cwd: ROOT, timeout: 60_000 });
+  return { committed: !!staged, pushed: true };
+}

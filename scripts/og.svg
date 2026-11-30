@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#121212"/>
+  <rect x="80" y="80" width="88" height="88" rx="18" fill="#1f1f1f" stroke="#2c2c2a" stroke-width="2"/>
+  <text x="124" y="138" text-anchor="middle" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="40" font-weight="700" fill="#ff6a3d">&gt;_</text>
+  <text x="80" y="290" font-family="Inter, DejaVu Sans, sans-serif" font-size="76" font-weight="800" fill="#ecebe6" letter-spacing="-2">Keep Up With AI</text>
+  <text x="80" y="362" font-family="Inter, DejaVu Sans, sans-serif" font-size="34" fill="#a19f98">The short list of newsletters, YouTube channels, podcasts</text>
+  <text x="80" y="408" font-family="Inter, DejaVu Sans, sans-serif" font-size="34" fill="#a19f98">and X accounts worth following, plus hand-picked posts.</text>
+  <text x="80" y="540" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="26" font-weight="600" fill="#ff6a3d" letter-spacing="3">FOR SOFTWARE ENGINEERS</text>
+</svg>

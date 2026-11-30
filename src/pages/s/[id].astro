@@ -1,0 +1,50 @@
+---
+// One page per source with a feed: "<source> latest posts", useful for search and for linking.
+import Base from '../../layouts/Base.astro';
+import StreamItem from '../../components/StreamItem.astro';
+import SourceCard from '../../components/SourceCard.astro';
+import { sources, kindLabel, type Source } from '../../lib/sources';
+import { getFeeds } from '../../lib/feeds';
+
+export function getStaticPaths() {
+  return sources.filter((s) => s.feed).map((source) => ({ params: { id: source.id }, props: { source } }));
+}
+
+const { source } = Astro.props as { source: Source };
+const { bySource } = await getFeeds();
+const items = bySource[source.id] ?? [];
+const related = sources.filter((s) => s.kind === source.kind && s.id !== source.id).slice(0, 4);
+const by = source.author && source.author !== source.name ? ` by ${source.author}` : '';
+const base = import.meta.env.BASE_URL;
+const noun = source.kind === 'youtube' ? 'videos' : source.kind === 'podcast' ? 'episodes' : 'posts';
+---
+
+<Base
+  title={`${source.name}: latest ${noun}`}
+  description={`${source.name}${by}. ${source.note} Latest ${noun}, part of Keep Up With AI, a short list for software engineers.`}
+>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href={base}>Home</a> / <a href={`${base}#kit`}>Sources</a></nav>
+  <section class="hero hero-small">
+    <p class="eyebrow">{kindLabel[source.kind]}{by}</p>
+    <h1>{source.name}</h1>
+    <p class="lede">{source.note}</p>
+    <div class="actions">
+      <a class="btn btn-primary" href={source.url} rel="noopener">{source.kind === 'youtube' ? 'Open channel' : source.kind === 'podcast' ? 'Open show' : 'Visit site'}</a>
+      {source.feed && <a class="btn" href={source.feed} rel="noopener">Source RSS</a>}
+    </div>
+  </section>
+
+  <section class="stream" aria-labelledby="recent-h">
+    <h2 id="recent-h">Recent</h2>
+    {items.length === 0
+      ? <p class="empty">Couldn't fetch this feed on the last build.</p>
+      : <ol class="items">{items.map((item) => <StreamItem item={item} showSource={false} />)}</ol>}
+  </section>
+
+  {related.length > 0 && (
+    <section class="kit related">
+      <h2>More like this</h2>
+      <ul class="cards cards-grid">{related.map((s) => <SourceCard source={s} />)}</ul>
+    </section>
+  )}
+</Base>

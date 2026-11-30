@@ -1,0 +1,13 @@
+[Unit]
+Description=Keep Up With AI studio (curation app, checks sources every 15 minutes)
+After=network-online.target
+
+[Service]
+Type=simple
+WorkingDirectory=/path/to/keep-up-with-ai
+ExecStart=/usr/bin/node studio/server.mjs
+Restart=on-failure
+RestartSec=10
+
+[Install]
+WantedBy=default.target

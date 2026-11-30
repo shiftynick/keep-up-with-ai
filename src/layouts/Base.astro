@@ -1,0 +1,87 @@
+---
+import '../styles/global.css';
+import { site } from '../site.config';
+
+interface Props {
+  title?: string;
+  description?: string;
+  jsonLd?: object;
+}
+const { title, description = site.description, jsonLd } = Astro.props;
+const fullTitle = title ? `${title} | ${site.shortName}` : `${site.name}: the short list for software engineers`;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const base = import.meta.env.BASE_URL;
+const ogImage = new URL(`${base}og.png`, Astro.site);
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href={`${base}favicon.svg`} type="image/svg+xml" />
+    <link rel="alternate" type="application/rss+xml" title={`${site.name}: latest picks`} href={`${base}feed.xml`} />
+    <link rel="sitemap" href={`${base}sitemap-index.xml`} />
+    <meta name="theme-color" content="#f6f5f1" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#121212" media="(prefers-color-scheme: dark)" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={fullTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-inner">
+        <a class="brand" href={base}>
+          <span class="brand-mark" aria-hidden="true">&gt;_</span>
+          <span>{site.shortName}</span>
+        </a>
+        <nav aria-label="Main">
+          <a href={`${base}#latest`}>Latest</a>
+          <a href={`${base}#kit`}>Sources</a>
+          <a href={`${base}#subscribe`}>Subscribe</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="wrap">
+      <slot />
+    </main>
+
+    <footer class="wrap footer">
+      <p>
+        Curated by <a href={site.curator.url}>{site.curator.name}</a>. Suggest a source or fix one on
+        <a href={site.repo}>GitHub</a>.
+      </p>
+      <slot name="footer" />
+    </footer>
+
+    <script>
+      // Turn absolute dates into "3h ago" (the static HTML keeps the absolute date for crawlers and no-JS).
+      const rtf = new Intl.RelativeTimeFormat('en', { numeric: 'auto', style: 'narrow' });
+      const units: [Intl.RelativeTimeFormatUnit, number][] = [
+        ['year', 31536e6], ['month', 2592e6], ['week', 6048e5], ['day', 864e5], ['hour', 36e5], ['minute', 6e4],
+      ];
+      for (const el of document.querySelectorAll<HTMLTimeElement>('time[data-rel]')) {
+        const diff = new Date(el.dateTime).getTime() - Date.now();
+        const [unit, ms] = units.find(([, ms]) => Math.abs(diff) >= ms) ?? ['minute', 6e4];
+        el.title = new Date(el.dateTime).toLocaleString();
+        el.textContent = rtf.format(Math.round(diff / ms), unit);
+      }
+    </script>
+  </body>
+</html>

@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Studio · Keep Up With AI</title>
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23121212'/%3E%3Ctext x='16' y='21.5' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='%23ff6a3d'%3E&gt;_%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="top">
+      <div class="brand"><span class="mark">&gt;_</span> Keep Up With AI <span class="muted">Studio</span></div>
+      <div class="poll">
+        <span id="poll-status" class="muted">Loading…</span>
+        <button id="poll-now" class="btn btn-small" type="button">Check now</button>
+      </div>
+      <div class="publish">
+        <span id="publish-status" class="muted"></span>
+        <button id="publish" class="btn btn-small btn-primary" type="button" hidden>Publish picks</button>
+        <button id="push" class="btn btn-small" type="button" hidden>Commit &amp; push</button>
+      </div>
+    </header>
+
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-tab="new" aria-selected="true">Inbox <span class="count" data-count="new"></span></button>
+      <button role="tab" data-tab="approved" aria-selected="false">Approved <span class="count" data-count="approved"></span></button>
+      <button role="tab" data-tab="skipped" aria-selected="false">Skipped</button>
+      <button role="tab" data-tab="sources" aria-selected="false">Sources <span class="count warn" data-count="errors"></span></button>
+    </nav>
+
+    <main>
+      <section id="items-view">
+        <div class="toolbar">
+          <div class="chips" role="group" aria-label="Type">
+            <button data-group="" aria-pressed="true">All</button>
+            <button data-group="read" aria-pressed="false">Read</button>
+            <button data-group="watch" aria-pressed="false">Watch</button>
+            <button data-group="listen" aria-pressed="false">Listen</button>
+            <button data-group="follow" aria-pressed="false">X</button>
+          </div>
+          <select id="source-filter" aria-label="Source"><option value="">All sources</option></select>
+          <span class="spacer"></span>
+          <button id="skip-all" class="btn btn-small" type="button">Skip all shown</button>
+        </div>
+        <p class="keys muted" id="keys"><kbd>j</kbd>/<kbd>k</kbd> move · <kbd>a</kbd> approve · <kbd>s</kbd> skip · <kbd>n</kbd> note · <kbd>o</kbd> open · <kbd>u</kbd> undo</p>
+        <ol id="items" class="items"></ol>
+        <p id="empty" class="empty" hidden></p>
+      </section>
+
+      <section id="sources-view" hidden>
+        <form id="detect-form" class="add">
+          <label for="detect-input">Add a source</label>
+          <div class="add-row">
+            <input id="detect-input" type="text" placeholder="Paste a website, RSS feed, YouTube channel, Apple Podcasts link, or @handle" autocomplete="off" />
+            <button class="btn btn-primary" type="submit">Look up</button>
+          </div>
+          <p id="detect-error" class="error" hidden></p>
+        </form>
+        <div id="source-list"></div>
+      </section>
+    </main>
+
+    <dialog id="source-dialog">
+      <form id="source-form" method="dialog">
+        <h2 id="source-dialog-title">Add source</h2>
+        <div class="grid">
+          <label>Name <input name="name" required /></label>
+          <label>Type
+            <select name="kind">
+              <option value="newsletter">Newsletter</option>
+              <option value="blog">Blog</option>
+              <option value="youtube">YouTube</option>
+              <option value="podcast">Podcast</option>
+              <option value="x">X account</option>
+            </select>
+          </label>
+          <label>Author <input name="author" placeholder="optional" /></label>
+          <label class="x-only">X handle <input name="handle" placeholder="without @" /></label>
+          <label class="wide">Link <input name="url" type="url" required /></label>
+          <label class="wide feed-only">Feed URL <input name="feed" type="url" /></label>
+          <label class="wide">Why follow it <textarea name="note" rows="2" required placeholder="One line, in your own voice. This shows on the public site."></textarea></label>
+        </div>
+        <div id="sample" class="sample" hidden></div>
+        <p id="source-error" class="error" hidden></p>
+        <div class="dialog-actions">
+          <button class="btn" value="cancel" formnovalidate>Cancel</button>
+          <button class="btn btn-primary" id="source-save" value="save">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" hidden></div>
+    <script src="app.js" type="module"></script>
+  </body>
+</html>

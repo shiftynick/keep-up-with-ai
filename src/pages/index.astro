@@ -1,0 +1,102 @@
+---
+import Base from '../layouts/Base.astro';
+import StreamItem from '../components/StreamItem.astro';
+import SourceCard from '../components/SourceCard.astro';
+import { site } from '../site.config';
+import { groups, sources } from '../lib/sources';
+import { getStream } from '../lib/feeds';
+
+const { items, curated, updatedAt } = await getStream();
+const base = import.meta.env.BASE_URL;
+const counts = Object.fromEntries(groups.map((g) => [g.id, g.sources.length]));
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', name: site.name, alternateName: site.shortName, url: Astro.site?.href, description: site.description },
+    {
+      '@type': 'ItemList',
+      name: `${site.name}: AI newsletters, YouTube channels, podcasts and X accounts for engineers`,
+      itemListElement: sources.map((s, i) => ({ '@type': 'ListItem', position: i + 1, name: s.name, url: s.url, description: s.note })),
+    },
+  ],
+};
+---
+
+<Base jsonLd={jsonLd}>
+  <section class="hero">
+    <p class="eyebrow">For software engineers</p>
+    <h1>{site.name}</h1>
+    <p class="lede">{site.tagline}</p>
+    <ul class="stats" aria-label="What's in the kit">
+      <li><strong>{counts.read}</strong> newsletters &amp; blogs</li>
+      <li><strong>{counts.watch}</strong> YouTube channels</li>
+      <li><strong>{counts.listen}</strong> podcasts</li>
+      <li><strong>{counts.follow}</strong> X accounts</li>
+    </ul>
+    <div class="actions" id="subscribe">
+      <a class="btn btn-primary" href={`${base}feed.xml`}>Subscribe via RSS</a>
+      <a class="btn" href={`${base}keep-up-with-ai.opml`} download>Import all sources (OPML)</a>
+      <button class="btn" type="button" id="share">Share this page</button>
+    </div>
+  </section>
+
+  <div class="layout">
+    <section id="latest" class="stream" aria-labelledby="latest-h">
+      <div class="section-head">
+        <div>
+          <h2 id="latest-h">{curated ? 'Latest picks' : 'Latest'}</h2>
+          <p class="section-sub">{curated ? 'Hand-picked from the sources below, newest first.' : 'Everything new from the sources below, newest first.'}</p>
+        </div>
+        <div class="filters" role="group" aria-label="Filter">
+          <button type="button" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" data-filter="read" aria-pressed="false">Read</button>
+          <button type="button" data-filter="watch" aria-pressed="false">Watch</button>
+          <button type="button" data-filter="listen" aria-pressed="false">Listen</button>
+          {curated && <button type="button" data-filter="follow" aria-pressed="false">X</button>}
+        </div>
+      </div>
+      {items.length === 0
+        ? <p class="empty">Nothing here yet. The sources are listed alongside.</p>
+        : <ol class="items">{items.map((item) => <StreamItem item={item} />)}</ol>}
+    </section>
+
+    <aside id="kit" class="kit" aria-labelledby="kit-h">
+      <h2 id="kit-h">The sources</h2>
+      <p class="kit-intro">The short list worth following. Subscribe to them directly, or follow the picks here.</p>
+      {groups.map((g) => (
+        <section class="kit-group" id={g.id}>
+          <h3>{g.title}</h3>
+          <ul class="cards">{g.sources.map((s) => <SourceCard source={s} />)}</ul>
+        </section>
+      ))}
+    </aside>
+  </div>
+
+  <p slot="footer" class="muted">
+    Updated <time datetime={updatedAt} data-rel>{new Date(updatedAt).toUTCString()}</time>.
+  </p>
+</Base>
+
+<script>
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-filter]');
+  const items = document.querySelectorAll<HTMLElement>('.items .item');
+  for (const btn of buttons) {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
+      items.forEach((el) => (el.hidden = f !== 'all' && el.dataset.group !== f));
+    });
+  }
+
+  const share = document.getElementById('share') as HTMLButtonElement;
+  share.addEventListener('click', async () => {
+    const data = { title: document.title, url: location.origin + location.pathname };
+    try {
+      if (navigator.share) return await navigator.share(data);
+      await navigator.clipboard.writeText(data.url);
+      share.textContent = 'Link copied';
+      setTimeout(() => (share.textContent = 'Share this page'), 2000);
+    } catch {}
+  });
+</script>
