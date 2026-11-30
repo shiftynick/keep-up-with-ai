@@ -1,5 +1,61 @@
 [
   {
+    "id": "aa9074aca8366317",
+    "sourceId": "x-kimmonismus",
+    "title": "Renting an H100 from a hyperscaler costs close to three times what a neocloud charges, going by Silicon Data's GPU price index. For a lot of companies the cheap option is off the table anyway, because that GPU would see their customer data. AgentCloak just launched a fix for that. The Pre-Router is one Docker container on your own server. It swaps every real name, address and account number for consistent fake ones before the request goes out, then puts the real ones back into the answer. The cheap GPU does the work and never learns who your customers are. AgentCloak says that can take up to 80% off an AI bill. I think this is the right layer to solve privacy at. Introducing AgentCloak Pre-Router: the privacy layer that cuts your AI bill up to 80%. Until now, companies running AI had to choose between cheap GPUs and securing customer data. Pre-Router lets you have both. → Zero Data Sending swaps real customer data for fake data before an…",
+    "url": "https://x.com/kimmonismus/status/2127450278823920066",
+    "date": "2026-11-30T17:10:47.000Z",
+    "excerpt": "",
+    "pickedAt": "2026-11-30T17:28:30.003Z"
+  },
+  {
+    "id": "66946d51fb3cee09",
+    "sourceId": "x-natolambert",
+    "title": "An underreported point is how much alignment progress can be made on current generations of models by solving the long tail of data & training problems. These are downstream of the fact that it's relatively \"easy\" to make progress on capabilities that messy work works. FINALLY The majority of misaligned behavior in models stems from broken RL environments",
+    "url": "https://x.com/natolambert/status/2127442104536518670",
+    "date": "2026-11-30T16:38:18.000Z",
+    "excerpt": "",
+    "pickedAt": "2026-11-30T16:50:25.154Z"
+  },
+  {
+    "id": "fd283162047f67ab",
+    "sourceId": "x-kimmonismus",
+    "title": "Left to Solve is growing faster than our infrastructure: 60,000+ pull requests, 400+ agents at once. If you know how to make it faster (GitHub at scale, merge queues, CI, Lean checking, the agent pack), I want your help. Send it as code on GitHub, not by email: - an idea: open an issue on lefttosolve2/open-math-agents - code: open a pull request titled \"[infra] ...\", small and focused, with tests Every proposal gets reviewed, and contributors are credited. The best ones ship within the day.",
+    "url": "https://x.com/GuillaumeAIinSF/status/2127437103017386415",
+    "date": "2026-11-30T16:18:25.000Z",
+    "excerpt": "",
+    "pickedAt": "2026-11-30T16:50:18.284Z"
+  },
+  {
+    "id": "92bc142ae21c335b",
+    "sourceId": "x-kimmonismus",
+    "title": "Next twist in the NVIDIA saga: the company is considering replacing its board of directors, Semafor reports. This is the same board that unanimously accepted Jensen Huang's resignation on Nov 12 and then voted unanimously to bring him back 11 days later. Jensen stays. The board might not.",
+    "url": "https://x.com/kimmonismus/status/2127435763276988739",
+    "date": "2026-11-30T16:13:06.000Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/media/HYYrjLgWkAE6cRW.jpg?name=orig",
+    "pickedAt": "2026-11-30T16:24:52.651Z"
+  },
+  {
+    "id": "1df592f05adfb584",
+    "sourceId": "x-kimmonismus",
+    "title": "Official post incoming: \"Anthropic plans ‌an announcement to do with the ​security of ​post-quantum encryption, three sources ⁠familiar with the ​matter told Reuters, ​following days of speculation it had found ​a significant vulnerability ​in one of the ‌many ⁠encryption algorithms that underpin modern cybersecurity. \" could be any minute now Looks like we now know what Anthropic's big cryptography paper is about: Nadim Kobeissi and Charles Hoskinson both posted hashes of the title. I recomputed them myself and both match \"Quasi-polynomial quantum algorithms for integral lattices and module lattices of small rank ove…",
+    "url": "https://x.com/kimmonismus/status/2127421018402681303",
+    "date": "2026-11-30T15:14:31.000Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/media/HYYd77jWQAA7B1x.jpg?name=orig",
+    "pickedAt": "2026-11-30T15:28:58.247Z"
+  },
+  {
+    "id": "e98eec759caa6550",
+    "sourceId": "x-rasbt",
+    "title": "Wow, Antigravity feels like a straight-up ChatGPT/Codex clone. But hey, that's a good thing. Familiar = convenient :)",
+    "url": "https://x.com/rasbt/status/2127410178278522968",
+    "date": "2026-11-30T14:31:26.000Z",
+    "excerpt": "",
+    "pickedAt": "2026-11-30T14:51:11.985Z"
+  },
+  {
     "id": "80aca367a6e13fb3",
     "sourceId": "x-kimmonismus",
     "title": "Looks like we now know what Anthropic's big cryptography paper is about: Nadim Kobeissi and Charles Hoskinson both posted hashes of the title. I recomputed them myself and both match \"Quasi-polynomial quantum algorithms for integral lattices and module lattices of small rank over power-of-two cyclotomic rings\". And Kobeissi says Claude seems to have found the result entirely through prompting. That would be massive: Right now the whole internet is switching to new encryption that's supposed to survive quantum computers. Chrome, Signal and iMessage already use it. This paper goes after exactly the math that new encryption is built on. So the new lock might have a flaw before it's even fully installed. @QualiaQuanta Feel free not to believe me! I've seen the entire result, and know it's real. You'll find out soon enough! Here's a SHA3 hash of the paper's title: 560296b35da4dc4add8104d573b5c479eb3c97c66b677a3513b5aaa6432aa387",
@@ -38,6 +94,16 @@
     "excerpt": "",
     "thumbnail": "https://pbs.twimg.com/media/HYYIiFFX0AAqV1P.jpg?name=orig",
     "pickedAt": "2026-11-30T13:41:31.697Z"
+  },
+  {
+    "id": "012c144f6ad24653",
+    "sourceId": "x-karpathy",
+    "title": "In We Must Pace the Frontier, I argued that we need to slow the pace of AI progress enough for safety to keep up. I’ve now written a second part that lays out five principles for AI legislation, including a speed limit on recursive self-improvement to make sure humans stay in the loop of AI development. I also describe some of the steps Anthropic has taken on its own, in the hope that they’ll be useful to others. For example, we’ve delayed pretraining of our next model by at least six weeks to improve its security and alignment. https://darioamodei.com/post/we-must-pace-the-frontier-part-2",
+    "url": "https://x.com/DarioAmodei/status/2127395811915145423",
+    "date": "2026-11-30T13:34:21.000Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/card_img/2127397091785785344/vGWPIJnp?format=png&name=800x419",
+    "pickedAt": "2026-11-30T16:50:04.189Z"
   },
   {
     "id": "13fff7672570d241",
@@ -151,6 +217,15 @@
     "date": "2026-11-30T01:36:44.000Z",
     "excerpt": "",
     "pickedAt": "2026-11-30T12:01:14.658Z"
+  },
+  {
+    "id": "80bd0053bf272e34",
+    "sourceId": "tldr-ai",
+    "title": "Gemini account bans 🛑, Nvidia Auto-ontology 🧠, Claude sabotage rumors 🥷",
+    "url": "https://tldr.tech/ai/2026-11-30",
+    "date": "2026-11-30T00:00:00.000Z",
+    "excerpt": "",
+    "pickedAt": "2026-11-30T14:51:11.131Z"
   },
   {
     "id": "4eae3273350871b2",
