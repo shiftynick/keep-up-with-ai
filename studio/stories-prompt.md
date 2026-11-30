@@ -12,4 +12,6 @@ Set each tag's kind to "event" or "theme".
 
 Write each tag as 2 to 5 words in sentence case that name the concrete thing or theme, like "Gemini 4 Neon released", "Anthropic IPO", "Claude Code 3.0". Prefer product and company names over adjectives.
 
+Also write a label for every post: 3 to 6 words saying what the post is, so a reader can scan the list. Name the format and the subject, like "Benchmark of Gemini 4 Neon", "Interview with Grant Sanderson", "Daily AI news roundup", "Opinion on AI revenue growth", "Tutorial on fine-tuning". Don't repeat the title's wording, don't add hype, and don't end with a period.
+
 Return JSON only, matching the schema.

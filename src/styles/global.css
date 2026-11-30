@@ -146,6 +146,7 @@ h3 { font-size: 1rem; }
 .item-body { flex: 1; min-width: 0; }
 .item-meta { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: 0 0 6px; font-size: 13px; color: var(--muted); }
 .item-source { font-weight: 600; color: var(--ink); text-decoration: none; }
+.item-label { margin: 0 0 3px; font-size: 13px; font-weight: 600; color: var(--accent); }
 .item-title { font-size: 1.05rem; font-weight: 600; }
 .item-title a { text-decoration: none; }
 .item-title a:hover { text-decoration: underline; }

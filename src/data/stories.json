@@ -2,7 +2,7 @@
   "model": "haiku",
   "days": {
     "2026-11-25": {
-      "hash": "6dcc8719ea75345e",
+      "hash": "5dd367f35caa80a6",
       "stories": [
         {
           "tag": "Jensen Huang returns to Nvidia",
@@ -10,23 +10,23 @@
             "21f6449c26caa7e7"
           ]
         }
-      ]
+      ],
+      "labels": {
+        "21f6449c26caa7e7": "Podcast episode on Nvidia leadership"
+      }
     },
     "2026-11-26": {
-      "hash": "363f4ada48343463",
-      "stories": []
+      "hash": "dc75ba5b868a5220",
+      "stories": [],
+      "labels": {
+        "dda121ef52bc63f5": "Daily AI news roundup"
+      }
     },
     "2026-11-27": {
-      "hash": "92b54ffc480e41fe",
+      "hash": "e860653990baa74c",
       "stories": [
         {
-          "tag": "Neon tops frontier model rankings",
-          "ids": [
-            "e25599e33c6b1b98"
-          ]
-        },
-        {
-          "tag": "Small decision models",
+          "tag": "Small models for decisions",
           "ids": [
             "484079df809b3cff",
             "5df45085d7c829db",
@@ -41,21 +41,36 @@
             "81d5f7e4acaf8af6"
           ]
         }
-      ]
+      ],
+      "labels": {
+        "484079df809b3cff": "Conference talk on Cloudflare's pivot",
+        "7f5716886cb01be4": "Endorsement of reasoning models book",
+        "e25599e33c6b1b98": "Social post praising frontier model momentum",
+        "17c5a3bc46b285f4": "News commentary on government backstop",
+        "cb7f522b16e5ba38": "Podcast episode on AI trajectory",
+        "c3bea51b01833a6d": "Social post on columnist disclosure",
+        "5df45085d7c829db": "Social post announcing conference talk",
+        "a1b944fcfabc04b9": "Conference talk on classifier alternatives",
+        "98ee7fe8263bacb3": "Social post on agent onboarding",
+        "06aa5b081465b88b": "Conference interview on data pricing",
+        "dfb4c570b49892c3": "Podcast interview on data pricing",
+        "b5075093444ff4a3": "Podcast interview on AI progress",
+        "81d5f7e4acaf8af6": "Newsletter issue on data buying",
+        "5e04af993d746006": "Social post on AI lab hiring"
+      }
     },
     "2026-11-28": {
-      "hash": "11c0dfa062cf9770",
+      "hash": "9732e09f1965d146",
       "stories": [
         {
           "tag": "Gemini 4 Neon released",
           "ids": [
             "24ae2a3e6b82738e",
-            "7b3fc29279d31f73",
-            "a210980fa9ce4001"
+            "7b3fc29279d31f73"
           ]
         },
         {
-          "tag": "AI risk and acceleration debate",
+          "tag": "AI existential risk debate",
           "ids": [
             "62fdac7922096b1e",
             "25331683ad23516b",
@@ -63,52 +78,96 @@
           ]
         },
         {
-          "tag": "Code-driven design vs image models",
+          "tag": "Code versus image models for design",
           "ids": [
             "bf7cbcda09a0a4c1",
             "87d0cc8b43709765"
           ]
-        },
-        {
-          "tag": "Post-training and distillation",
-          "ids": [
-            "5216aab106753b1e",
-            "df0437d20633555e"
-          ]
         }
-      ]
+      ],
+      "labels": {
+        "05c4e5531e6d57b0": "Podcast interview with Lovable CTO",
+        "7851f08b8719029f": "Commentary on open model benchmarking",
+        "62fdac7922096b1e": "Commentary on AI risk narratives",
+        "211d16fb3edd79b3": "Conference talk on LLM judge hallucination",
+        "25331683ad23516b": "Commentary on Anthropic safety culture",
+        "99786c9f7ae0835c": "Commentary on podcast about acceleration",
+        "24ae2a3e6b82738e": "Personal reaction to Neon model",
+        "5216aab106753b1e": "Video on post-training research",
+        "a210980fa9ce4001": "Podcast on RL environment data",
+        "bf7cbcda09a0a4c1": "Blog post on code-driven illustrations",
+        "859add438dfe01e6": "Conference talk on autocomplete actions",
+        "1dc4a2a7da90cba2": "Podcast on AI and economists",
+        "df0437d20633555e": "Social post on distillation",
+        "3e12e9fc250e035c": "Social post on crypto agentic commerce",
+        "7b3fc29279d31f73": "Social post on upcoming Google model",
+        "7a385d6719e2de14": "Essay on AI creativity",
+        "87d0cc8b43709765": "Opinion on image models for UI"
+      }
     },
     "2026-11-29": {
-      "hash": "342031a98d865b42",
+      "hash": "0f7c58499c74a3ef",
       "stories": [
         {
           "tag": "Recursive self-improvement",
           "ids": [
             "64d8615a004d8ae0",
-            "041016ddad83ab58"
+            "041016ddad83ab58",
+            "0b99b4bcf3a05880"
           ]
         },
         {
-          "tag": "RSA-2048 cryptanalysis rumors",
+          "tag": "RSA-2048 break rumors",
           "ids": [
-            "4c49caab7d5907a1",
+            "f693d9b507429ef6",
             "2788cc5a36cf8f9c",
-            "f693d9b507429ef6"
+            "4c49caab7d5907a1",
+            "a9f751b270fef3ef"
           ]
         }
-      ]
+      ],
+      "labels": {
+        "976505254150a5ed": "Praise for Google banked quota resets",
+        "98e0d2549f520706": "Commentary on Clinton's data center remarks",
+        "d3c3822d21d4d9df": "Complaint about Antigravity project permissions",
+        "64d8615a004d8ae0": "News on DeepMind recursive self-improvement",
+        "041016ddad83ab58": "Repost of DeepMind RSI claims",
+        "e0de08c52ade2bf2": "Overview of personal AI-built software",
+        "f693d9b507429ef6": "Announcement of cryptography review group",
+        "974c147cd90eff92": "Conference talk on ontology guardrails",
+        "0b99b4bcf3a05880": "Commentary on frontier labs' RSI",
+        "8582acffd8a67c79": "Announcement of collaborative math agent project",
+        "4c49caab7d5907a1": "Social post on RSA-2048 rumors",
+        "2999b2df5d12ea2f": "Opinion on AI companies' business practices",
+        "4eab873fe3fd9a39": "Conference talk on AI coding stress",
+        "2788cc5a36cf8f9c": "Speculation on Anthropic RSA-2048 breakthrough",
+        "cc3714a4c1c67064": "Podcast on AI danger and power",
+        "4eae3273350871b2": "Quote on AI tools' difficulty",
+        "a9f751b270fef3ef": "Commentary on cryptography and LLM limits",
+        "da195e890150e79e": "Chart on AI capabilities versus revenue",
+        "4884635b52fb55b1": "Post on Google OpenRouter market share"
+      }
     },
     "2026-11-30": {
-      "hash": "1d179e9b8ca09f4f",
+      "hash": "7358e2ccd0858af3",
       "stories": [
         {
-          "tag": "Gemini 4 Neon released",
+          "tag": "Gemini 4 Neon closing gap",
           "ids": [
-            "6eb92f6b1bf3a411",
-            "a0ef3e5d090e8776"
+            "a0ef3e5d090e8776",
+            "6eb92f6b1bf3a411"
           ]
         }
-      ]
+      ],
+      "labels": {
+        "c39f1efb6b73a508": "Opinion on AI market valuations",
+        "53546b7395f49da1": "Social post on account lockdown",
+        "e2d4f17637d72c77": "Interview on AI-proven Riemann hypothesis",
+        "039c5bc1eeb36fc4": "Anniversary post about ChatGPT launch",
+        "f63d5253337f6b8d": "Forecast on next year's automation",
+        "6eb92f6b1bf3a411": "Reflection on four years progress",
+        "a0ef3e5d090e8776": "Commentary on model-building competition"
+      }
     }
   }
 }

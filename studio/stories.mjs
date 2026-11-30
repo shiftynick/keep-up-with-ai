@@ -37,8 +37,16 @@ const SCHEMA = {
         required: ['tag', 'kind', 'ids'],
       },
     },
+    labels: {
+      type: 'array',
+      items: {
+        type: 'object',
+        properties: { id: { type: 'string' }, label: { type: 'string' } },
+        required: ['id', 'label'],
+      },
+    },
   },
-  required: ['stories'],
+  required: ['stories', 'labels'],
 };
 
 // Same grouping as the site: the day each post was published, in the site's time zone.
@@ -58,7 +66,8 @@ function claude(input, model) {
         const out = JSON.parse(stdout);
         if (out.is_error) return reject(new Error(`claude error: ${String(out.result).slice(0, 300)}`));
         const stories = out.structured_output?.stories ?? JSON.parse(out.result).stories;
-        resolve({ stories, cost: out.total_cost_usd ?? 0 });
+        const labels = out.structured_output?.labels ?? JSON.parse(out.result).labels ?? [];
+        resolve({ stories, labels, cost: out.total_cost_usd ?? 0 });
       } catch (e) {
         reject(new Error(`unexpected claude output: ${e.message}`));
       }
@@ -121,9 +130,15 @@ export async function updateStories({ all = false, log = console.log } = {}) {
         .filter((s) => s.tag && s.ids.length && !(s.kind === 'theme' && s.ids.length < 2))
         .map(({ tag, ids }) => ({ tag, ids }))
         .slice(0, MAX_STORIES);
-      next[day] = { hash, stories: clean };
+      // A few words per post saying what it is, shown above the post in the site's lists.
+      const labels = {};
+      for (const l of result.labels ?? []) {
+        const text = String(l.label ?? '').trim().replace(/[.:]+$/, '');
+        if (valid.has(l.id) && text && text.length <= 60) labels[l.id] = text;
+      }
+      next[day] = { hash, stories: clean, labels };
       tagged++;
-      log(`[stories] ${day}: ${clean.map((s) => `${s.tag} (${s.ids.length})`).join(', ') || 'no stories'}`);
+      log(`[stories] ${day}: ${clean.map((s) => `${s.tag} (${s.ids.length})`).join(', ') || 'no stories'}; ${Object.keys(labels).length}/${items.length} labels`);
     } catch (err) {
       failed++;
       if (prev[day]) next[day] = prev[day]; // keep the old tags rather than losing them
