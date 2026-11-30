@@ -45,6 +45,22 @@ function ago(iso) {
 
 const state = { tab: 'new', group: '', source: '', items: [], cur: 0, sources: [], last: null, editing: null };
 
+// ---------- favicon + title badge ----------
+// The tab icon gets a dot and the title a count while the inbox has posts to review.
+const ICON = (dot) =>
+  `<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='7' fill='#121212'/>` +
+  `<text x='${dot ? 12 : 16}' y='21.5' text-anchor='middle' font-family='monospace' font-size='14' font-weight='700' fill='#ff6a3d'>&gt;_</text>` +
+  (dot ? `<circle cx='25' cy='7' r='7' fill='#e5484d' stroke='#121212' stroke-width='2'/>` : '') +
+  `</svg>`;
+let badgeShown = null;
+function setBadge(n) {
+  document.title = `${n ? `(${n}) ` : ''}Studio · Keep Up With AI`;
+  if (badgeShown === n > 0) return;
+  badgeShown = n > 0;
+  const link = document.querySelector('link[rel="icon"]');
+  link.href = `data:image/svg+xml,${encodeURIComponent(ICON(badgeShown))}`;
+}
+
 // ---------- status bar ----------
 let polling = false;
 async function refreshState() {
@@ -52,6 +68,7 @@ async function refreshState() {
   state.sources = s.sources;
   polling = s.polling;
   $('[data-count="new"]').textContent = s.counts.new || '';
+  setBadge(s.counts.new || 0);
   $('[data-count="approved"]').textContent = s.counts.approved || '';
   const errs = s.sources.filter((x) => x.status?.last_error).length;
   $('[data-count="errors"]').textContent = errs ? `${errs} failing` : '';
