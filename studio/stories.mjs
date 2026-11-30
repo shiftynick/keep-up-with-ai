@@ -1,7 +1,8 @@
 // Tags the top stories of each day of picks (e.g. "Gemini 4 released") using Claude Haiku
-// through the Claude Code CLI in headless mode. Results go to src/data/stories.json, which
-// the site shows as filter tags under each day's heading. Days whose picks haven't changed
-// since the last run (with the same prompt and model) are skipped.
+// through the Claude Code CLI in headless mode. Each day is tagged on its own, in one call
+// with only that day's posts. Results go to src/data/stories.json, which the site shows as
+// filter tags under each day's heading. Days whose picks haven't changed since the last run
+// (with the same prompt and model) are skipped.
 //
 //   node studio/stories.mjs          # tag days that changed
 //   node studio/stories.mjs --all    # re-tag every day (after tuning the prompt)
@@ -19,7 +20,6 @@ const SOURCES = new URL('src/data/sources.yaml', ROOT);
 export const STORIES = new URL('src/data/stories.json', ROOT);
 const PROMPT = new URL('./stories-prompt.md', import.meta.url);
 const MAX_STORIES = 5;
-const CONTEXT_DAYS = 3;
 
 const SCHEMA = {
   type: 'object',
@@ -29,8 +29,12 @@ const SCHEMA = {
       maxItems: MAX_STORIES,
       items: {
         type: 'object',
-        properties: { tag: { type: 'string' }, ids: { type: 'array', items: { type: 'string' } } },
-        required: ['tag', 'ids'],
+        properties: {
+          tag: { type: 'string' },
+          kind: { type: 'string', enum: ['event', 'theme'] },
+          ids: { type: 'array', items: { type: 'string' } },
+        },
+        required: ['tag', 'kind', 'ids'],
       },
     },
   },
@@ -77,7 +81,7 @@ export async function updateStories({ all = false, log = console.log } = {}) {
     if (!byDay.has(d)) byDay.set(d, []);
     byDay.get(d).push(p);
   }
-  const days = [...byDay.keys()].sort(); // oldest first, so earlier tags are available as context
+  const days = [...byDay.keys()].sort();
 
   const next = {};
   let tagged = 0;
@@ -95,18 +99,13 @@ export async function updateStories({ all = false, log = console.log } = {}) {
       skipped++;
       continue;
     }
-    const context = days
-      .filter((d) => d < day)
-      .slice(-CONTEXT_DAYS)
-      .map((d) => ({ day: d, tags: (next[d] ?? prev[d])?.stories?.map((s) => s.tag) ?? [] }))
-      .filter((c) => c.tags.length);
     const posts = items.map((p) => ({
       id: p.id,
       source: names[p.sourceId] ?? p.sourceId,
       title: p.title.slice(0, 300),
       excerpt: (p.excerpt || '').slice(0, 240),
     }));
-    const input = `${prompt}\n\nDay: ${day}\n\nTags from previous days:\n${JSON.stringify(context)}\n\nPosts:\n${JSON.stringify(posts)}`;
+    const input = `${prompt}\n\nDay: ${day}\n\nPosts:\n${JSON.stringify(posts)}`;
     try {
       const result = await claude(input, model);
       cost += result.cost;
@@ -116,9 +115,11 @@ export async function updateStories({ all = false, log = console.log } = {}) {
         .map((s) => {
           const ids = [...new Set(s.ids)].filter((id) => valid.has(id) && !used.has(id));
           ids.forEach((id) => used.add(id));
-          return { tag: String(s.tag).trim().replace(/[."]+$/, ''), ids };
+          return { tag: String(s.tag).trim().replace(/[."]+$/, ''), kind: s.kind, ids };
         })
-        .filter((s) => s.tag && s.ids.length)
+        // Themes need at least two posts; the model doesn't always follow that rule on its own.
+        .filter((s) => s.tag && s.ids.length && !(s.kind === 'theme' && s.ids.length < 2))
+        .map(({ tag, ids }) => ({ tag, ids }))
         .slice(0, MAX_STORIES);
       next[day] = { hash, stories: clean };
       tagged++;

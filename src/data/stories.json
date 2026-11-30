@@ -2,7 +2,7 @@
   "model": "haiku",
   "days": {
     "2026-11-25": {
-      "hash": "0cae421677896a4c",
+      "hash": "6dcc8719ea75345e",
       "stories": [
         {
           "tag": "Jensen Huang returns to Nvidia",
@@ -13,84 +13,99 @@
       ]
     },
     "2026-11-26": {
-      "hash": "b319600c45492f6c",
+      "hash": "363f4ada48343463",
       "stories": []
     },
     "2026-11-27": {
-      "hash": "c533cf78a4c7dca9",
+      "hash": "92b54ffc480e41fe",
       "stories": [
         {
-          "tag": "Google Neon model",
+          "tag": "Neon tops frontier model rankings",
           "ids": [
             "e25599e33c6b1b98"
+          ]
+        },
+        {
+          "tag": "Small decision models",
+          "ids": [
+            "484079df809b3cff",
+            "5df45085d7c829db",
+            "a1b944fcfabc04b9"
+          ]
+        },
+        {
+          "tag": "AI training data market",
+          "ids": [
+            "06aa5b081465b88b",
+            "dfb4c570b49892c3",
+            "81d5f7e4acaf8af6"
           ]
         }
       ]
     },
     "2026-11-28": {
-      "hash": "74648eb44960214f",
+      "hash": "11c0dfa062cf9770",
       "stories": [
         {
-          "tag": "Google Neon model",
+          "tag": "Gemini 4 Neon released",
           "ids": [
             "24ae2a3e6b82738e",
-            "7b3fc29279d31f73"
+            "7b3fc29279d31f73",
+            "a210980fa9ce4001"
           ]
         },
         {
-          "tag": "Lovable $600M ARR",
+          "tag": "AI risk and acceleration debate",
           "ids": [
-            "05c4e5531e6d57b0"
+            "62fdac7922096b1e",
+            "25331683ad23516b",
+            "99786c9f7ae0835c"
+          ]
+        },
+        {
+          "tag": "Code-driven design vs image models",
+          "ids": [
+            "bf7cbcda09a0a4c1",
+            "87d0cc8b43709765"
+          ]
+        },
+        {
+          "tag": "Post-training and distillation",
+          "ids": [
+            "5216aab106753b1e",
+            "df0437d20633555e"
           ]
         }
       ]
     },
     "2026-11-29": {
-      "hash": "b417b38959a20338",
+      "hash": "342031a98d865b42",
       "stories": [
         {
-          "tag": "Google DeepMind RSI comments",
+          "tag": "Recursive self-improvement",
           "ids": [
             "64d8615a004d8ae0",
-            "041016ddad83ab58",
-            "0b99b4bcf3a05880"
+            "041016ddad83ab58"
           ]
         },
         {
-          "tag": "Anthropic RSA-2048 rumors",
+          "tag": "RSA-2048 cryptanalysis rumors",
           "ids": [
-            "2788cc5a36cf8f9c",
             "4c49caab7d5907a1",
-            "a9f751b270fef3ef"
-          ]
-        },
-        {
-          "tag": "Cryptography Incident Review Group",
-          "ids": [
+            "2788cc5a36cf8f9c",
             "f693d9b507429ef6"
-          ]
-        },
-        {
-          "tag": "Left to Solve launch",
-          "ids": [
-            "8582acffd8a67c79"
           ]
         }
       ]
     },
     "2026-11-30": {
-      "hash": "9cb3ab96134b6f33",
+      "hash": "1d179e9b8ca09f4f",
       "stories": [
         {
-          "tag": "Google Neon model",
+          "tag": "Gemini 4 Neon released",
           "ids": [
+            "6eb92f6b1bf3a411",
             "a0ef3e5d090e8776"
-          ]
-        },
-        {
-          "tag": "Google Antigravity account lockdown",
-          "ids": [
-            "53546b7395f49da1"
           ]
         }
       ]
