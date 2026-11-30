@@ -84,8 +84,10 @@ export async function detectSource(input) {
           try { draft = await fromFeed(g, page.url); break; } catch (e) { lastErr = e; }
         }
         if (!draft) throw new Error(`No RSS feed found for that site${page.blocked ? ' (it blocks automated requests)' : ''}. Paste its feed URL directly.`);
+        // The feed's own title names the publication; the site name is only a fallback
+        // (on a network like NPR it would name the network, not the show).
         const siteName = decodeHtml(meta(page.text, 'og:site_name') ?? '');
-        if (siteName) draft.name = siteName;
+        if (siteName && (!draft.name || draft.name === new URL(draft.feed).hostname)) draft.name = siteName;
       }
     }
   }

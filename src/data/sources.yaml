@@ -108,13 +108,13 @@
   feed: https://feeds.megaphone.fm/RINTP3108857801
   note: Deep, well-prepared interviews with founders and researchers across the whole AI stack.
 
-- id: hard-fork
-  name: Hard Fork
+- id: machine-gods
+  name: Machine Gods
   kind: podcast
-  author: Kevin Roose & Casey Newton (NYT)
-  url: https://www.nytimes.com/column/hard-fork
-  feed: https://feeds.simplecast.com/6HKOhNgS
-  note: The week's tech news with a heavy AI focus, for the wider context engineers often miss.
+  author: NPR
+  url: https://www.npr.org/podcasts/g-s1-143588/machine-gods
+  feed: https://feeds.npr.org/g-s1-143588/podcast.xml
+  note: News, analysis and interviews with the people building the AI future, twice a week.
 
 - id: x-kimmonismus
   name: Chubby
