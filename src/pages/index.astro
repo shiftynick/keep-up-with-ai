@@ -80,7 +80,10 @@ const jsonLd = {
 
     <aside id="kit" class="kit" aria-labelledby="kit-h">
       <h2 id="kit-h">The sources</h2>
-      <p class="kit-intro">The short list worth following. Subscribe to them directly, or follow the picks here.</p>
+      <p class="kit-intro">
+        My personal picks: the sources that give me the best alpha and the most up-to-the-minute view of AI. Yours may
+        differ. <a href={`${base}about/`}>More about this list</a>.
+      </p>
       <div class="filters kit-filters" role="group" aria-label="Filter sources by type">
         <button type="button" data-kit-filter="all" aria-pressed="true">All</button>
         {groups.filter((g) => g.sources.length).map((g) => (

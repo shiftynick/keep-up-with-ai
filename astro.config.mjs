@@ -20,6 +20,8 @@ export default defineConfig({
   site: process.env.SITE_URL ?? process.env.URL ?? 'https://keep-up-with-ai.netlify.app',
   base,
   trailingSlash: 'ignore',
+  // Keep the line breaks between text and links in templates (compression drops those spaces).
+  compressHTML: false,
   integrations: [
     sitemap({
       serialize(item) {

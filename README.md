@@ -4,13 +4,15 @@
 
 **→ [keep-up-with-ai.netlify.app](https://keep-up-with-ai.netlify.app/)**
 
+These are my personal picks. Plenty of people would choose differently, and that's fine. These are the sources that have given me the best alpha and the most up-to-the-minute information: what I need to stay on the cutting edge while AI moves this fast. ([@shiftynick](https://x.com/shiftynick))
+
 - **Subscribe** to the hand-picked posts by RSS: [`/feed.xml`](https://keep-up-with-ai.netlify.app/feed.xml)
 - **Import every source** into your RSS reader in one step: [`/keep-up-with-ai.opml`](https://keep-up-with-ai.netlify.app/keep-up-with-ai.opml)
 - **Suggest a source** or report a broken one: [open an issue](https://github.com/shiftynick/keep-up-with-ai/issues/new/choose)
 
 ## The sources
 
-The list is short on purpose. Every source here regularly publishes something an engineer working with AI would be glad to have read.
+The list is short on purpose, and it's opinionated: these are the sources I actually rely on.
 
 <!-- sources:start -->
 

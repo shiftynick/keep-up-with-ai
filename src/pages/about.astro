@@ -1,0 +1,55 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../site.config';
+import { sources } from '../lib/sources';
+
+const base = import.meta.env.BASE_URL;
+const home = new URL(base, Astro.site).href;
+const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const description = 'Why Keep Up With AI exists: my personal picks of the AI sources that give me the best alpha and the most up-to-the-minute information.';
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'AboutPage', name: `About ${site.name}`, url: canonical, description, isPartOf: { '@id': `${home}#website` }, about: { '@id': `${home}#website` }, author: { '@id': `${home}#curator` } },
+    { '@type': 'Person', '@id': `${home}#curator`, name: site.curator.name, url: site.curator.url, sameAs: [site.curator.url, 'https://github.com/shiftynick'] },
+  ],
+};
+---
+
+<Base title="About" description={description} jsonLd={jsonLd}>
+  <nav class="crumbs" aria-label="Breadcrumb"><a href={base}>Home</a></nav>
+  <article class="prose">
+    <p class="eyebrow">About</p>
+    <h1>My personal picks for keeping up with AI</h1>
+
+    <p class="lede">
+      These are my personal picks. Plenty of people would choose differently, and that's fine. These are the sources that
+      have given me the best alpha and the most up-to-the-minute information: what I need to stay on the cutting edge
+      while AI moves this fast.
+    </p>
+
+    <h2>How it works</h2>
+    <p>
+      The list is short on purpose: {sources.length} newsletters, YouTube channels, podcasts and X accounts. Every source
+      is checked every 15 minutes, and I pick the posts worth reading, watching or listening to. Those are the
+      <a href={`${base}#latest`}>latest picks</a> on the home page, and you can
+      <a href={`${base}feed.xml`}>follow them by RSS</a>. If you'd rather go straight to the sources, you can
+      <a href={`${base}keep-up-with-ai.opml`}>import all of them</a> into your RSS reader.
+    </p>
+
+    <h2>Who picks them</h2>
+    <p>
+      I'm <a href={site.curator.url} target="_blank" rel="noopener">{site.curator.name}</a>. You can find me on
+      <a href={site.curator.url} target="_blank" rel="noopener">X</a> and
+      <a href="https://github.com/shiftynick" target="_blank" rel="noopener">GitHub</a>.
+    </p>
+
+    <h2>Suggest a source</h2>
+    <p>
+      Think something belongs here, or that a source has gone quiet?
+      <a href={site.suggestUrl} target="_blank" rel="noopener">Suggest a source</a> or
+      <a href={site.reportUrl} target="_blank" rel="noopener">report a problem</a> on GitHub. The site is
+      <a href={site.repo} target="_blank" rel="noopener">open source</a>, so you can also fork it and make your own list.
+    </p>
+  </article>
+</Base>

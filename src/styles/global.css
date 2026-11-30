@@ -102,7 +102,7 @@ h3 { font-size: 1rem; }
 .theme-toggle svg { width: 16px; height: 16px; }
 .theme-toggle .icon-sun { display: var(--show-sun); }
 .theme-toggle .icon-moon { display: var(--show-moon); }
-@media (max-width: 440px) { .topbar nav a[href$='#subscribe'] { display: none; } .topbar nav { gap: 14px; } .brand { font-size: 13px; gap: 8px; } }
+@media (max-width: 440px) { .topbar nav a[href$='#subscribe'], .topbar nav a[href$='#latest'] { display: none; } .topbar nav { gap: 14px; } .brand { font-size: 13px; gap: 8px; } }
 
 /* Hero */
 .hero { padding: 56px 0 40px; max-width: 760px; }
@@ -193,6 +193,12 @@ h3 { font-size: 1rem; }
 .suggest span { color: var(--accent); }
 .suggest span::after { content: ' →'; }
 .suggest:hover { border-color: var(--accent); color: var(--ink); }
+.prose { max-width: 680px; padding: 28px 0 56px; }
+.prose h1 { font-size: clamp(1.8rem, 5vw, 2.6rem); letter-spacing: -0.02em; }
+.prose h2 { margin-top: 32px; }
+.prose p { margin: 10px 0 0; }
+.prose a { color: var(--accent); }
+.kit-intro a { color: var(--accent); }
 .related { margin: 48px 0; }
 .related h2 { margin-bottom: 14px; }
 .crumbs { padding-top: 24px; font-size: 13px; color: var(--muted); }

@@ -65,6 +65,7 @@ const ogImage = new URL(`${base}og.png`, Astro.site);
             <a href={`${base}#latest`}>Latest</a>
             <a href={`${base}#kit`}>Sources</a>
             <a href={`${base}#subscribe`}>Subscribe</a>
+            <a href={`${base}about/`}>About</a>
           </nav>
           <button class="theme-toggle" type="button" id="theme-toggle" aria-label="Toggle light and dark mode" title="Toggle light and dark mode">
             <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
@@ -85,7 +86,7 @@ const ogImage = new URL(`${base}og.png`, Astro.site);
         <a href={site.reportUrl} target="_blank" rel="noopener">report a problem</a>.
       </p>
       <p>
-        <a href={site.repo} target="_blank" rel="noopener">Source on GitHub</a>. Code under MIT; the list and notes under
+        <a href={`${base}about/`}>About</a> · <a href={site.repo} target="_blank" rel="noopener">Source on GitHub</a>. Code under MIT; the list and notes under
         <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
       </p>
       <slot name="footer" />
