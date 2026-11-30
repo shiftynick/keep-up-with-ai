@@ -23,14 +23,6 @@
   feed: https://www.latent.space/feed
   note: The newsletter and podcast that named the "AI engineer". Deep interviews with the people building the tools you use.
 
-- id: ainews
-  name: AINews
-  kind: newsletter
-  author: smol.ai
-  url: https://news.smol.ai
-  feed: https://news.smol.ai/rss.xml
-  note: A daily digest of what AI Twitter, Discord and Reddit argued about, so you don't have to read all of it.
-
 - id: interconnects
   name: Interconnects
   kind: newsletter

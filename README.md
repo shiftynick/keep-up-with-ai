@@ -20,7 +20,6 @@ The list is short on purpose, and it's opinionated: these are the sources I actu
 
 - **[TLDR AI](https://tldr.tech/ai)** · TLDR: A daily five-minute roundup of the AI launches, research and tools that matter to engineers.
 - **[Latent Space](https://www.latent.space)** · swyx & Alessio Fanelli: The newsletter and podcast that named the "AI engineer". Deep interviews with the people building the tools you use.
-- **[AINews](https://news.smol.ai)** · smol.ai: A daily digest of what AI Twitter, Discord and Reddit argued about, so you don't have to read all of it.
 - **[Interconnects](https://www.interconnects.ai)** · Nathan Lambert: How models are actually trained and post-trained, with a close eye on open models.
 - **[Ahead of AI](https://magazine.sebastianraschka.com)** · Sebastian Raschka: Clear explanations of new LLM research and architectures, written for engineers rather than reviewers.
 - **[Don't Worry About the Vase](https://thezvi.substack.com)** · Zvi Mowshowitz: Exhaustive weekly AI roundups covering every release, paper and argument, with sharp takes.
