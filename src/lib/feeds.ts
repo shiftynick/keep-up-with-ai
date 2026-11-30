@@ -87,7 +87,7 @@ export const getFeeds = () => (pending ??= fetchAll());
 // list are shown.
 const known = new Set(sources.map((s) => s.id));
 const pickDay = new Intl.DateTimeFormat('en-CA', { timeZone: site.timeZone, year: 'numeric', month: '2-digit', day: '2-digit' });
-const dayOf = (p: Item) => pickDay.format(new Date(p.pickedAt ?? p.date));
+const dayOf = (p: Item) => pickDay.format(new Date(p.date)); // the day the post was published
 export const picks: Item[] = (picksJson as Item[])
   .filter((p) => known.has(p.sourceId))
   .sort((a, b) => dayOf(b).localeCompare(dayOf(a)) || b.date.localeCompare(a.date));

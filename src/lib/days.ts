@@ -1,11 +1,9 @@
-// Groups published picks into days (in the curator's time zone) for the daily pages.
+// Groups picks by the day each post was published (in the curator's time zone) for the daily pages.
 import { site } from '../site.config';
 import type { Item } from './feeds';
 
 const keyFmt = new Intl.DateTimeFormat('en-CA', { timeZone: site.timeZone, year: 'numeric', month: '2-digit', day: '2-digit' });
 
-/** The moment a pick went on the site (falls back to the post's own date). */
-export const pickTime = (p: Item) => p.pickedAt ?? p.date;
 
 /** YYYY-MM-DD in the site's time zone. */
 export const dayKey = (iso: string) => keyFmt.format(new Date(iso));
@@ -25,7 +23,7 @@ export interface Day {
 export function groupByDay(picks: Item[]): Day[] {
   const map = new Map<string, Item[]>();
   for (const p of picks) {
-    const k = dayKey(pickTime(p));
+    const k = dayKey(p.date);
     if (!map.has(k)) map.set(k, []);
     map.get(k)!.push(p);
   }

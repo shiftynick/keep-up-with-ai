@@ -15,7 +15,7 @@ for (const d of days) {
 }
 const home = new URL(base, Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
-const description = `Every day of hand-picked AI posts for software engineers: ${picks.length} picks across ${days.length} ${days.length === 1 ? 'day' : 'days'}.`;
+const description = `Hand-picked AI posts for software engineers, by the day they were published: ${picks.length} picks across ${days.length} ${days.length === 1 ? 'day' : 'days'}.`;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [

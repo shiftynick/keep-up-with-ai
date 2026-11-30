@@ -22,7 +22,7 @@ const nameOf = (i: Item) => sources.find((s) => s.id === i.sourceId)?.name ?? i.
 const fromNames = [...new Set(day.items.map(nameOf))];
 const clip = (s: string, max = 158) => (s.length <= max ? s : s.slice(0, s.lastIndexOf(' ', max - 1)).replace(/[,.;:]$/, '') + '…');
 const title = `AI picks for ${dayShort(day.key)}`;
-const description = clip(`${n} hand-picked AI ${n === 1 ? 'post' : 'posts'} for software engineers from ${dayShort(day.key)}, from ${fromNames.slice(0, 4).join(', ')}${fromNames.length > 4 ? ' and more' : ''}.`);
+const description = clip(`${n} hand-picked AI ${n === 1 ? 'post' : 'posts'} for software engineers, published ${dayShort(day.key)}, from ${fromNames.slice(0, 4).join(', ')}${fromNames.length > 4 ? ' and more' : ''}.`);
 const home = new URL(base, Astro.site).href;
 const canonical = new URL(Astro.url.pathname, Astro.site).href;
 const modified = day.items.map((i) => i.pickedAt ?? i.date).sort().at(-1);
@@ -52,7 +52,7 @@ const jsonLd = {
   <section class="hero hero-small">
     <p class="eyebrow">{n} {n === 1 ? 'pick' : 'picks'}</p>
     <h1>{dayLabel(day.key)}</h1>
-    <p class="lede">The AI posts, videos and episodes I picked on {dayShort(day.key)}, newest first.</p>
+    <p class="lede">My picks from the AI posts, videos and episodes published on {dayShort(day.key)}, newest first.</p>
   </section>
   <section class="stream">
     <ol class="items">{day.items.map((item) => <StreamItem item={item} />)}</ol>
