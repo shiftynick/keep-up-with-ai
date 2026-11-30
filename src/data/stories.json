@@ -168,58 +168,60 @@
       }
     },
     "2026-11-30": {
-      "hash": "afbd529978397f6c",
+      "hash": "905bbe681a83266b",
       "stories": [
         {
-          "tag": "Anthropic post-quantum cryptography paper",
+          "tag": "Anthropic breaks ML-KEM encryption",
           "ids": [
-            "80aca367a6e13fb3",
             "bdb2b2be16de497e",
-            "1df592f05adfb584"
+            "80aca367a6e13fb3",
+            "1df592f05adfb584",
+            "83800990ee353428"
           ]
         },
         {
-          "tag": "AI pacing and safety limits",
+          "tag": "Frontier labs slow deployment",
           "ids": [
-            "012c144f6ad24653",
-            "dfc7ba1bde5e3116"
+            "dfc7ba1bde5e3116",
+            "2bb859c65d69db26",
+            "012c144f6ad24653"
           ]
         },
         {
-          "tag": "Frontier model race",
+          "tag": "Gemini 4 Neon release",
           "ids": [
             "a0ef3e5d090e8776",
             "6eb92f6b1bf3a411"
           ]
-        },
-        {
-          "tag": "NVIDIA board shake-up",
-          "ids": [
-            "92bc142ae21c335b"
-          ]
         }
       ],
       "labels": {
-        "c39f1efb6b73a508": "Commentary on AI market bubble math",
-        "53546b7395f49da1": "Google executive statement on lockout",
-        "e2d4f17637d72c77": "Interview excerpt on AI mathematics",
-        "039c5bc1eeb36fc4": "Anniversary post for ChatGPT",
-        "f63d5253337f6b8d": "Prediction on industrial automation trends",
-        "6eb92f6b1bf3a411": "Reflection on four years progress",
-        "a0ef3e5d090e8776": "Commentary on model building competitiveness",
-        "bdb2b2be16de497e": "Social post on cryptography result",
-        "13fff7672570d241": "Analysis of pretraining loss metric",
+        "c39f1efb6b73a508": "Opinion on AI market bearishness",
+        "53546b7395f49da1": "Statement on account lockdown",
+        "e2d4f17637d72c77": "Interview on AI and mathematics",
+        "039c5bc1eeb36fc4": "Anniversary post about ChatGPT",
+        "f63d5253337f6b8d": "Prediction about robotics industry 2027",
+        "6eb92f6b1bf3a411": "Social post on model progress",
+        "a0ef3e5d090e8776": "Commentary on Gemini and Anthropic",
+        "bdb2b2be16de497e": "Report on Anthropic cryptography result",
+        "13fff7672570d241": "Commentary on measuring model intelligence",
         "012c144f6ad24653": "Essay on AI legislation principles",
-        "dfc7ba1bde5e3116": "Social post on delayed frontier releases",
-        "b9ff2a72e4df215a": "Conference talk on agent design",
-        "fc5f805c35b9ff79": "Personal roundup of talks",
-        "80aca367a6e13fb3": "Social post on cryptography hashes",
-        "e98eec759caa6550": "Opinion on coding tool similarity",
-        "1df592f05adfb584": "Social post on upcoming disclosure",
-        "92bc142ae21c335b": "Social post on board turmoil",
-        "fd283162047f67ab": "Recruiting call for infrastructure engineers",
-        "66946d51fb3cee09": "Opinion on alignment through training",
-        "aa9074aca8366317": "Pricing analysis with product launch"
+        "dfc7ba1bde5e3116": "Post on Anthropic model release delay",
+        "b9ff2a72e4df215a": "Conference talk on proactive agents",
+        "fc5f805c35b9ff79": "Collection of talks on post-training",
+        "80aca367a6e13fb3": "Hash verification of cryptography paper",
+        "e98eec759caa6550": "Opinion on Antigravity product similarity",
+        "1df592f05adfb584": "News on Anthropic security announcement",
+        "92bc142ae21c335b": "Report on NVIDIA board considerations",
+        "fd283162047f67ab": "Recruiting call for proof infrastructure",
+        "66946d51fb3cee09": "Commentary on alignment and training",
+        "aa9074aca8366317": "Pricing data on GPU rentals",
+        "97b44cc8cc8822b4": "Leak about Qwen4 model",
+        "7017ead18a65d6aa": "Product story on insurance agents",
+        "29730e3c468edf99": "Interview on AI and human minds",
+        "2bb859c65d69db26": "Post on OpenAI training pause",
+        "07680c3cfee127b1": "Talk on enterprise AI platforms",
+        "83800990ee353428": "News on Anthropic ML-KEM break"
       }
     }
   }

@@ -1,5 +1,63 @@
 [
   {
+    "id": "83800990ee353428",
+    "sourceId": "x-kimmonismus",
+    "title": "Anthropic is about to announce it has found a way to break ML-KEM, the encryption standard built to hold up against quantum computers, the Guardian reports. Cryptographer Nadim Kobeissi, who has seen the result, says it looks like it was found entirely by prompting Claude.",
+    "url": "https://x.com/kimmonismus/status/2127496244503228603",
+    "date": "2026-11-30T20:13:26.315Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/media/HYZic9wWIAEwJOn?format=jpg&name=small",
+    "pickedAt": "2026-11-30T20:17:49.965Z"
+  },
+  {
+    "id": "07680c3cfee127b1",
+    "sourceId": "ai-engineer-yt",
+    "title": "Scaling Enterprise AI: Platform Challenges Beyond MCP — Utkarsh Shrivastava, Netflix",
+    "url": "https://www.youtube.com/watch?v=CPFzXqnxIfk",
+    "date": "2026-11-30T20:00:08.000Z",
+    "excerpt": "Connecting more tools can make an enterprise assistant less reliable when those tools disagree. Utkarsh Shrivastava shares lessons from rolling out Netflix’s internal agentic suite to more than 10,000 employees. He…",
+    "thumbnail": "https://i.ytimg.com/vi/CPFzXqnxIfk/mqdefault.jpg",
+    "pickedAt": "2026-11-30T20:18:01.710Z"
+  },
+  {
+    "id": "2bb859c65d69db26",
+    "sourceId": "x-kimmonismus",
+    "title": "Sam Altman and Greg Brockman want limits on how smart superintelligence is allowed to get compared to humans. They also reveal that OpenAI paused training of its most capable models in September for safety work, \"at a real competitive cost.\" So sounds like Anthropic and OpenAI aim for more slowdown. People must remain in control of the future. We believe AI should expand human potential, not diminish human agency. That belief is both the reason to keep building smarter AI and the reason to place limits on superintelligence. We propose two principles to help chart that path:…",
+    "url": "https://x.com/kimmonismus/status/2127477892057616889",
+    "date": "2026-11-30T19:00:30.000Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/media/HYZR3LJXUAAiR8I.jpg?name=orig",
+    "pickedAt": "2026-11-30T20:18:14.898Z"
+  },
+  {
+    "id": "29730e3c468edf99",
+    "sourceId": "dwarkesh-yt",
+    "title": "Will AI Prove the Human Mind Isn't Special? – Ege Erdil",
+    "url": "https://www.youtube.com/shorts/k_T--WzwLic",
+    "date": "2026-11-30T18:39:26.000Z",
+    "excerpt": "",
+    "thumbnail": "https://i.ytimg.com/vi/k_T--WzwLic/mqdefault.jpg",
+    "pickedAt": "2026-11-30T20:18:42.262Z"
+  },
+  {
+    "id": "7017ead18a65d6aa",
+    "sourceId": "x-kimmonismus",
+    "title": "When people hear \"AI agents,\" they picture ChatGPT clicking around a browser. @coveragents (YC F26) aimed them at insurance carrier portals instead. A client emails a request, the agents fill out the portals, and the quotes go back into the broker's system. The team says it takes about three minutes, down from hours. That's the kind of agent use I find most interesting right now. Brokers keep the client relationship, and the agent takes over the data entry nobody misses. thibaut and i sold our last company. 4 months ago we started http://covera-agents.com today we’re at $650k arr, growing 3x month over month. 90+ agencies quote with covera. 1M+ quotes run so far, and a ton of placement data on what each carrier accepts, declines, and at what pri…",
+    "url": "https://x.com/kimmonismus/status/2127463399596712320",
+    "date": "2026-11-30T18:02:55.000Z",
+    "excerpt": "",
+    "pickedAt": "2026-11-30T18:10:50.737Z"
+  },
+  {
+    "id": "97b44cc8cc8822b4",
+    "sourceId": "x-kimmonismus",
+    "title": "Looks like Qwen4-35b is incoming. So far, enthusiasm for Qwen-4-max-preview has been limited. The practice of distillation is coming to an end for US frontier labs. Let’s hope the smaller version performs better. Qwen4-35B-A3B has been spotted on GitHub. A SGLang code owner referenced the model in the SGLang AMD repo",
+    "url": "https://x.com/kimmonismus/status/2127457884158193811",
+    "date": "2026-11-30T17:41:00.000Z",
+    "excerpt": "",
+    "pickedAt": "2026-11-30T18:03:50.589Z"
+  },
+  {
     "id": "aa9074aca8366317",
     "sourceId": "x-kimmonismus",
     "title": "Renting an H100 from a hyperscaler costs close to three times what a neocloud charges, going by Silicon Data's GPU price index. For a lot of companies the cheap option is off the table anyway, because that GPU would see their customer data. AgentCloak just launched a fix for that. The Pre-Router is one Docker container on your own server. It swaps every real name, address and account number for consistent fake ones before the request goes out, then puts the real ones back into the answer. The cheap GPU does the work and never learns who your customers are. AgentCloak says that can take up to 80% off an AI bill. I think this is the right layer to solve privacy at. Introducing AgentCloak Pre-Router: the privacy layer that cuts your AI bill up to 80%. Until now, companies running AI had to choose between cheap GPUs and securing customer data. Pre-Router lets you have both. → Zero Data Sending swaps real customer data for fake data before an…",
