@@ -185,6 +185,11 @@ h3 { font-size: 1rem; }
 .card-more { display: inline-block; margin-top: 6px; font-size: 13px; color: var(--accent); text-decoration: none; }
 .card-more::after { content: ' →'; }
 
+.suggest { display: block; margin-top: 20px; padding: 14px 16px; border: 1px dashed var(--line); border-radius: var(--radius); text-decoration: none; font-size: 14px; }
+.suggest strong { display: block; }
+.suggest span { color: var(--accent); }
+.suggest span::after { content: ' →'; }
+.suggest:hover { border-color: var(--accent); color: var(--ink); }
 .related { margin: 48px 0; }
 .related h2 { margin-bottom: 14px; }
 .crumbs { padding-top: 24px; font-size: 13px; color: var(--muted); }

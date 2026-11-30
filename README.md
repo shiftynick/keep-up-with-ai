@@ -1,42 +1,83 @@
 # Keep Up With AI
 
-The short list of AI newsletters, YouTube channels, podcasts and X accounts worth following for software engineers, plus a hand-picked feed of the posts that matter. A static Astro site, curated locally in the studio.
+**The short list for software engineers who want to keep up with AI.** A curated set of newsletters, YouTube channels, podcasts and X accounts worth your attention, plus a hand-picked feed of the posts that matter from them.
 
-## How it fits together
+**→ [keep-up-with-ai.netlify.app](https://keep-up-with-ai.netlify.app/)**
 
-1. **Studio** (`studio/`, local only, http://127.0.0.1:4330) checks every source every 15 minutes and puts new posts in an inbox. You approve or skip them, optionally with a one-line note, and manage the source list.
-2. **Publish** in the studio writes approved posts to `src/data/picks.json`, commits it together with any source edits (`src/data/sources.yaml`), and pushes.
-3. **Netlify** rebuilds the site from the repo on every push. The site only changes when you publish (or push code).
+- **Subscribe** to the hand-picked posts by RSS: [`/feed.xml`](https://keep-up-with-ai.netlify.app/feed.xml)
+- **Import every source** into your RSS reader in one step: [`/keep-up-with-ai.opml`](https://keep-up-with-ai.netlify.app/keep-up-with-ai.opml)
+- **Suggest a source** or report a broken one: [open an issue](https://github.com/shiftynick/keep-up-with-ai/issues/new/choose)
 
-The public home page shows only your published picks. Until you publish any, it falls back to the automatic stream of everything.
+## The sources
 
-## Studio
+The list is short on purpose. Every source here regularly publishes something an engineer working with AI would be glad to have read.
 
-    npm run studio          # run in the foreground
+<!-- sources:start -->
 
-It's installed as a user service that starts at login:
+### Newsletters & blogs
 
-    systemctl --user status keep-up-with-ai-studio
-    systemctl --user restart keep-up-with-ai-studio     # after editing studio code
-    journalctl --user -u keep-up-with-ai-studio -f      # logs
+- **[TLDR AI](https://tldr.tech/ai)** · TLDR: A daily five-minute roundup of the AI launches, research and tools that matter to engineers.
+- **[Latent Space](https://www.latent.space)** · swyx & Alessio Fanelli: The newsletter and podcast that named the "AI engineer". Deep interviews with the people building the tools you use.
+- **[AINews](https://news.smol.ai)** · smol.ai: A daily digest of what AI Twitter, Discord and Reddit argued about, so you don't have to read all of it.
+- **[Interconnects](https://www.interconnects.ai)** · Nathan Lambert: How models are actually trained and post-trained, with a close eye on open models.
+- **[Ahead of AI](https://magazine.sebastianraschka.com)** · Sebastian Raschka: Clear explanations of new LLM research and architectures, written for engineers rather than reviewers.
 
-The unit file template is `studio/keep-up-with-ai-studio.service`: set `WorkingDirectory` to this folder, copy it to `~/.config/systemd/user/`, then run `systemctl --user enable --now keep-up-with-ai-studio`. Data lives in `studio/data/studio.db` (git-ignored). A desktop notification appears when new posts arrive.
+### YouTube
 
-Inbox keys: `j`/`k` move, `a` approve, `s` skip, `n` note (Enter approves with it), `o` open, `u` undo.
+- **[Theo - t3.gg](https://www.youtube.com/channel/UCbRP3c757lWg9M-U7TyEkXA)** · Theo Browne: Fast, opinionated takes on new models and AI dev tools from a working web developer.
+- **[AI Engineer](https://www.youtube.com/@aiDotEngineer)**: Talks from the AI Engineer conferences. Practitioners showing what works in production.
+- **[AI Explained](https://www.youtube.com/@aiexplained-official)**: Careful breakdowns of each major model release, benchmarks read critically.
+- **[Dwarkesh Patel](https://www.youtube.com/@DwarkeshPatel)**: Long, well-researched interviews with lab leaders and researchers about where this is all going.
 
-### How X accounts are read
+### Podcasts
 
-X has no free API for this. The studio reads each account's free RSS from FxTwitter (`fxtwitter.com/<handle>/feed.xml`, with `fixupx.com` as a mirror). It retries because those feeds intermittently return 404. If both fail, it falls back to loading the profile logged out in headless Chromium (`studio/x-headless.mjs`, needs `/usr/bin/chromium` or `CHROMIUM_PATH`). Both are unofficial and can break. The paid fallback is the official X API (pay-per-use, roughly $3–15/month at this volume); `studio/x-source.mjs` is the only file to change.
+- **[The AI Daily Brief](https://podcasts.apple.com/us/podcast/the-ai-daily-brief-artificial-intelligence-news/id1680633614)** · Nathaniel Whittemore: A daily 20-minute rundown of the biggest AI news and what it means. The easiest way to stay current on a commute.
+- **[Latent Space Podcast](https://podcasts.apple.com/us/podcast/latent-space-the-ai-engineer-podcast/id1674008350)** · swyx & Alessio Fanelli: Long technical interviews with the people building AI tools and infrastructure. The podcast for AI engineers.
+- **[Practical AI](https://practicalai.fm)** · Daniel Whitenack & Chris Benson: Grounded conversations about putting AI to work in real products, light on hype.
+- **[The Cognitive Revolution](https://www.cognitiverevolution.ai)** · Nathan Labenz: Deep, well-prepared interviews with founders and researchers across the whole AI stack.
+- **[Machine Gods](https://www.npr.org/podcasts/g-s1-143588/machine-gods)** · NPR: News, analysis and interviews with the people building the AI future, twice a week.
 
-## Site
+### X accounts
 
-    npm run dev       # http://localhost:4321
-    npm run build     # output in dist/
+- **[Chubby (@kimmonismus)](https://x.com/kimmonismus)**: Posts AI news and model releases as they happen, all day.
+- **[Andrej Karpathy (@karpathy)](https://x.com/karpathy)**: Founding member of OpenAI, ex-Tesla AI. Sets the vocabulary ("vibe coding", "Software 2.0").
+- **[Simon Willison (@simonw)](https://x.com/simonw)**: Live reactions to new releases, with links to the long-form writeup.
+- **[swyx (@swyx)](https://x.com/swyx)**: Tracks the AI engineering ecosystem as it forms.
+- **[Nathan Lambert (@natolambert)](https://x.com/natolambert)**: Post-training and open-model news from inside the work.
+- **[Sebastian Raschka (@rasbt)](https://x.com/rasbt)**: Short, clear summaries of new architectures and papers.
+- **[Logan Kilpatrick (@OfficialLoganK)](https://x.com/OfficialLoganK)**: Google AI Studio and Gemini API. First to post developer-facing launches.
 
-Branding is in `src/site.config.ts`. Generated: `/`, `/s/<id>/` per source with a feed, `/feed.xml` (picks), `/keep-up-with-ai.opml` (all feeds), sitemap and robots.txt. The share image `public/og.png` is rendered from `scripts/og.svg` with `rsvg-convert -w 1200 -h 630 scripts/og.svg -o public/og.png`.
+<!-- sources:end -->
 
-## Deploy (Netlify)
+## Suggest a source
 
-Connect the repo once: in Netlify, Add new site → Import an existing project → GitHub → `keep-up-with-ai`. The build settings come from `netlify.toml` (`npm run build`, publish `dist`). Netlify passes the site's primary URL to the build, so canonical links and the sitemap follow your custom domain once you add it under Domain management.
+Know a newsletter, channel, podcast or account that belongs here? [Suggest it](https://github.com/shiftynick/keep-up-with-ai/issues/new?template=suggest-source.yml). Good suggestions:
 
-Live at https://keep-up-with-ai.netlify.app/.
+- publish regularly, and were active in the last month;
+- are useful to engineers building with AI, not just AI news in general;
+- add something the list doesn't already cover.
+
+You can also open a pull request that edits [`src/data/sources.yaml`](src/data/sources.yaml); see [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## How it works
+
+The site is a static [Astro](https://astro.build) build hosted on Netlify. The source list lives in `src/data/sources.yaml`, and the hand-picked posts in `src/data/picks.json`.
+
+Picks are chosen in a small local app, the studio (`studio/`). It checks every source every 15 minutes, collects new posts in an inbox, and lets the curator approve or skip each one and add a note. Publishing commits the picks and pushes, and Netlify rebuilds the site.
+
+Newsletters, blogs, YouTube and podcasts are read from their RSS feeds. X accounts come from FxTwitter's free per-profile feeds, with a logged-out headless browser as a fallback.
+
+## Run your own
+
+Fork it to make your own list for another topic.
+
+    npm install
+    npm run dev       # the site, at http://localhost:4321
+    npm run studio    # the curation studio, at http://127.0.0.1:4330
+    npm run check     # validate sources.yaml and test each feed
+
+Edit `src/site.config.ts` for the name, tagline and curator, and `src/data/sources.yaml` for the list. The studio keeps its local database in `studio/data/` (git-ignored). To run it in the background on Linux, see `studio/keep-up-with-ai-studio.service`. The X fallback needs Chromium (`/usr/bin/chromium`, or set `CHROMIUM_PATH`).
+
+## License
+
+Code: [MIT](LICENSE). Curated content (the source list, notes and picks): [CC BY 4.0](LICENSE-CONTENT.md). Post titles and excerpts quoted from sources belong to their authors.

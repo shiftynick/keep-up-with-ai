@@ -7,6 +7,8 @@ export const site = {
     'How to keep up with AI as a software engineer: a short, curated list of the best AI newsletters, YouTube channels, podcasts and X accounts, plus a hand-picked feed of the posts worth your time.',
   curator: { name: 'shiftynick', url: 'https://x.com/shiftynick' },
   repo: 'https://github.com/shiftynick/keep-up-with-ai',
+  suggestUrl: 'https://github.com/shiftynick/keep-up-with-ai/issues/new?template=suggest-source.yml',
+  reportUrl: 'https://github.com/shiftynick/keep-up-with-ai/issues/new?template=report-source.yml',
   // How many recent items to keep per source, and in the combined stream.
   perSource: 6,
   streamLimit: 60,

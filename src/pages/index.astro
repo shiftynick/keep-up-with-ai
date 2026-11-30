@@ -76,6 +76,10 @@ const jsonLd = {
           <ul class="cards">{g.sources.map((s) => <SourceCard source={s} />)}</ul>
         </section>
       ))}
+      <a class="suggest" href={site.suggestUrl} target="_blank" rel="noopener">
+        <strong>Know a source that belongs here?</strong>
+        <span>Suggest it on GitHub</span>
+      </a>
     </aside>
   </div>
 

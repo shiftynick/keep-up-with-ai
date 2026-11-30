@@ -7,7 +7,9 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "studio": "node studio/server.mjs"
+    "studio": "node studio/server.mjs",
+    "check": "node scripts/check-sources.mjs",
+    "readme": "node scripts/readme-list.mjs"
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.19",

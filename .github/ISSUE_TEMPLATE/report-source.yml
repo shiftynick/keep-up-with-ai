@@ -1,0 +1,30 @@
+name: Report a source problem
+description: A broken link or feed, or a source that has gone quiet or no longer belongs.
+title: "Source problem: "
+labels: ["source problem"]
+body:
+  - type: input
+    id: source
+    attributes:
+      label: Which source?
+      placeholder: Name or link
+    validations:
+      required: true
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What's wrong?
+      options:
+        - Link or feed is broken
+        - It has stopped posting
+        - It moved somewhere else
+        - It no longer fits the list
+        - The description is wrong or out of date
+        - Something else
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Details
+      description: Anything that helps, such as the new address or why it no longer fits.

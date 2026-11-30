@@ -1,0 +1,50 @@
+name: Suggest a source
+description: Recommend a newsletter, blog, YouTube channel, podcast or X account for the list.
+title: "Suggest: "
+labels: ["source suggestion"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks! The list is kept short on purpose, so it favours sources that are active, useful to engineers building with AI, and add something the list doesn't already cover.
+  - type: input
+    id: link
+    attributes:
+      label: Link
+      description: Website, YouTube channel, podcast page, or X profile.
+      placeholder: https://…
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: Type
+      options:
+        - Newsletter
+        - Blog
+        - YouTube channel
+        - Podcast
+        - X account
+        - Other
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it's worth following
+      description: One or two sentences. What does an engineer get from it that the list doesn't already cover?
+    validations:
+      required: true
+  - type: input
+    id: example
+    attributes:
+      label: A recent post you'd point someone to
+      description: Optional, but it helps.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: It has posted in the last month.
+          required: true
+        - label: I'm not the author, or I've said so above.

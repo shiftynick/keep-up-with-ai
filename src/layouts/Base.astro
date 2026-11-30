@@ -77,8 +77,13 @@ const ogImage = new URL(`${base}og.png`, Astro.site);
 
     <footer class="wrap footer">
       <p>
-        Curated by <a href={site.curator.url}>{site.curator.name}</a>. Suggest a source or fix one on
-        <a href={site.repo}>GitHub</a>.
+        Curated by <a href={site.curator.url} target="_blank" rel="noopener">{site.curator.name}</a>.
+        <a href={site.suggestUrl} target="_blank" rel="noopener">Suggest a source</a> or
+        <a href={site.reportUrl} target="_blank" rel="noopener">report a problem</a>.
+      </p>
+      <p>
+        <a href={site.repo} target="_blank" rel="noopener">Source on GitHub</a>. Code under MIT; the list and notes under
+        <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>.
       </p>
       <slot name="footer" />
     </footer>

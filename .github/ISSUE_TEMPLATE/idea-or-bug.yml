@@ -1,0 +1,10 @@
+name: Idea or bug
+description: Something about the site or the code.
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What's on your mind?
+      description: For a bug, say what you did, what you expected, and what happened instead (with browser and device if it's visual).
+    validations:
+      required: true

@@ -5,6 +5,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 import { approvedItems as allApproved } from './db.mjs';
 import { readSources } from './sources-file.mjs';
+import { updateReadme } from '../scripts/readme-list.mjs';
 
 // Picks from sources you've since removed are left out of the published file.
 const approvedItems = () => {
@@ -57,7 +58,7 @@ export async function gitState() {
   const remote = await out('remote');
   const branch = await out('branch', '--show-current');
   // Uncommitted edits to the curated data, and local commits not yet pushed.
-  const dataDirty = !!(await out('status', '--porcelain', '--', 'src/data/sources.yaml', 'src/data/picks.json'));
+  const dataDirty = !!(await out('status', '--porcelain', '--', 'src/data/sources.yaml'));
   const ahead = Number((await out('rev-list', '--count', '@{u}..HEAD')) || 0);
   return { repo: true, remote: !!remote, branch, dataDirty, ahead };
 }
@@ -66,7 +67,8 @@ export async function gitState() {
 export async function commitAndPush() {
   const g = await gitState();
   if (!g.repo) throw new Error('This folder is not a git repository yet');
-  await run('git', ['add', 'src/data/picks.json', 'src/data/sources.yaml'], { cwd: ROOT });
+  updateReadme(); // keep the README's source list in step with sources.yaml
+  await run('git', ['add', 'src/data/picks.json', 'src/data/sources.yaml', 'README.md'], { cwd: ROOT });
   const staged = (await run('git', ['diff', '--cached', '--name-only'], { cwd: ROOT })).stdout.trim();
   if (staged) await run('git', ['commit', '-m', `Update picks (${new Date().toISOString().slice(0, 16).replace('T', ' ')})`], { cwd: ROOT });
   if (!g.remote) return { committed: !!staged, pushed: false, reason: 'no remote configured' };
