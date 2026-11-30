@@ -1,10 +1,9 @@
+# Temporary: keeps GitHub Pages updated until the Netlify site is connected, then delete this file.
 name: Build and deploy
 
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: '17 */4 * * *' # rebuild every 4 hours to pull in new posts
   workflow_dispatch:
 
 permissions:

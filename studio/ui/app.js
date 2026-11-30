@@ -61,10 +61,13 @@ async function refreshState() {
   $('#poll-now').disabled = s.polling;
 
   const p = s.picks;
-  $('#publish').hidden = !p.dirty;
-  $('#publish-status').textContent = p.dirty ? `${p.changes} change${p.changes === 1 ? '' : 's'} not published` : p.publishedCount === 0 && !s.counts.approved ? '' : 'Picks published';
-  $('#push').hidden = !(s.git.repo && !p.dirty);
-  $('#push').textContent = s.git.remote ? 'Commit & push' : 'Commit';
+  const pending = [
+    p.dirty ? `${p.changes} pick change${p.changes === 1 ? '' : 's'}` : null,
+    s.git.dataDirty && !p.dirty ? 'source edits' : null,
+    s.git.ahead ? `${s.git.ahead} unpushed commit${s.git.ahead === 1 ? '' : 's'}` : null,
+  ].filter(Boolean);
+  $('#publish').hidden = !pending.length;
+  $('#publish-status').textContent = pending.length ? `Not published: ${pending.join(', ')}` : p.publishedCount ? 'Site is up to date' : '';
 
   const sel = $('#source-filter');
   const keep = sel.value;
@@ -359,23 +362,20 @@ $('#poll-now').addEventListener('click', async () => {
   watchPoll();
 });
 
-$('#publish').addEventListener('click', async () => {
-  const r = await api('/api/publish', { method: 'POST', body: {} });
-  toast(`Published ${r.count} picks to src/data/picks.json`);
-  refreshState();
-  if (state.tab === 'approved') loadItems();
-});
-
-$('#push').addEventListener('click', async (e) => {
-  e.target.disabled = true;
+$('#publish').addEventListener('click', async (e) => {
+  const btn = e.target;
+  btn.disabled = true;
+  btn.textContent = 'Publishing…';
   try {
-    const r = await api('/api/push', { method: 'POST', body: {} });
-    toast(r.pushed ? 'Committed and pushed. The site will rebuild.' : r.committed ? `Committed (${r.reason ?? 'not pushed'})` : 'Nothing new to commit');
+    const r = await api('/api/publish', { method: 'POST', body: {} });
+    toast(r.pushed ? `Published ${r.count} picks. Netlify is rebuilding the site (about a minute).` : `Saved ${r.count} picks, but not pushed: ${r.reason ?? 'nothing new to commit'}`);
   } catch (err) {
-    toast(`Git failed: ${err.message}`);
+    toast(`Publish failed: ${err.message}`);
   } finally {
-    e.target.disabled = false;
+    btn.disabled = false;
+    btn.textContent = 'Publish';
     refreshState();
+    if (state.tab === 'approved') loadItems();
   }
 });
 

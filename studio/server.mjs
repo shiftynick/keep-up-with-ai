@@ -156,9 +156,13 @@ const routes = {
     return { ok: true, removedPosts: store.pruneRemovedSources(next.map((s) => s.id)) };
   },
 
-  'POST /api/publish': async () => ({ count: writePicks() }),
+  'POST /api/publish': async () => {
+    const count = writePicks();
+    const git = await gitState();
+    if (!git.repo) return { count, pushed: false, reason: 'not a git repository' };
+    return { count, ...(await commitAndPush()) };
+  },
 
-  'POST /api/push': async () => commitAndPush(),
 };
 
 function cleanSource(s = {}) {

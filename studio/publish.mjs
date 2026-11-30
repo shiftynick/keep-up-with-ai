@@ -53,12 +53,16 @@ export async function gitState() {
   } catch {
     return { repo: false };
   }
-  const remote = (await run('git', ['remote'], { cwd: ROOT }).catch(() => ({ stdout: '' }))).stdout.trim();
-  const branch = (await run('git', ['branch', '--show-current'], { cwd: ROOT }).catch(() => ({ stdout: '' }))).stdout.trim();
-  return { repo: true, remote: !!remote, branch };
+  const out = async (...args) => (await run('git', args, { cwd: ROOT }).catch(() => ({ stdout: '' }))).stdout.trim();
+  const remote = await out('remote');
+  const branch = await out('branch', '--show-current');
+  // Uncommitted edits to the curated data, and local commits not yet pushed.
+  const dataDirty = !!(await out('status', '--porcelain', '--', 'src/data/sources.yaml', 'src/data/picks.json'));
+  const ahead = Number((await out('rev-list', '--count', '@{u}..HEAD')) || 0);
+  return { repo: true, remote: !!remote, branch, dataDirty, ahead };
 }
 
-/** Commits picks.json and sources.yaml, then pushes. Only called when you press the button. */
+/** Commits picks.json and sources.yaml, then pushes (Netlify rebuilds on push). Only called when you press Publish. */
 export async function commitAndPush() {
   const g = await gitState();
   if (!g.repo) throw new Error('This folder is not a git repository yet');
