@@ -1,5 +1,43 @@
 [
   {
+    "id": "5c92de8ad3ee7010",
+    "sourceId": "x-rasbt",
+    "title": "Anthropic has benefited enormously from publicly available research: the Transformer, scaling laws, and many training and post-training advances. So the \"strong security to protect model weights and algorithmic secrets and crack down on distillation\" part of \"We Must Pace the Frontier, Part 2\" sounds a bit like pulling up the ladder. And a lot of that open research comes from Chinese labs, too:",
+    "url": "https://x.com/rasbt/status/2127554452055830864",
+    "date": "2026-12-01T00:04:44.077Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/media/HYaXeUlWEAAi49y?format=png&name=small",
+    "pickedAt": "2026-12-01T00:32:09.188Z"
+  },
+  {
+    "id": "91211e9b2834fdce",
+    "sourceId": "latent-space",
+    "title": "[AINews] Situational Awareness: 2 years in to \"The Decade Ahead\"",
+    "url": "https://latent.space/p/ainews-situational-awareness-2-years-in-to-the-decade-ahead/",
+    "date": "2026-11-30T22:02:40.000Z",
+    "excerpt": "November 30, 2026 — What Situational Awareness called early, why it expects a faster 2027, and where investors disagree.",
+    "pickedAt": "2026-12-01T00:32:41.675Z"
+  },
+  {
+    "id": "d070f9c464e90abe",
+    "sourceId": "x-kimmonismus",
+    "title": "Not looking good friends, now even prime ministers call for a slow downy AI has enormous potential to change our country for the better. It can help us transform healthcare, make scientific breakthroughs, create good jobs and drive economic growth. But the technology is advancing at an extraordinary pace. And alongside the opportunities, we have to c…",
+    "url": "https://x.com/kimmonismus/status/2127513786957648349",
+    "date": "2026-11-30T21:23:08.000Z",
+    "excerpt": "",
+    "pickedAt": "2026-11-30T21:34:31.051Z"
+  },
+  {
+    "id": "2e350d9c6f41a6f7",
+    "sourceId": "x-swyx",
+    "title": "People gave coding agents the wiring diagram of a fruit fly. Then came Minecraft, Beat Saber, and Bitcoin demos. The map itself took about a decade to build. It covers 166,700 neurons, 125 million synaptic connections, and 11,710 neuron types across one male fruit fly’s brain and nerve cord. 🔬 New Latent Space AI for Science with Viren Jain, who leads connectomics at Google Research. We get into: • How AI and human proofreaders turn electron microscope images into a wiring diagram • Why one reconstruction error can fuse two separate neurons • How a fly figures out which way it’s moving when its head points somewhere else • A Neuroglancer walkthrough of a 3D brain scan • How physically expanding brain tissue lets you see finer details with light • ZAPBench, a forecasting benchmark built from two hours of activity across roughly 70,000 neurons in a larval zebrafish • Whether knowing how neurons are wired helps you predict what fires next • What a mouse brain map could reveal about the…",
+    "url": "https://x.com/latentspacepod/status/2127505335799910801",
+    "date": "2026-11-30T20:49:33.000Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2127505260008923136/img/Vnk0nLunICfS6dHu.jpg",
+    "pickedAt": "2026-11-30T21:34:53.554Z"
+  },
+  {
     "id": "83800990ee353428",
     "sourceId": "x-kimmonismus",
     "title": "Anthropic is about to announce it has found a way to break ML-KEM, the encryption standard built to hold up against quantum computers, the Guardian reports. Cryptographer Nadim Kobeissi, who has seen the result, says it looks like it was found entirely by prompting Claude.",
@@ -8,6 +46,15 @@
     "excerpt": "",
     "thumbnail": "https://pbs.twimg.com/media/HYZic9wWIAEwJOn?format=jpg&name=small",
     "pickedAt": "2026-11-30T20:17:49.965Z"
+  },
+  {
+    "id": "8f5c303e16d3be6b",
+    "sourceId": "ai-daily-brief",
+    "title": "AI Acceleration Controversies",
+    "url": "https://podcasters.spotify.com/pod/show/nlw/episodes/AI-Acceleration-Controversies-e3ta3c1",
+    "date": "2026-11-30T20:11:05.000Z",
+    "excerpt": "Over Thanksgiving, users accused Claude of quietly sabotaging their research, and an unconfirmed rumor spread that an AI lab had cracked RSA encryption. Both fights exposed how little people outside the labs can verify…",
+    "pickedAt": "2026-11-30T20:32:15.892Z"
   },
   {
     "id": "07680c3cfee127b1",

@@ -168,10 +168,10 @@
       }
     },
     "2026-11-30": {
-      "hash": "905bbe681a83266b",
+      "hash": "6b054bab3182805c",
       "stories": [
         {
-          "tag": "Anthropic breaks ML-KEM encryption",
+          "tag": "Anthropic ML-KEM encryption break",
           "ids": [
             "bdb2b2be16de497e",
             "80aca367a6e13fb3",
@@ -180,48 +180,61 @@
           ]
         },
         {
-          "tag": "Frontier labs slow deployment",
+          "tag": "Calls to slow frontier AI",
           "ids": [
             "dfc7ba1bde5e3116",
             "2bb859c65d69db26",
-            "012c144f6ad24653"
+            "d070f9c464e90abe",
+            "012c144f6ad24653",
+            "5c92de8ad3ee7010"
           ]
         },
         {
-          "tag": "Gemini 4 Neon release",
+          "tag": "Gemini 4 Neon catching up",
           "ids": [
             "a0ef3e5d090e8776",
             "6eb92f6b1bf3a411"
           ]
+        },
+        {
+          "tag": "Fruit fly connectome map",
+          "ids": [
+            "2e350d9c6f41a6f7"
+          ]
         }
       ],
       "labels": {
-        "c39f1efb6b73a508": "Opinion on AI market bearishness",
-        "53546b7395f49da1": "Statement on account lockdown",
-        "e2d4f17637d72c77": "Interview on AI and mathematics",
-        "039c5bc1eeb36fc4": "Anniversary post about ChatGPT",
-        "f63d5253337f6b8d": "Prediction about robotics industry 2027",
-        "6eb92f6b1bf3a411": "Social post on model progress",
-        "a0ef3e5d090e8776": "Commentary on Gemini and Anthropic",
+        "c39f1efb6b73a508": "Opinion on AI market valuations",
+        "53546b7395f49da1": "Google statement on Antigravity lockout",
+        "e2d4f17637d72c77": "Podcast on AI math proofs",
+        "039c5bc1eeb36fc4": "Anniversary post for ChatGPT launch",
+        "f63d5253337f6b8d": "Prediction about robotics and Samsung",
+        "6eb92f6b1bf3a411": "Reflection on four years progress",
+        "a0ef3e5d090e8776": "Opinion on DeepMind catching up",
         "bdb2b2be16de497e": "Report on Anthropic cryptography result",
-        "13fff7672570d241": "Commentary on measuring model intelligence",
+        "13fff7672570d241": "Summary of OpenAI intelligence metric",
         "012c144f6ad24653": "Essay on AI legislation principles",
-        "dfc7ba1bde5e3116": "Post on Anthropic model release delay",
+        "dfc7ba1bde5e3116": "Report on Anthropic model release pause",
         "b9ff2a72e4df215a": "Conference talk on proactive agents",
         "fc5f805c35b9ff79": "Collection of talks on post-training",
-        "80aca367a6e13fb3": "Hash verification of cryptography paper",
-        "e98eec759caa6550": "Opinion on Antigravity product similarity",
-        "1df592f05adfb584": "News on Anthropic security announcement",
-        "92bc142ae21c335b": "Report on NVIDIA board considerations",
-        "fd283162047f67ab": "Recruiting call for proof infrastructure",
-        "66946d51fb3cee09": "Commentary on alignment and training",
-        "aa9074aca8366317": "Pricing data on GPU rentals",
-        "97b44cc8cc8822b4": "Leak about Qwen4 model",
-        "7017ead18a65d6aa": "Product story on insurance agents",
-        "29730e3c468edf99": "Interview on AI and human minds",
-        "2bb859c65d69db26": "Post on OpenAI training pause",
-        "07680c3cfee127b1": "Talk on enterprise AI platforms",
-        "83800990ee353428": "News on Anthropic ML-KEM break"
+        "80aca367a6e13fb3": "Verification of Anthropic paper title",
+        "e98eec759caa6550": "Opinion on Antigravity's design",
+        "1df592f05adfb584": "Report on upcoming Anthropic announcement",
+        "92bc142ae21c335b": "Report on Nvidia board changes",
+        "fd283162047f67ab": "Call for help scaling infrastructure",
+        "66946d51fb3cee09": "Opinion on alignment progress",
+        "aa9074aca8366317": "Product launch for GPU privacy",
+        "97b44cc8cc8822b4": "Rumor about Qwen4 model",
+        "7017ead18a65d6aa": "Startup launch for insurance agents",
+        "29730e3c468edf99": "Podcast on AI and cognition",
+        "2bb859c65d69db26": "Report on OpenAI safety pause",
+        "07680c3cfee127b1": "Conference talk on enterprise AI",
+        "8f5c303e16d3be6b": "Daily briefing on AI controversies",
+        "83800990ee353428": "Report on ML-KEM break",
+        "2e350d9c6f41a6f7": "Summary of fruit fly connectome",
+        "d070f9c464e90abe": "Statement by prime ministers on AI",
+        "91211e9b2834fdce": "Newsletter on Situational Awareness",
+        "5c92de8ad3ee7010": "Commentary on frontier pacing essay"
       }
     }
   }
