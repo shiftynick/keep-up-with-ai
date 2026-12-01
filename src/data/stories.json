@@ -238,19 +238,28 @@
       }
     },
     "2026-12-01": {
-      "hash": "46800c3556cf50a4",
+      "hash": "33f9d88df0244d7d",
       "stories": [
         {
-          "tag": "AI attacks on encryption math",
+          "tag": "AI threats to encryption",
           "ids": [
             "1de0cb9e4e5227b6",
             "a4ab85f320f5ce00"
           ]
+        },
+        {
+          "tag": "NVIDIA Kyber Galaxy space platform",
+          "ids": [
+            "47aaae52413adef7"
+          ]
         }
       ],
       "labels": {
-        "1de0cb9e4e5227b6": "News report on OpenAI research restrictions",
-        "a4ab85f320f5ce00": "News report on Claude quantum attack"
+        "1de0cb9e4e5227b6": "News report on internal AI restrictions",
+        "a4ab85f320f5ce00": "Company disclosure of security research",
+        "8201d9c0941ac92f": "Company policy update for developers",
+        "bce29f13059d0aa5": "Teaser for upcoming executive interview",
+        "47aaae52413adef7": "Product announcement with hardware specs"
       }
     }
   }

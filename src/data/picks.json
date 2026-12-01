@@ -1,5 +1,34 @@
 [
   {
+    "id": "47aaae52413adef7",
+    "sourceId": "x-kimmonismus",
+    "title": "I have said it several times: energy will soon be the biggest bottleneck. That is why this project is particularly exciting. NVIDIA just launched a space computing platform, codesigned with SpaceX. Kyber Galaxy packs a full Vera Rubin NVL72 (72 Rubin GPUs, 36 Vera CPUs) into a radiation-tolerant design at one third the size of the ground version. It goes onto 100% solar-powered SpaceX satellites in low Earth orbit, and radiators dump the heat into the vacuum. Musk: \"The most economically compelling place to put compute will be space.\"",
+    "url": "https://x.com/kimmonismus/status/2127753371784208503",
+    "date": "2026-12-01T13:15:10.000Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/media/HYdMU7DXQAAGdh9.jpg?name=orig",
+    "pickedAt": "2026-12-01T13:36:29.312Z"
+  },
+  {
+    "id": "bce29f13059d0aa5",
+    "sourceId": "x-kimmonismus",
+    "title": "NVIDIA invited me on its European tour. In Stockholm, I got an exclusive interview with Jensen Huang, CEO of @nvidia. Autonomous agents: digital twin first, zero trust, minimum privileges, constant monitoring. An omelet doesn't need a chainsaw. Full 60-minute interview soon.",
+    "url": "https://x.com/kimmonismus/status/2127742089127748072",
+    "date": "2026-12-01T12:30:20.000Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2127742014590771200/img/c8-gTJlG5nwYHGVg.jpg",
+    "pickedAt": "2026-12-01T12:46:03.228Z"
+  },
+  {
+    "id": "8201d9c0941ac92f",
+    "sourceId": "x-kimmonismus",
+    "title": "Google has clarified its Antigravity terms, allowing developers to call its harness from other harnesses. On top we all got a reset. Google is on a very good path right now! love to see it Hey all, we heard your feedback that our previous Antigravity Terms of Service caused some confusion, so we’ve updated them to be more clear about what’s acceptable use, including allowing developers to call the AGY harness from other harnesses. More importantly, we’re being exp…",
+    "url": "https://x.com/kimmonismus/status/2127736195916640752",
+    "date": "2026-12-01T12:06:55.000Z",
+    "excerpt": "",
+    "pickedAt": "2026-12-01T12:25:12.693Z"
+  },
+  {
     "id": "a4ab85f320f5ce00",
     "sourceId": "x-kimmonismus",
     "title": "And its official now: an unreleased Claude model found a new quantum attack on the math behind the encryption the world is switching to right now. In theory, the algorithm solves some of the problems behind NIST's post-quantum standards ML-KEM and ML-DSA faster than any method known before. Anthropic gave the papers to outside cryptographers and the US government two weeks before publishing. OpenAI has told its researchers to stop using its AI on math that could break encryption, The Information reports. Research chief Mark Chen warned staff on Nov. 12 that a breakthrough here could \"melt the internet\". Work on factoring, discrete logs, lattices and SAT is now need-…",
