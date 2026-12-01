@@ -1,5 +1,25 @@
 [
   {
+    "id": "a4ab85f320f5ce00",
+    "sourceId": "x-kimmonismus",
+    "title": "And its official now: an unreleased Claude model found a new quantum attack on the math behind the encryption the world is switching to right now. In theory, the algorithm solves some of the problems behind NIST's post-quantum standards ML-KEM and ML-DSA faster than any method known before. Anthropic gave the papers to outside cryptographers and the US government two weeks before publishing. OpenAI has told its researchers to stop using its AI on math that could break encryption, The Information reports. Research chief Mark Chen warned staff on Nov. 12 that a breakthrough here could \"melt the internet\". Work on factoring, discrete logs, lattices and SAT is now need-…",
+    "url": "https://x.com/kimmonismus/status/2127685885491572992",
+    "date": "2026-12-01T08:47:00.000Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/media/HYcBS8WXkAA34zU.jpg?name=orig",
+    "pickedAt": "2026-12-01T12:05:15.842Z"
+  },
+  {
+    "id": "1de0cb9e4e5227b6",
+    "sourceId": "x-kimmonismus",
+    "title": "OpenAI has told its researchers to stop using its AI on math that could break encryption, The Information reports. Research chief Mark Chen warned staff on Nov. 12 that a breakthrough here could \"melt the internet\". Work on factoring, discrete logs, lattices and SAT is now",
+    "url": "https://x.com/kimmonismus/status/2127670344068542592",
+    "date": "2026-12-01T07:45:14.886Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/media/HYcA2JDXAAA1oed?format=jpg&name=small",
+    "pickedAt": "2026-12-01T12:05:31.540Z"
+  },
+  {
     "id": "5c92de8ad3ee7010",
     "sourceId": "x-rasbt",
     "title": "Anthropic has benefited enormously from publicly available research: the Transformer, scaling laws, and many training and post-training advances. So the \"strong security to protect model weights and algorithmic secrets and crack down on distillation\" part of \"We Must Pace the Frontier, Part 2\" sounds a bit like pulling up the ladder. And a lot of that open research comes from Chinese labs, too:",

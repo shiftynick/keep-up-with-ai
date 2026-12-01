@@ -236,6 +236,22 @@
         "91211e9b2834fdce": "Newsletter on Situational Awareness",
         "5c92de8ad3ee7010": "Commentary on frontier pacing essay"
       }
+    },
+    "2026-12-01": {
+      "hash": "46800c3556cf50a4",
+      "stories": [
+        {
+          "tag": "AI attacks on encryption math",
+          "ids": [
+            "1de0cb9e4e5227b6",
+            "a4ab85f320f5ce00"
+          ]
+        }
+      ],
+      "labels": {
+        "1de0cb9e4e5227b6": "News report on OpenAI research restrictions",
+        "a4ab85f320f5ce00": "News report on Claude quantum attack"
+      }
     }
   }
 }
