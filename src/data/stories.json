@@ -168,15 +168,15 @@
       }
     },
     "2026-11-30": {
-      "hash": "6b054bab3182805c",
+      "hash": "b4646145d7579700",
       "stories": [
         {
-          "tag": "Anthropic ML-KEM encryption break",
+          "tag": "Anthropic ML-KEM break paper",
           "ids": [
-            "bdb2b2be16de497e",
             "80aca367a6e13fb3",
             "1df592f05adfb584",
-            "83800990ee353428"
+            "83800990ee353428",
+            "bdb2b2be16de497e"
           ]
         },
         {
@@ -184,82 +184,92 @@
           "ids": [
             "dfc7ba1bde5e3116",
             "2bb859c65d69db26",
-            "d070f9c464e90abe",
             "012c144f6ad24653",
+            "d070f9c464e90abe",
             "5c92de8ad3ee7010"
           ]
         },
         {
-          "tag": "Gemini 4 Neon catching up",
+          "tag": "NVIDIA board overhaul",
           "ids": [
-            "a0ef3e5d090e8776",
-            "6eb92f6b1bf3a411"
+            "92bc142ae21c335b"
           ]
         },
         {
-          "tag": "Fruit fly connectome map",
+          "tag": "Google closing gap with Anthropic",
           "ids": [
-            "2e350d9c6f41a6f7"
+            "a0ef3e5d090e8776",
+            "85662572f7ff0846"
           ]
         }
       ],
       "labels": {
-        "c39f1efb6b73a508": "Opinion on AI market valuations",
-        "53546b7395f49da1": "Google statement on Antigravity lockout",
-        "e2d4f17637d72c77": "Podcast on AI math proofs",
+        "c39f1efb6b73a508": "Opinion on AI market bubble math",
+        "53546b7395f49da1": "Google CEO on account lockdown",
+        "e2d4f17637d72c77": "Interview with Grant Sanderson",
         "039c5bc1eeb36fc4": "Anniversary post for ChatGPT launch",
-        "f63d5253337f6b8d": "Prediction about robotics and Samsung",
+        "f63d5253337f6b8d": "Prediction of 2027 robotics boom",
         "6eb92f6b1bf3a411": "Reflection on four years progress",
         "a0ef3e5d090e8776": "Opinion on DeepMind catching up",
         "bdb2b2be16de497e": "Report on Anthropic cryptography result",
-        "13fff7672570d241": "Summary of OpenAI intelligence metric",
+        "13fff7672570d241": "Analysis of OpenAI intelligence metric",
         "012c144f6ad24653": "Essay on AI legislation principles",
-        "dfc7ba1bde5e3116": "Report on Anthropic model release pause",
+        "dfc7ba1bde5e3116": "Anthropic explains model release pause",
         "b9ff2a72e4df215a": "Conference talk on proactive agents",
-        "fc5f805c35b9ff79": "Collection of talks on post-training",
-        "80aca367a6e13fb3": "Verification of Anthropic paper title",
-        "e98eec759caa6550": "Opinion on Antigravity's design",
-        "1df592f05adfb584": "Report on upcoming Anthropic announcement",
-        "92bc142ae21c335b": "Report on Nvidia board changes",
-        "fd283162047f67ab": "Call for help scaling infrastructure",
-        "66946d51fb3cee09": "Opinion on alignment progress",
-        "aa9074aca8366317": "Product launch for GPU privacy",
-        "97b44cc8cc8822b4": "Rumor about Qwen4 model",
-        "7017ead18a65d6aa": "Startup launch for insurance agents",
-        "29730e3c468edf99": "Podcast on AI and cognition",
-        "2bb859c65d69db26": "Report on OpenAI safety pause",
-        "07680c3cfee127b1": "Conference talk on enterprise AI",
-        "8f5c303e16d3be6b": "Daily briefing on AI controversies",
-        "83800990ee353428": "Report on ML-KEM break",
-        "2e350d9c6f41a6f7": "Summary of fruit fly connectome",
-        "d070f9c464e90abe": "Statement by prime ministers on AI",
-        "91211e9b2834fdce": "Newsletter on Situational Awareness",
-        "5c92de8ad3ee7010": "Commentary on frontier pacing essay"
+        "fc5f805c35b9ff79": "Talks on post-training open models",
+        "80aca367a6e13fb3": "Hash verification of Anthropic paper",
+        "e98eec759caa6550": "Comparison of Antigravity and Codex",
+        "1df592f05adfb584": "Report on Anthropic encryption announcement",
+        "92bc142ae21c335b": "Report on NVIDIA board overhaul",
+        "fd283162047f67ab": "Hiring call for Left to Solve",
+        "66946d51fb3cee09": "Argument on alignment long-tail progress",
+        "aa9074aca8366317": "Product launch for GPU pre-router",
+        "97b44cc8cc8822b4": "Report on Qwen4 model spotted",
+        "7017ead18a65d6aa": "Startup case study for insurance agents",
+        "29730e3c468edf99": "Interview with Ege Erdil",
+        "2bb859c65d69db26": "Altman and Brockman on superintelligence limits",
+        "07680c3cfee127b1": "Talk on enterprise AI platforms",
+        "8f5c303e16d3be6b": "Roundup of AI acceleration controversies",
+        "83800990ee353428": "Report on Anthropic ML-KEM break",
+        "2e350d9c6f41a6f7": "Coverage of fruit fly connectome",
+        "d070f9c464e90abe": "Political call for slower AI",
+        "91211e9b2834fdce": "Newsletter on Situational Awareness anniversary",
+        "85662572f7ff0846": "Daily AI newsletter roundup",
+        "5c92de8ad3ee7010": "Commentary on Anthropic security proposals"
       }
     },
     "2026-12-01": {
-      "hash": "33f9d88df0244d7d",
+      "hash": "157884f28ced31e2",
       "stories": [
         {
-          "tag": "AI threats to encryption",
+          "tag": "AI attacks on encryption math",
           "ids": [
             "1de0cb9e4e5227b6",
             "a4ab85f320f5ce00"
           ]
         },
         {
-          "tag": "NVIDIA Kyber Galaxy space platform",
+          "tag": "Jensen Huang congressional hearing",
           "ids": [
-            "47aaae52413adef7"
+            "97df8bc42feb155a"
+          ]
+        },
+        {
+          "tag": "OpenAI struggles to close funding",
+          "ids": [
+            "862e92dada03815f"
           ]
         }
       ],
       "labels": {
-        "1de0cb9e4e5227b6": "News report on internal AI restrictions",
-        "a4ab85f320f5ce00": "Company disclosure of security research",
-        "8201d9c0941ac92f": "Company policy update for developers",
-        "bce29f13059d0aa5": "Teaser for upcoming executive interview",
-        "47aaae52413adef7": "Product announcement with hardware specs"
+        "1de0cb9e4e5227b6": "Report on OpenAI internal research limits",
+        "a4ab85f320f5ce00": "Anthropic disclosure of cryptography research",
+        "8201d9c0941ac92f": "Terms of service clarification post",
+        "bce29f13059d0aa5": "Interview with Jensen Huang",
+        "47aaae52413adef7": "Announcement of space computing platform",
+        "266192a74c487411": "Opinion on data teams and AI",
+        "97df8bc42feb155a": "Report on Nvidia CEO testimony",
+        "862e92dada03815f": "Report on OpenAI funding difficulties"
       }
     }
   }

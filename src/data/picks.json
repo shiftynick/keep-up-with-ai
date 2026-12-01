@@ -1,5 +1,35 @@
 [
   {
+    "id": "862e92dada03815f",
+    "sourceId": "x-kimmonismus",
+    "title": "OpenAI is struggling to close a $ 20bn funding round at a $ 1.25tn valuation, the FT reports. It originally wanted $ 30bn at $ 1.4tn. \"The biggest loser from Anthropic's IPO is OpenAI,\" says one investor in both companies. Look at the burn: OpenAI's operating loss last quarter was about $ 13.5bn. Anthropic's was $ 567mn. OpenAI lost more in three months than Anthropic has in its entire history. So tl;dr: Anthropic trades at $ 1.4tn, OpenAI struggles to raise at $ 1.25tn. Anthropic leads now.",
+    "url": "https://x.com/kimmonismus/status/2127771449452556711",
+    "date": "2026-12-01T14:27:00.000Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/media/HYdPICwX0AAi_O1.jpg?name=orig",
+    "pickedAt": "2026-12-01T15:10:13.713Z"
+  },
+  {
+    "id": "97df8bc42feb155a",
+    "sourceId": "x-kimmonismus",
+    "title": "Jensen Huang faces Congress today. He admits he was unfaithful to his wife and says he takes \"full responsibility\" for the turmoil his affairs caused at Nvidia. On the spy and chip diversion allegations, he denies everything. He says Nvidia followed all export laws, Megaspeed didn't divert chips to China as far as he knows, and he never gave Alice Huang confidential information. He also says the US government never gave him a defensive briefing about her. His statement below BREAKING: Jensen Huang's prepared statement for today's congressional testimony has been released. Full statement below:",
+    "url": "https://x.com/kimmonismus/status/2127767215709495462",
+    "date": "2026-12-01T14:10:10.000Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/media/HYdY-enWQAA18fl.jpg?name=orig",
+    "pickedAt": "2026-12-01T15:10:05.629Z"
+  },
+  {
+    "id": "266192a74c487411",
+    "sourceId": "ai-engineer-yt",
+    "title": "The New Job of the Data Team Is Providing Context to AI — George Fraser, Fivetran",
+    "url": "https://www.youtube.com/watch?v=sMkeP2FQWbc",
+    "date": "2026-12-01T14:00:21.000Z",
+    "excerpt": "AI agents can write SQL and build dashboards, but they still need reliable business context. George Fraser argues that data teams should provide it through the data warehouse and dbt models they already maintain. He…",
+    "thumbnail": "https://i.ytimg.com/vi/sMkeP2FQWbc/mqdefault.jpg",
+    "pickedAt": "2026-12-01T15:09:51.351Z"
+  },
+  {
     "id": "47aaae52413adef7",
     "sourceId": "x-kimmonismus",
     "title": "I have said it several times: energy will soon be the biggest bottleneck. That is why this project is particularly exciting. NVIDIA just launched a space computing platform, codesigned with SpaceX. Kyber Galaxy packs a full Vera Rubin NVL72 (72 Rubin GPUs, 36 Vera CPUs) into a radiation-tolerant design at one third the size of the ground version. It goes onto 100% solar-powered SpaceX satellites in low Earth orbit, and radiators dump the heat into the vacuum. Musk: \"The most economically compelling place to put compute will be space.\"",
@@ -57,6 +87,15 @@
     "excerpt": "",
     "thumbnail": "https://pbs.twimg.com/media/HYaXeUlWEAAi49y?format=png&name=small",
     "pickedAt": "2026-12-01T00:32:09.188Z"
+  },
+  {
+    "id": "85662572f7ff0846",
+    "sourceId": "tldr-ai",
+    "title": "OpenAI’s manifestos 📜, Anthropic delays pretraining ⏳, Google flips Anthropic 📈",
+    "url": "https://tldr.tech/ai/2026-12-01",
+    "date": "2026-12-01T00:00:00.000Z",
+    "excerpt": "",
+    "pickedAt": "2026-12-01T15:09:32.555Z"
   },
   {
     "id": "91211e9b2834fdce",
