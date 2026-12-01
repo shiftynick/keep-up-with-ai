@@ -1,5 +1,150 @@
 [
   {
+    "id": "47a782a237ca75c7",
+    "sourceId": "x-kimmonismus",
+    "title": "This is freaking impressive. This is not a real human playing Diablo 4 but SpaceX computer use agent Groktimus. If you have ever played D4 you know what low latency is needed to really succeed in the game.",
+    "url": "https://x.com/kimmonismus/status/2127877082067640621",
+    "date": "2026-12-01T21:26:45.066Z",
+    "excerpt": "",
+    "pickedAt": "2026-12-01T22:06:04.553Z"
+  },
+  {
+    "id": "e9da71183c8b1a51",
+    "sourceId": "theo-yt",
+    "title": "So about Antigravity...",
+    "url": "https://www.youtube.com/watch?v=jI25v3pp5aY",
+    "date": "2026-12-01T21:22:13.000Z",
+    "excerpt": "Google is not banning people because of T3 code, but a lot of people think they are... So Google UPDATED THEIR TERMS OF SERVICE to prove it's not, let's talk about it Thank you Coderabbit for sponsoring! Check them out…",
+    "thumbnail": "https://i.ytimg.com/vi/jI25v3pp5aY/mqdefault.jpg",
+    "pickedAt": "2026-12-01T21:49:23.100Z"
+  },
+  {
+    "id": "232805f844d1b0f6",
+    "sourceId": "ai-daily-brief",
+    "title": "OpenAI Says the Future Must Stay in Human Hands",
+    "url": "https://podcasters.spotify.com/pod/show/nlw/episodes/OpenAI-Says-the-Future-Must-Stay-in-Human-Hands-e3tc8o4",
+    "date": "2026-12-01T20:40:31.000Z",
+    "excerpt": "Four years after ChatGPT launched, Sam Altman argues that even a perfectly aligned AI could become too smart for humans to control. He and Anthropic’s Dario Amodei agree that people should decide how far AI goes. The…",
+    "pickedAt": "2026-12-01T21:49:27.327Z"
+  },
+  {
+    "id": "7c0cd19e28a26d95",
+    "sourceId": "x-kimmonismus",
+    "title": "OpenAI, DeepMind, Meta, Mistral, Thinking Machines and NVIDIA usually compete for the same researchers. This time they're backing the same competition. @whitecircle's HALO competition has 14 AI companies as partners, 3,000 accepted participants and $5M in compute credits. From Dec 1 to 10 people post-train models with Halo, White Circle's open-source framework, and winners get announced Dec 18. I think that's a good sign. A lot of model quality gets decided in post-training now, and the people who are best at it don't all work at a lab. This is a pretty direct way to find them. We’ve tripled compute to $5 million, increased the prize pool to $400k in cash and credits, and accepting several thousand participants from all over the world into the largest post-training competition ever. We’re running it together with 14 leading AI companies, including @Ope…",
+    "url": "https://x.com/kimmonismus/status/2127861544088400338",
+    "date": "2026-12-01T20:25:00.000Z",
+    "excerpt": "",
+    "pickedAt": "2026-12-01T20:31:52.871Z"
+  },
+  {
+    "id": "11e8940624cce1b2",
+    "sourceId": "latent-space",
+    "title": "How Google DeepMind Post-Trains Gemini 4 — Melvin Johnson & Omar Sanseviero",
+    "url": "https://latent.space/p/how_google_deepmind_post-trains_gemini_4_melvin_johnson_omar_sanseviero/",
+    "date": "2026-12-01T20:18:12.000Z",
+    "excerpt": "Google DeepMind’s Melvin Johnson and Omar Sanseviero join us at AI Engineer CODE to explain how Gemini 4 learns to do real engineering work. Gemini 4 Neon launched after this conversation was recorded. The host intro…",
+    "thumbnail": "https://i.ytimg.com/vi/RxhG9QCs7bI/maxresdefault.jpg",
+    "pickedAt": "2026-12-01T20:32:05.030Z"
+  },
+  {
+    "id": "e619128c309d78bf",
+    "sourceId": "latent-space-pod",
+    "title": "How Google DeepMind Post-Trains Gemini 4 — Melvin Johnson & Omar Sanseviero",
+    "url": "https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/how_google_deepmind_post-trains_gemini_4_melvin_johnson_omar_sanseviero",
+    "date": "2026-12-01T20:18:12.000Z",
+    "excerpt": "Google DeepMind’s Melvin Johnson and Omar Sanseviero join us at AI Engineer CODE to explain how Gemini 4 learns to do real engineering work. If you can watch, see the annotated video on YouTube (…",
+    "pickedAt": "2026-12-01T21:49:29.570Z"
+  },
+  {
+    "id": "67731e5dc31283f4",
+    "sourceId": "latent-space",
+    "title": "How Gemini 4 Put Google DeepMind Back at the Frontier — Melvin Johnson & Omar Sanseviero",
+    "url": "https://latent.space/p/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero/",
+    "date": "2026-12-01T20:18:12.000Z",
+    "excerpt": "Google DeepMind’s Melvin Johnson and Omar Sanseviero join us at AI Engineer CODE to explain how Gemini 4 learns to do real engineering work. If you can watch, see the annotated video on YouTube (…",
+    "thumbnail": "https://i.ytimg.com/vi/RxhG9QCs7bI/maxresdefault.jpg",
+    "pickedAt": "2026-12-01T22:06:06.534Z"
+  },
+  {
+    "id": "78467669e9f22c13",
+    "sourceId": "ai-engineer-yt",
+    "title": "Building World-Class GTM into an Agent — Mihail Eric, Monaco",
+    "url": "https://www.youtube.com/watch?v=TI9MiZJnFSg",
+    "date": "2026-12-01T20:00:13.000Z",
+    "excerpt": "Building a useful sales agent means capturing the judgment of experienced sellers, not just automating outreach. Mihail Eric explains how Monaco combines company data, agent workspaces, evolving memory and expert guided…",
+    "thumbnail": "https://i.ytimg.com/vi/TI9MiZJnFSg/mqdefault.jpg",
+    "pickedAt": "2026-12-01T20:32:15.877Z"
+  },
+  {
+    "id": "2f50282a16e4fc9a",
+    "sourceId": "x-swyx",
+    "title": "ok i know im kind of late to the bandwagon but holy shit gemini neon is the best performance engineer i've ever seen. fast, knowledgeable, comprehensive. 2 prompts: - \"find speed issues\" - \"fix for perf and perceived perf\" and its basically unlimited for $200/mo lol. only gripe i have is CUA is still kinda ass compared to Codex",
+    "url": "https://x.com/swyx/status/2127851987467444559",
+    "date": "2026-12-01T19:47:02.047Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/media/HYelgQlaIAEz7mk?format=jpg&name=small",
+    "pickedAt": "2026-12-01T20:32:24.119Z"
+  },
+  {
+    "id": "a80be5bba1d1bcfa",
+    "sourceId": "x-kimmonismus",
+    "title": "OpenAI’s projected 2026 cashburn is roughly 80% higher than expected for this year to compete with Anthropic. OpenAI burns $45b this year and about $40b next year. Via the information",
+    "url": "https://x.com/kimmonismus/status/2127848456664609250",
+    "date": "2026-12-01T19:33:00.000Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/media/HYeW1lzWYAAuEYc.jpg?name=orig",
+    "pickedAt": "2026-12-01T19:45:15.400Z"
+  },
+  {
+    "id": "f347689aa5a4ae02",
+    "sourceId": "dwarkesh-yt",
+    "title": "Why AI Will Speed Up AI Research",
+    "url": "https://www.youtube.com/shorts/1n2Ia2WWM84",
+    "date": "2026-12-01T19:23:58.000Z",
+    "excerpt": "",
+    "thumbnail": "https://i.ytimg.com/vi/1n2Ia2WWM84/mqdefault.jpg",
+    "pickedAt": "2026-12-01T19:45:18.752Z"
+  },
+  {
+    "id": "83e8be592276c09f",
+    "sourceId": "x-natolambert",
+    "title": "I’ve been saying that on-prem deployments aren’t a lasting business model for open weights bc anthropic/openai in principle can do this too. I just didn’t expect them to move to this market in 2026! AWS TO BRING ANTHROPIC'S CLAUDE TO CUSTOMERS' OWN DATA CENTERS AWS will allow companies to run Anthropic's Claude models inside their own data centers rather than sending sensitive data to the public cloud. AWS will install, operate and maintain the AI infrastructure on-site, po…",
+    "url": "https://x.com/natolambert/status/2127836837922340901",
+    "date": "2026-12-01T18:46:50.000Z",
+    "excerpt": "",
+    "pickedAt": "2026-12-01T19:45:34.019Z"
+  },
+  {
+    "id": "cdb7861cf57bf77d",
+    "sourceId": "x-kimmonismus",
+    "title": "What?! Amazon just released the best US open-weights model on all seven coding benchmarks it reports. - 74.2% on DeepSWE, ahead of Opus 5.5 (71.3) and GPT-6 Astra (71.2). Only China's Kimi K3.1 Pro scores higher. - $1 input / $3 output per million tokens, 400+ tokens per second on Bedrock. 1.1T parameters, 55B active, 1M context. Until now the best open models mostly came from Chinese labs. Now any company can download a US model, run it on its own servers and get coding agents close to the frontier for a fraction of the price!",
+    "url": "https://x.com/kimmonismus/status/2127830217989197963",
+    "date": "2026-12-01T18:20:31.000Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/media/HYeR3tAXwAAjLAG.jpg?name=orig",
+    "pickedAt": "2026-12-01T19:46:34.466Z"
+  },
+  {
+    "id": "473c8ea096e70085",
+    "sourceId": "x-kimmonismus",
+    "title": "The researcher behind Google DeepMind's Dreamer models now has a humanoid doing chores. Danijar Hafner's company Embo just released Cortex, a 35B robot brain that handles 40+ tasks on its own. Most robot models learn by copying human demonstrations. Cortex watches internet video to learn how the world works, then practices its motor skills inside that model. In the clip it unloads a dishwasher and puts the bowl away in the cupboard. It's the Dreamer idea at humanoid scale, and I think it's one of the most interesting bets in robotics right now. Media Thrilled to announce Cortex, our first model at @EmboAI! 🧠🚀 Cortex is the world's largest humanoid brain. It controls humanoids to perform long-horizon tasks through motor actions.",
+    "url": "https://x.com/kimmonismus/status/2127812172277502434",
+    "date": "2026-12-01T17:08:49.000Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2127812142430896129/img/d1T5JpNTiAz7c0bh.jpg",
+    "pickedAt": "2026-12-01T19:48:03.868Z"
+  },
+  {
+    "id": "fcf7a62dd3f738dd",
+    "sourceId": "x-kimmonismus",
+    "title": "This is very interesting. A consensus is emerging that OpenAI's tensor paper may be the first case of AI building new theory outside math's \"convex hull,\" says mathematician Jared Duker Lichtman. So far, AI math results mostly recombined known techniques in clever ways. This 80+",
+    "url": "https://x.com/kimmonismus/status/2127798171161985353",
+    "date": "2026-12-01T16:13:11.240Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/media/HYd1JFGWYAECD2H?format=jpg&name=small",
+    "pickedAt": "2026-12-01T19:48:23.904Z"
+  },
+  {
     "id": "862e92dada03815f",
     "sourceId": "x-kimmonismus",
     "title": "OpenAI is struggling to close a $ 20bn funding round at a $ 1.25tn valuation, the FT reports. It originally wanted $ 30bn at $ 1.4tn. \"The biggest loser from Anthropic's IPO is OpenAI,\" says one investor in both companies. Look at the burn: OpenAI's operating loss last quarter was about $ 13.5bn. Anthropic's was $ 567mn. OpenAI lost more in three months than Anthropic has in its entire history. So tl;dr: Anthropic trades at $ 1.4tn, OpenAI struggles to raise at $ 1.25tn. Anthropic leads now.",

@@ -239,37 +239,66 @@
       }
     },
     "2026-12-01": {
-      "hash": "157884f28ced31e2",
+      "hash": "3bb87918c81815c9",
       "stories": [
         {
-          "tag": "AI attacks on encryption math",
+          "tag": "AI-driven encryption attacks",
           "ids": [
             "1de0cb9e4e5227b6",
             "a4ab85f320f5ce00"
           ]
         },
         {
-          "tag": "Jensen Huang congressional hearing",
+          "tag": "Gemini 4 Neon released",
           "ids": [
-            "97df8bc42feb155a"
+            "2f50282a16e4fc9a",
+            "11e8940624cce1b2"
           ]
         },
         {
-          "tag": "OpenAI struggles to close funding",
+          "tag": "Amazon open-weights coding model",
           "ids": [
-            "862e92dada03815f"
+            "cdb7861cf57bf77d"
+          ]
+        },
+        {
+          "tag": "AWS brings Claude on-prem",
+          "ids": [
+            "83e8be592276c09f"
+          ]
+        },
+        {
+          "tag": "OpenAI cash burn pressure",
+          "ids": [
+            "862e92dada03815f",
+            "a80be5bba1d1bcfa"
           ]
         }
       ],
       "labels": {
-        "1de0cb9e4e5227b6": "Report on OpenAI internal research limits",
-        "a4ab85f320f5ce00": "Anthropic disclosure of cryptography research",
-        "8201d9c0941ac92f": "Terms of service clarification post",
-        "bce29f13059d0aa5": "Interview with Jensen Huang",
-        "47aaae52413adef7": "Announcement of space computing platform",
-        "266192a74c487411": "Opinion on data teams and AI",
-        "97df8bc42feb155a": "Report on Nvidia CEO testimony",
-        "862e92dada03815f": "Report on OpenAI funding difficulties"
+        "1de0cb9e4e5227b6": "News report on OpenAI research restrictions",
+        "a4ab85f320f5ce00": "Claude quantum attack announcement",
+        "8201d9c0941ac92f": "Google post on Antigravity terms",
+        "bce29f13059d0aa5": "Interview teaser with Jensen Huang",
+        "47aaae52413adef7": "Product launch post from NVIDIA",
+        "266192a74c487411": "Conference talk on data context",
+        "97df8bc42feb155a": "News on Jensen Huang testimony",
+        "862e92dada03815f": "FT report on OpenAI financing",
+        "fcf7a62dd3f738dd": "Commentary on OpenAI math paper",
+        "473c8ea096e70085": "Launch post for Embo robot model",
+        "cdb7861cf57bf77d": "Post on Amazon open-weights model",
+        "83e8be592276c09f": "Commentary on AWS Claude deployments",
+        "f347689aa5a4ae02": "Podcast episode on automated research",
+        "a80be5bba1d1bcfa": "Report on OpenAI cash burn",
+        "2f50282a16e4fc9a": "Personal review of Gemini Neon",
+        "78467669e9f22c13": "Conference talk on sales agents",
+        "11e8940624cce1b2": "Podcast episode with DeepMind researchers",
+        "e619128c309d78bf": "Podcast episode with DeepMind researchers",
+        "67731e5dc31283f4": "Podcast episode with DeepMind researchers",
+        "7c0cd19e28a26d95": "Announcement of HALO competition",
+        "232805f844d1b0f6": "Opinion piece on AI control",
+        "e9da71183c8b1a51": "Video on Antigravity terms",
+        "47a782a237ca75c7": "Demo video of SpaceX agent"
       }
     }
   }
