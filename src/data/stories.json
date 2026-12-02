@@ -231,10 +231,20 @@
       }
     },
     "2026-12-01": {
-      "hash": "6bd887d1524fd0b7",
+      "hash": "7f795e3bc903792f",
       "stories": [
         {
-          "tag": "Amazon Ergo open weights released",
+          "tag": "Gemini 4 Neon released",
+          "ids": [
+            "2f50282a16e4fc9a",
+            "11e8940624cce1b2",
+            "67731e5dc31283f4",
+            "e619128c309d78bf",
+            "18d78ebd7362236c"
+          ]
+        },
+        {
+          "tag": "Amazon Ergo open-weights release",
           "ids": [
             "cdb7861cf57bf77d",
             "e4d19491497d0df1",
@@ -244,17 +254,7 @@
           ]
         },
         {
-          "tag": "Gemini 4 Neon released",
-          "ids": [
-            "2f50282a16e4fc9a",
-            "11e8940624cce1b2",
-            "e619128c309d78bf",
-            "67731e5dc31283f4",
-            "18d78ebd7362236c"
-          ]
-        },
-        {
-          "tag": "AI attacks on encryption math",
+          "tag": "AI attacks on encryption",
           "ids": [
             "1de0cb9e4e5227b6",
             "a4ab85f320f5ce00"
@@ -266,45 +266,56 @@
             "862e92dada03815f",
             "a80be5bba1d1bcfa"
           ]
-        },
+        }
+      ],
+      "labels": {
+        "1de0cb9e4e5227b6": "News report on OpenAI research limits",
+        "a4ab85f320f5ce00": "Announcement of Claude post-quantum attack",
+        "8201d9c0941ac92f": "Google announcement on Antigravity terms",
+        "bce29f13059d0aa5": "Interview with Jensen Huang",
+        "47aaae52413adef7": "Announcement of NVIDIA space computing platform",
+        "266192a74c487411": "Opinion on data teams and AI",
+        "97df8bc42feb155a": "News on Jensen Huang testimony",
+        "862e92dada03815f": "News on OpenAI funding round",
+        "fcf7a62dd3f738dd": "Commentary on OpenAI tensor math paper",
+        "473c8ea096e70085": "Announcement of Embo robot model",
+        "cdb7861cf57bf77d": "Social post on Amazon model benchmarks",
+        "83e8be592276c09f": "Commentary on on-prem AI deployments",
+        "f347689aa5a4ae02": "Essay on AI accelerating research",
+        "a80be5bba1d1bcfa": "News on OpenAI cash burn",
+        "2f50282a16e4fc9a": "Personal review of Gemini Neon",
+        "78467669e9f22c13": "Conference talk on sales agents",
+        "11e8940624cce1b2": "Podcast on Gemini 4 post-training",
+        "e619128c309d78bf": "Podcast episode on Gemini 4 post-training",
+        "67731e5dc31283f4": "Podcast on Gemini 4 frontier return",
+        "18d78ebd7362236c": "Podcast episode on Gemini 4 frontier",
+        "7c0cd19e28a26d95": "Announcement of HALO competition",
+        "232805f844d1b0f6": "Daily briefing on AI control",
+        "e9da71183c8b1a51": "Video opinion on Antigravity terms",
+        "47a782a237ca75c7": "Social post on SpaceX agent demo",
+        "e4d19491497d0df1": "Benchmark results for Amazon Ergo",
+        "db71ffb42141be58": "Opinion on Meta hardware plans",
+        "bf903a95ff8b0538": "Newsletter on open-weights model release",
+        "b0bd07ea6eb9a494": "Newsletter roundup on Amazon Ergo",
+        "9edae0b02ac9d7a1": "Blog quote on technical co-founders",
+        "142e000cbb9333a0": "Social post on Amazon Ergo",
+        "0fb89e4b37ff5c46": "Benchmark of Seed TTS 3.0"
+      }
+    },
+    "2026-12-02": {
+      "hash": "1e3def7644cd0651",
+      "stories": [
         {
-          "tag": "Jensen Huang congressional testimony",
+          "tag": "Jensen Huang admits China chip diversion",
           "ids": [
-            "97df8bc42feb155a"
+            "25d8cb222007572c"
           ]
         }
       ],
       "labels": {
-        "1de0cb9e4e5227b6": "Report on OpenAI restricting math research",
-        "a4ab85f320f5ce00": "Report on Anthropic model cryptanalysis",
-        "8201d9c0941ac92f": "Google statement on policy change",
-        "bce29f13059d0aa5": "Personal recap of NVIDIA tour",
-        "47aaae52413adef7": "Commentary on NVIDIA space computing",
-        "266192a74c487411": "Conference talk on data teams",
-        "97df8bc42feb155a": "News report on congressional testimony",
-        "862e92dada03815f": "Report on OpenAI funding round",
-        "fcf7a62dd3f738dd": "Commentary on OpenAI math paper",
-        "473c8ea096e70085": "Announcement of robot brain model",
-        "cdb7861cf57bf77d": "Reaction post on Amazon model",
-        "83e8be592276c09f": "Commentary on Claude on-prem deployments",
-        "f347689aa5a4ae02": "Discussion on automated research",
-        "a80be5bba1d1bcfa": "Report on OpenAI spending projections",
-        "2f50282a16e4fc9a": "Personal review of Gemini",
-        "78467669e9f22c13": "Conference talk on sales agents",
-        "11e8940624cce1b2": "Podcast with DeepMind researchers",
-        "e619128c309d78bf": "Podcast with DeepMind researchers",
-        "67731e5dc31283f4": "Podcast with DeepMind researchers",
-        "18d78ebd7362236c": "Podcast with DeepMind researchers",
-        "7c0cd19e28a26d95": "Announcement of AI research contest",
-        "232805f844d1b0f6": "Summary of AI control debate",
-        "e9da71183c8b1a51": "Video commentary on Google policy",
-        "47a782a237ca75c7": "Video demo of computer-use agent",
-        "e4d19491497d0df1": "Benchmark results for Amazon model",
-        "db71ffb42141be58": "Opinion on Meta AI hardware",
-        "bf903a95ff8b0538": "Newsletter on open-weight models",
-        "b0bd07ea6eb9a494": "Newsletter roundup of open models",
-        "9edae0b02ac9d7a1": "Quoted post on founder roles",
-        "142e000cbb9333a0": "Commentary on US open-weights progress"
+        "e87d0a1c33778d54": "Personal social post about Astra access",
+        "25d8cb222007572c": "News report on Nvidia congressional testimony",
+        "eb5f10eff81d297c": "Podcast digest on superintelligence forecasts"
       }
     }
   }
