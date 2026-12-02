@@ -164,3 +164,10 @@
   handle: OfficialLoganK
   url: https://x.com/OfficialLoganK
   note: Google AI Studio and Gemini API. First to post developer-facing launches.
+
+- id: x-artificialanlys
+  name: Artificial Analysis
+  kind: x
+  handle: ArtificialAnlys
+  url: https://x.com/ArtificialAnlys
+  note: Independent benchmarks of new models on intelligence, speed and price, posted as soon as they launch.

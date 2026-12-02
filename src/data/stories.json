@@ -168,137 +168,143 @@
       }
     },
     "2026-11-30": {
-      "hash": "b4646145d7579700",
+      "hash": "44f0275a80cdaef0",
       "stories": [
         {
-          "tag": "Anthropic ML-KEM break paper",
+          "tag": "Anthropic ML-KEM break",
           "ids": [
+            "bdb2b2be16de497e",
             "80aca367a6e13fb3",
-            "1df592f05adfb584",
-            "83800990ee353428",
-            "bdb2b2be16de497e"
+            "83800990ee353428"
           ]
         },
         {
-          "tag": "Calls to slow frontier AI",
+          "tag": "Frontier labs slowing releases",
           "ids": [
             "dfc7ba1bde5e3116",
             "2bb859c65d69db26",
             "012c144f6ad24653",
-            "d070f9c464e90abe",
-            "5c92de8ad3ee7010"
+            "d070f9c464e90abe"
           ]
         },
         {
-          "tag": "NVIDIA board overhaul",
+          "tag": "NVIDIA board shakeup",
           "ids": [
             "92bc142ae21c335b"
-          ]
-        },
-        {
-          "tag": "Google closing gap with Anthropic",
-          "ids": [
-            "a0ef3e5d090e8776",
-            "85662572f7ff0846"
           ]
         }
       ],
       "labels": {
-        "c39f1efb6b73a508": "Opinion on AI market bubble math",
-        "53546b7395f49da1": "Google CEO on account lockdown",
+        "c39f1efb6b73a508": "Commentary on AI market bubble",
+        "53546b7395f49da1": "Google post on account lockdown",
         "e2d4f17637d72c77": "Interview with Grant Sanderson",
-        "039c5bc1eeb36fc4": "Anniversary post for ChatGPT launch",
-        "f63d5253337f6b8d": "Prediction of 2027 robotics boom",
+        "039c5bc1eeb36fc4": "Anniversary post on ChatGPT",
+        "f63d5253337f6b8d": "Prediction on 2027 robotics",
         "6eb92f6b1bf3a411": "Reflection on four years progress",
-        "a0ef3e5d090e8776": "Opinion on DeepMind catching up",
+        "a0ef3e5d090e8776": "Commentary on DeepMind's model momentum",
         "bdb2b2be16de497e": "Report on Anthropic cryptography result",
-        "13fff7672570d241": "Analysis of OpenAI intelligence metric",
+        "13fff7672570d241": "Report on OpenAI intelligence metric",
         "012c144f6ad24653": "Essay on AI legislation principles",
-        "dfc7ba1bde5e3116": "Anthropic explains model release pause",
+        "dfc7ba1bde5e3116": "Report on Anthropic release delays",
         "b9ff2a72e4df215a": "Conference talk on proactive agents",
-        "fc5f805c35b9ff79": "Talks on post-training open models",
-        "80aca367a6e13fb3": "Hash verification of Anthropic paper",
-        "e98eec759caa6550": "Comparison of Antigravity and Codex",
-        "1df592f05adfb584": "Report on Anthropic encryption announcement",
-        "92bc142ae21c335b": "Report on NVIDIA board overhaul",
-        "fd283162047f67ab": "Hiring call for Left to Solve",
-        "66946d51fb3cee09": "Argument on alignment long-tail progress",
-        "aa9074aca8366317": "Product launch for GPU pre-router",
-        "97b44cc8cc8822b4": "Report on Qwen4 model spotted",
-        "7017ead18a65d6aa": "Startup case study for insurance agents",
+        "fc5f805c35b9ff79": "Collection of post-training talks",
+        "80aca367a6e13fb3": "Verification of Anthropic paper title",
+        "e98eec759caa6550": "Opinion on Antigravity's design",
+        "1df592f05adfb584": "Report on upcoming Anthropic announcement",
+        "92bc142ae21c335b": "Report on NVIDIA board considerations",
+        "fd283162047f67ab": "Call for infrastructure help",
+        "66946d51fb3cee09": "Opinion on alignment progress",
+        "aa9074aca8366317": "Post on GPU pricing and privacy",
+        "97b44cc8cc8822b4": "Report on Qwen4 model spotting",
+        "7017ead18a65d6aa": "Showcase of insurance agents",
         "29730e3c468edf99": "Interview with Ege Erdil",
-        "2bb859c65d69db26": "Altman and Brockman on superintelligence limits",
-        "07680c3cfee127b1": "Talk on enterprise AI platforms",
-        "8f5c303e16d3be6b": "Roundup of AI acceleration controversies",
+        "2bb859c65d69db26": "Report on OpenAI superintelligence limits",
+        "07680c3cfee127b1": "Talk on Netflix enterprise AI",
+        "8f5c303e16d3be6b": "Podcast recap on AI controversies",
         "83800990ee353428": "Report on Anthropic ML-KEM break",
-        "2e350d9c6f41a6f7": "Coverage of fruit fly connectome",
-        "d070f9c464e90abe": "Political call for slower AI",
+        "2e350d9c6f41a6f7": "Summary of fruit fly connectome",
+        "d070f9c464e90abe": "Statement from prime ministers on AI",
         "91211e9b2834fdce": "Newsletter on Situational Awareness anniversary",
-        "85662572f7ff0846": "Daily AI newsletter roundup",
-        "5c92de8ad3ee7010": "Commentary on Anthropic security proposals"
+        "85662572f7ff0846": "Daily AI news newsletter roundup",
+        "5c92de8ad3ee7010": "Commentary on Anthropic's pacing proposal",
+        "e6251000a6431040": "Launch of Mi:dm K 3.0"
       }
     },
     "2026-12-01": {
-      "hash": "3bb87918c81815c9",
+      "hash": "6bd887d1524fd0b7",
       "stories": [
         {
-          "tag": "AI-driven encryption attacks",
+          "tag": "Amazon Ergo open weights released",
           "ids": [
-            "1de0cb9e4e5227b6",
-            "a4ab85f320f5ce00"
+            "cdb7861cf57bf77d",
+            "e4d19491497d0df1",
+            "bf903a95ff8b0538",
+            "b0bd07ea6eb9a494",
+            "142e000cbb9333a0"
           ]
         },
         {
           "tag": "Gemini 4 Neon released",
           "ids": [
             "2f50282a16e4fc9a",
-            "11e8940624cce1b2"
+            "11e8940624cce1b2",
+            "e619128c309d78bf",
+            "67731e5dc31283f4",
+            "18d78ebd7362236c"
           ]
         },
         {
-          "tag": "Amazon open-weights coding model",
+          "tag": "AI attacks on encryption math",
           "ids": [
-            "cdb7861cf57bf77d"
+            "1de0cb9e4e5227b6",
+            "a4ab85f320f5ce00"
           ]
         },
         {
-          "tag": "AWS brings Claude on-prem",
-          "ids": [
-            "83e8be592276c09f"
-          ]
-        },
-        {
-          "tag": "OpenAI cash burn pressure",
+          "tag": "OpenAI funding and cash burn",
           "ids": [
             "862e92dada03815f",
             "a80be5bba1d1bcfa"
           ]
+        },
+        {
+          "tag": "Jensen Huang congressional testimony",
+          "ids": [
+            "97df8bc42feb155a"
+          ]
         }
       ],
       "labels": {
-        "1de0cb9e4e5227b6": "News report on OpenAI research restrictions",
-        "a4ab85f320f5ce00": "Claude quantum attack announcement",
-        "8201d9c0941ac92f": "Google post on Antigravity terms",
-        "bce29f13059d0aa5": "Interview teaser with Jensen Huang",
-        "47aaae52413adef7": "Product launch post from NVIDIA",
-        "266192a74c487411": "Conference talk on data context",
-        "97df8bc42feb155a": "News on Jensen Huang testimony",
-        "862e92dada03815f": "FT report on OpenAI financing",
+        "1de0cb9e4e5227b6": "Report on OpenAI restricting math research",
+        "a4ab85f320f5ce00": "Report on Anthropic model cryptanalysis",
+        "8201d9c0941ac92f": "Google statement on policy change",
+        "bce29f13059d0aa5": "Personal recap of NVIDIA tour",
+        "47aaae52413adef7": "Commentary on NVIDIA space computing",
+        "266192a74c487411": "Conference talk on data teams",
+        "97df8bc42feb155a": "News report on congressional testimony",
+        "862e92dada03815f": "Report on OpenAI funding round",
         "fcf7a62dd3f738dd": "Commentary on OpenAI math paper",
-        "473c8ea096e70085": "Launch post for Embo robot model",
-        "cdb7861cf57bf77d": "Post on Amazon open-weights model",
-        "83e8be592276c09f": "Commentary on AWS Claude deployments",
-        "f347689aa5a4ae02": "Podcast episode on automated research",
-        "a80be5bba1d1bcfa": "Report on OpenAI cash burn",
-        "2f50282a16e4fc9a": "Personal review of Gemini Neon",
+        "473c8ea096e70085": "Announcement of robot brain model",
+        "cdb7861cf57bf77d": "Reaction post on Amazon model",
+        "83e8be592276c09f": "Commentary on Claude on-prem deployments",
+        "f347689aa5a4ae02": "Discussion on automated research",
+        "a80be5bba1d1bcfa": "Report on OpenAI spending projections",
+        "2f50282a16e4fc9a": "Personal review of Gemini",
         "78467669e9f22c13": "Conference talk on sales agents",
-        "11e8940624cce1b2": "Podcast episode with DeepMind researchers",
-        "e619128c309d78bf": "Podcast episode with DeepMind researchers",
-        "67731e5dc31283f4": "Podcast episode with DeepMind researchers",
-        "7c0cd19e28a26d95": "Announcement of HALO competition",
-        "232805f844d1b0f6": "Opinion piece on AI control",
-        "e9da71183c8b1a51": "Video on Antigravity terms",
-        "47a782a237ca75c7": "Demo video of SpaceX agent"
+        "11e8940624cce1b2": "Podcast with DeepMind researchers",
+        "e619128c309d78bf": "Podcast with DeepMind researchers",
+        "67731e5dc31283f4": "Podcast with DeepMind researchers",
+        "18d78ebd7362236c": "Podcast with DeepMind researchers",
+        "7c0cd19e28a26d95": "Announcement of AI research contest",
+        "232805f844d1b0f6": "Summary of AI control debate",
+        "e9da71183c8b1a51": "Video commentary on Google policy",
+        "47a782a237ca75c7": "Video demo of computer-use agent",
+        "e4d19491497d0df1": "Benchmark results for Amazon model",
+        "db71ffb42141be58": "Opinion on Meta AI hardware",
+        "bf903a95ff8b0538": "Newsletter on open-weight models",
+        "b0bd07ea6eb9a494": "Newsletter roundup of open models",
+        "9edae0b02ac9d7a1": "Quoted post on founder roles",
+        "142e000cbb9333a0": "Commentary on US open-weights progress"
       }
     }
   }

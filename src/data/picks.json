@@ -1,5 +1,63 @@
 [
   {
+    "id": "142e000cbb9333a0",
+    "sourceId": "x-natolambert",
+    "title": "This is progress, but we have a long way to go🫡🇺🇸💯 Amazon Ergo is the new leading US open weights model. Ergo scores 38 on the Artificial Analysis Intelligence Index and is 1.1T parameters (55B active) Key takeaways: ➤ A large 7-point lead among US open weights models: Ergo scores 38 on the Artificial Analysis Intelligence Index…",
+    "url": "https://x.com/natolambert/status/2127930055875793198",
+    "date": "2026-12-02T00:57:15.000Z",
+    "excerpt": "",
+    "pickedAt": "2026-12-02T02:18:54.016Z"
+  },
+  {
+    "id": "9edae0b02ac9d7a1",
+    "sourceId": "x-simonw",
+    "title": "\"It used to be that everyone would be like, I've got a great idea, I just need a technical co-founder. Now the tables have turned. Now engineers are saying I need a marketing co-founder. I need a business and ideas person.\" Media Simon Willison (@simonw) has been a software engineer for 27 years. In the last 6 months, 98% of his code was written by AI. Yet he’s never worked harder—or felt more intellectually exhausted. In his second visit to the podcast, we discuss: 🔸 \"Deep Blue\": the existential angst …",
+    "url": "https://x.com/lennysan/status/2127922368240894372",
+    "date": "2026-12-02T00:26:42.000Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/amplify_video_thumb/2127919499697618944/img/dtEr-s1GP6dWwmuf.jpg",
+    "pickedAt": "2026-12-02T02:19:12.902Z"
+  },
+  {
+    "id": "b0bd07ea6eb9a494",
+    "sourceId": "latent-space",
+    "title": "[AINews] Amazon Ergo 1.1T-A55B: new US Open Weights Leader... beating Thinky?",
+    "url": "https://latent.space/p/ainews-amazon-ergo-1-1t-a55b-new-us-open-weights-leader-beating-thinky/",
+    "date": "2026-12-02T00:02:51.000Z",
+    "excerpt": "December 1, 2026 — Amazon, the open frontier lab?",
+    "pickedAt": "2026-12-02T02:19:21.533Z"
+  },
+  {
+    "id": "bf903a95ff8b0538",
+    "sourceId": "x-rasbt",
+    "title": "Monday: essays on pacing the frontier. 🐢 Tuesday: a frontier open-weight model drops. 🚀 What a week 🤯 Ergo is a new open model from Amazon. 1.1 trillion parameter mixture-of-experts model, 55 billion active parameters per token. Fine-tune it, modify it, and build it into your commercial products. Run it on your hardware or on Bedrock. (1 of 4)",
+    "url": "https://x.com/rasbt/status/2127904666168246741",
+    "date": "2026-12-01T23:16:21.000Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/media/HYfV91AWgAAJS7y.jpg?name=orig",
+    "pickedAt": "2026-12-01T23:50:29.623Z"
+  },
+  {
+    "id": "db71ffb42141be58",
+    "sourceId": "x-kimmonismus",
+    "title": "Meta muse charm looks like a very solid first step into the AI hardware segment, mainly focused on consumer market. However, since meta is now the first mover, I’m pretty surprised we haven’t heared anything about OpenAI’s hardware collaboration with Jony Ive. Their project started almost 1.5 years ago (may 25) and yet nothing in sight. Strange.",
+    "url": "https://x.com/kimmonismus/status/2127888968427638927",
+    "date": "2026-12-01T22:13:58.995Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/media/HYfHvP_WQAAxSis?format=jpg&name=small",
+    "pickedAt": "2026-12-01T23:50:37.122Z"
+  },
+  {
+    "id": "e4d19491497d0df1",
+    "sourceId": "x-artificialanlys",
+    "title": "Amazon Ergo is the new leading US open weights model. Ergo scores 38 on the Artificial Analysis Intelligence Index and is 1.1T parameters (55B active) Key takeaways: ➤ A large 7-point lead among US open weights models: Ergo scores 38 on the Artificial Analysis Intelligence Index v5.0.2, ahead of Inkling 2 Small (31) and Muse Spark Open (xhigh, 25). That puts it level with the proprietary GPT-6.1 Terra (medium, 38). ➤ Strength in coding workflows: Ergo scores 49% on Terminal-Bench 4.1 tasks, compared with 14% for Inkling 2 Small. Ergo also pulls ahead in FrontierCode 2.0.1, which tests work in code repositories: Ergo scores 29%, and Inkling 2 Small scores 25%. ➤ Strong performance on professional work: Ergo earns 1633 Elo on AA-Briefcase, ahead of Inkling 2 Small at 1527. On AutomationBench, Ergo earns 69% partial credit and completes 40% of tasks to the strict full-pass standard. ➤ High output-token usage: Ergo uses about 139K output tokens per Intelligence Index task, including…",
+    "url": "https://x.com/ArtificialAnlys/status/2127880592868229498",
+    "date": "2026-12-01T21:40:42.000Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/media/HYe_xrBboAEImgF.jpg?name=orig",
+    "pickedAt": "2026-12-01T22:15:21.115Z"
+  },
+  {
     "id": "47a782a237ca75c7",
     "sourceId": "x-kimmonismus",
     "title": "This is freaking impressive. This is not a real human playing Diablo 4 but SpaceX computer use agent Groktimus. If you have ever played D4 you know what low latency is needed to really succeed in the game.",
@@ -64,6 +122,15 @@
     "excerpt": "Google DeepMind’s Melvin Johnson and Omar Sanseviero join us at AI Engineer CODE to explain how Gemini 4 learns to do real engineering work. If you can watch, see the annotated video on YouTube (…",
     "thumbnail": "https://i.ytimg.com/vi/RxhG9QCs7bI/maxresdefault.jpg",
     "pickedAt": "2026-12-01T22:06:06.534Z"
+  },
+  {
+    "id": "18d78ebd7362236c",
+    "sourceId": "latent-space-pod",
+    "title": "How Gemini 4 Put Google DeepMind Back at the Frontier — Melvin Johnson & Omar Sanseviero",
+    "url": "https://lspace.beehiiv.com/podcast/s/latent_space_the_ai_engineer_podcast/how_gemini_4_put_google_deepmind_back_at_the_frontier_melvin_johnson_omar_sanseviero",
+    "date": "2026-12-01T20:18:12.000Z",
+    "excerpt": "Google DeepMind’s Melvin Johnson and Omar Sanseviero join us at AI Engineer CODE to explain how Gemini 4 learns to do real engineering work. If you can watch, see the annotated video on YouTube (…",
+    "pickedAt": "2026-12-01T23:50:50.179Z"
   },
   {
     "id": "78467669e9f22c13",
@@ -222,6 +289,16 @@
     "excerpt": "",
     "thumbnail": "https://pbs.twimg.com/media/HYcA2JDXAAA1oed?format=jpg&name=small",
     "pickedAt": "2026-12-01T12:05:31.540Z"
+  },
+  {
+    "id": "e6251000a6431040",
+    "sourceId": "x-artificialanlys",
+    "title": "Korea Telecom (KT) has just launched Mi:dm K 3.0 Pro, a proprietary model that scores 11 on the Artificial Analysis Intelligence Index KT’s proprietary reasoning model combines Mamba, attention and MoE layers, with 120B total parameters, 12B active parameters and a ~262K-token context window. It supports text input and output. Its relatively strong performance in SaaS automation and overall intelligence among Koreans models makes it competitive in the Korean ecosystem. ➤ SaaS automation is a relative strength: Mi:dm scores 20% partial credit on AutomationBench-AA, versus 14% for Solar Pro 4 and 4% for K-EXAONE 2.0. Its 2% strict full-pass rate is roughly level with Solar Pro 4’s 2%. Solar Pro 4 also retains the higher overall Index score at 14. ➤ Higher intelligence comes with high output-token usage: Mi:dm uses ~331K output tokens per Index task, including reasoning, versus ~141K for A.X-K2 and ~55K for K-EXAONE 2.0. The high token usage has deployment cost implications. ➤ Higher…",
+    "url": "https://x.com/ArtificialAnlys/status/2127580845708054808",
+    "date": "2026-12-01T01:49:36.000Z",
+    "excerpt": "",
+    "thumbnail": "https://pbs.twimg.com/media/HYau_JTbMAASRAe.jpg?name=orig",
+    "pickedAt": "2026-12-01T23:51:15.454Z"
   },
   {
     "id": "5c92de8ad3ee7010",

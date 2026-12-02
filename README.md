@@ -48,6 +48,7 @@ The list is short on purpose, and it's opinionated: these are the sources I actu
 - **[Nathan Lambert (@natolambert)](https://x.com/natolambert)**: Post-training and open-model news from inside the work.
 - **[Sebastian Raschka (@rasbt)](https://x.com/rasbt)**: Short, clear summaries of new architectures and papers.
 - **[Logan Kilpatrick (@OfficialLoganK)](https://x.com/OfficialLoganK)**: Google AI Studio and Gemini API. First to post developer-facing launches.
+- **[Artificial Analysis (@ArtificialAnlys)](https://x.com/ArtificialAnlys)**: Independent benchmarks of new models on intelligence, speed and price, posted as soon as they launch.
 
 <!-- sources:end -->
 
